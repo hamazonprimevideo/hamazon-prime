@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -51,7 +51,7 @@ function getYouTubeId(url: string): string | null {
   }
 }
 
-export default function WatchPage() {
+function WatchPageContent() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
@@ -277,5 +277,26 @@ export default function WatchPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function WatchPage() {
+  return (
+    <Suspense
+      fallback={
+        <main style={{
+          minHeight: "100vh",
+          background: "#080808",
+          color: "white",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center"
+        }}>
+          読み込み中...
+        </main>
+      }
+    >
+      <WatchPageContent />
+    </Suspense>
   );
 }
