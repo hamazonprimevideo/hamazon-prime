@@ -10,7 +10,7 @@ const geistSans = Geist({
   subsets: ["latin"],
 });
 
-const geistMono = Geist({
+const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
@@ -22,10 +22,14 @@ export const metadata: Metadata = {
   },
   description: "映画・ドラマを楽しむ動画配信サービス hamazon prime",
   applicationName: "hamazon prime",
+  icons: {
+    icon: "/icon.png",
+    apple: "/icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "hamazon prime",
+    title: "hamazon",
   },
 };
 
