@@ -41,9 +41,7 @@ export default function Home() {
       const { data: userData } = await supabase.auth.getUser();
       const currentUser = userData.user;
 
-      if (currentUser) {
-        setUserId(currentUser.id);
-      }
+      if (currentUser) setUserId(currentUser.id);
 
       const { data: videoData, error: videoError } = await supabase
         .from("videos")
@@ -58,13 +56,9 @@ export default function Home() {
       }
 
       const allVideos = (videoData || []) as Video[];
-
       setVideos(allVideos.filter((video) => video.published));
 
-      const featuredVideo = allVideos.find(
-        (video) => video.is_featured
-      );
-
+      const featuredVideo = allVideos.find((video) => video.is_featured);
       setFeatured(featuredVideo || null);
 
       if (currentUser) {
@@ -120,9 +114,7 @@ export default function Home() {
     });
   }, [videos, search, selectedGenre]);
 
-  const myListVideos = videos.filter((video) =>
-    myList.includes(video.id)
-  );
+  const myListVideos = videos.filter((video) => myList.includes(video.id));
 
   const continueVideos = progress
     .map((item) => {
@@ -140,7 +132,6 @@ export default function Home() {
 
   function formatReleaseDate(date: string | null) {
     if (!date) return "配信日未定";
-
     const parts = date.split("-");
     return `${Number(parts[1])}月${Number(parts[2])}日配信開始`;
   }
@@ -164,16 +155,12 @@ export default function Home() {
     const hours = Math.floor(seconds / 3600);
     const minutes = Math.floor((seconds % 3600) / 60);
 
-    if (hours > 0) {
-      return `${hours}時間${minutes}分`;
-    }
-
+    if (hours > 0) return `${hours}時間${minutes}分`;
     return `${minutes}分`;
   }
 
   function getGenreAndDuration(video: Video) {
     const parts = [];
-
     if (video.genre) parts.push(video.genre);
 
     const duration = formatDuration(video.duration_seconds);
@@ -203,12 +190,10 @@ export default function Home() {
 
       setMyList((current) => current.filter((id) => id !== videoId));
     } else {
-      const { error } = await supabase
-        .from("my_list")
-        .insert({
-          user_id: userId,
-          video_id: videoId,
-        });
+      const { error } = await supabase.from("my_list").insert({
+        user_id: userId,
+        video_id: videoId,
+      });
 
       if (error) {
         alert("マイリストに追加できませんでした。");
@@ -220,16 +205,28 @@ export default function Home() {
     }
   }
 
+  const horizontalRow: React.CSSProperties = {
+    display: "flex",
+    gap: 18,
+    overflowX: "auto",
+    overflowY: "hidden",
+    paddingBottom: 16,
+    scrollSnapType: "x mandatory",
+    WebkitOverflowScrolling: "touch",
+    scrollbarWidth: "thin",
+    scrollbarColor: "#78633c #171717",
+  };
+
+  const horizontalCard: React.CSSProperties = {
+    flex: "0 0 175px",
+    minWidth: 0,
+    scrollSnapAlign: "start",
+  };
+
   function renderVideoCard(video: Video) {
     return (
-      <div
-        key={video.id}
-        style={{ minWidth: 0 }}
-      >
-        <div
-          onClick={() => openVideo(video.id)}
-          style={{ cursor: "pointer" }}
-        >
+      <div key={video.id} style={horizontalCard}>
+        <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
           <div style={{
             aspectRatio: "2 / 3",
             background: "#1b1b1b",
@@ -309,34 +306,32 @@ export default function Home() {
             fontSize: 12,
           }}
         >
-          {myList.includes(video.id) ? "✓ マイリスト登録済み" : "＋ マイリストに追加"}
+          {myList.includes(video.id)
+            ? "✓ マイリスト登録済み"
+            : "＋ マイリストに追加"}
         </button>
       </div>
     );
   }
 
   return (
-    <main
-      style={{
-        minHeight: "100vh",
+    <main style={{
+      minHeight: "100vh",
+      background: "#080808",
+      color: "#ffffff",
+      fontFamily: "Arial, sans-serif",
+    }}>
+      <header style={{
+        height: 76,
+        padding: "0 5%",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
         background: "#080808",
-        color: "#ffffff",
-        fontFamily: "Arial, sans-serif",
-      }}
-    >
-      <header
-        style={{
-          height: 76,
-          padding: "0 5%",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          background: "#080808",
-          borderBottom: "1px solid #242424",
-          position: "relative",
-          zIndex: 2,
-        }}
-      >
+        borderBottom: "1px solid #242424",
+        position: "relative",
+        zIndex: 2,
+      }}>
         <div style={{
           fontSize: 27,
           fontWeight: 800,
@@ -347,38 +342,28 @@ export default function Home() {
         </div>
 
         <nav style={{ display: "flex", gap: 24, alignItems: "center" }}>
-          <a href="/" style={{
-            color: gold,
-            textDecoration: "none",
-            fontSize: 14,
-          }}>
+          <a href="/" style={{ color: gold, textDecoration: "none", fontSize: 14 }}>
             ホーム
           </a>
-          <a href="/admin" style={{
-            color: "#aaaaaa",
-            textDecoration: "none",
-            fontSize: 14,
-          }}>
+          <a href="/admin" style={{ color: "#aaaaaa", textDecoration: "none", fontSize: 14 }}>
             管理画面
           </a>
         </nav>
       </header>
 
       {featured ? (
-        <section
-          style={{
-            minHeight: 490,
-            position: "relative",
-            display: "flex",
-            alignItems: "center",
-            padding: "65px 7%",
-            backgroundImage: featured.hero_url
-              ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
-              : "linear-gradient(120deg, #242018, #080808 65%)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        >
+        <section style={{
+          minHeight: 490,
+          position: "relative",
+          display: "flex",
+          alignItems: "center",
+          padding: "65px 7%",
+          backgroundImage: featured.hero_url
+            ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
+            : "linear-gradient(120deg, #242018, #080808 65%)",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}>
           <div style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
               color: gold,
@@ -486,17 +471,10 @@ export default function Home() {
                 視聴途中の作品
               </h2>
 
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))",
-                gap: 22,
-              }}>
+              <div style={horizontalRow}>
                 {continueVideos.map(({ video, watchedSeconds }) => (
-                  <div key={video.id}>
-                    <div
-                      onClick={() => openVideo(video.id)}
-                      style={{ cursor: "pointer" }}
-                    >
+                  <div key={video.id} style={horizontalCard}>
+                    <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
                       <div style={{
                         aspectRatio: "2 / 3",
                         background: "#1b1b1b",
@@ -551,11 +529,7 @@ export default function Home() {
                 マイリスト
               </h2>
 
-              <div style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))",
-                gap: 22,
-              }}>
+              <div style={horizontalRow}>
                 {myListVideos.map((video) => renderVideoCard(video))}
               </div>
             </section>
@@ -611,9 +585,7 @@ export default function Home() {
               style={{
                 padding: "8px 18px",
                 borderRadius: 20,
-                border: selectedGenre === genre
-                  ? `1px solid ${gold}`
-                  : "1px solid #444444",
+                border: selectedGenre === genre ? `1px solid ${gold}` : "1px solid #444444",
                 background: selectedGenre === genre ? gold : "#151515",
                 color: selectedGenre === genre ? "#080808" : "#cccccc",
                 cursor: "pointer",
@@ -630,11 +602,7 @@ export default function Home() {
             公開中の作品はまだありません。
           </p>
         ) : (
-          <div style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))",
-            gap: 22,
-          }}>
+          <div style={horizontalRow}>
             {filteredVideos.map((video) => renderVideoCard(video))}
           </div>
         )}
