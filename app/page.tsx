@@ -328,6 +328,7 @@ export default function Home() {
     );
   }
 
+    
   return (
     <main style={{
       minHeight: "100vh",
@@ -335,6 +336,20 @@ export default function Home() {
       color: "#ffffff",
       fontFamily: "Arial, sans-serif",
     }}>
+      <style jsx global>{`
+        @media (max-width: 600px) {
+          .featured-hero {
+            min-height: auto !important;
+            padding: 240px 6% 40px !important;
+            align-items: flex-end !important;
+            background-size: 100% auto !important;
+            background-position: top center !important;
+            background-repeat: no-repeat !important;
+            background-color: #080808 !important;
+          }
+        }
+      `}</style>
+
       <header style={{
         height: 76,
         padding: "0 5%",
@@ -364,9 +379,8 @@ export default function Home() {
           </a>
         </nav>
       </header>
-
-      {featured ? (
-        <section style={{
+{featured ? (
+       <section className="featured-hero" style={{
           minHeight: 490,
           position: "relative",
           display: "flex",
@@ -375,8 +389,9 @@ export default function Home() {
           backgroundImage: featured.hero_url
             ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
             : "linear-gradient(120deg, #242018, #080808 65%)",
-          backgroundSize: "cover",
+                    backgroundSize: "cover",
           backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}>
           <div style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
