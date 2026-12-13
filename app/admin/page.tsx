@@ -173,8 +173,8 @@ export default function AdminPage() {
   }
   async function saveVideo(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (!youtubeId) {
-      setMessage("正しいYouTubeの動画URLを入力してください。");
+    if (videoUrl.trim() && !youtubeId) {
+      setMessage("YouTubeの動画URLが正しくありません。URLを確認してください。");
       return;
     }
     setLoading(true);
@@ -200,7 +200,7 @@ export default function AdminPage() {
         genre,
         director: director.trim() || null,
         poster_url: uploadedPosterUrl,
-        video_url: videoUrl.trim(),
+        video_url: videoUrl.trim() || null,
         hero_url: uploadedHeroUrl,
         release_date: releaseDate || null,
         duration_seconds: durationMinutes.trim()
@@ -468,14 +468,14 @@ export default function AdminPage() {
             <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>
               YouTubeに限定公開で投稿した動画のURLを貼り付けてください。
               例：https://www.youtube.com/watch?v=xxxxxxxxxxx
+              メインビジュアル専用の作品として登録する場合は、空欄でも保存できます。
             </p>
             <input
               type="url"
               style={inputStyle}
               value={videoUrl}
               onChange={e => setVideoUrl(e.target.value)}
-              placeholder="https://www.youtube.com/watch?v=..."
-              required
+              placeholder="動画を再生する作品の場合のみ入力してください"
             />
             {youtubeId ? (
               <div style={{ marginTop: 15 }}>
@@ -494,7 +494,7 @@ export default function AdminPage() {
               </div>
             ) : (
               <p style={{ color: "#777", fontSize: 12 }}>
-                有効なYouTube URLを入力するとサムネイルが表示されます。
+                YouTube URLは任意です。メインビジュアル専用の場合は空欄にしてください。
               </p>
             )}
           </div>
