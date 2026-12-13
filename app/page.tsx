@@ -9,6 +9,7 @@ type Video = {
   title: string;
   description: string | null;
   genre: string | null;
+  director: string | null;
   poster_url: string | null;
   video_url: string | null;
   hero_url: string | null;
@@ -280,6 +281,16 @@ export default function Home() {
           </p>
         )}
 
+        {video.director && (
+          <p style={{
+            color: "#cccccc",
+            fontSize: 12,
+            margin: "0 0 8px",
+          }}>
+            監督：{video.director}
+          </p>
+        )}
+
         {video.description && (
           <p style={{
             color: "#aaaaaa",
@@ -388,6 +399,16 @@ export default function Home() {
               <div style={{ color: gold, marginBottom: 16, fontSize: 14 }}>
                 {getGenreAndDuration(featured)}
               </div>
+            )}
+
+            {featured.director && (
+              <p style={{
+                color: "#cccccc",
+                fontSize: 14,
+                margin: "0 0 14px",
+              }}>
+                監督：{featured.director}
+              </p>
             )}
 
             <p style={{
@@ -513,6 +534,11 @@ export default function Home() {
                       <h3 style={{ fontSize: 15, margin: "12px 0 5px" }}>
                         {video.title}
                       </h3>
+                      {video.director && (
+                        <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 5px" }}>
+                          監督：{video.director}
+                        </p>
+                      )}
                       <p style={{ color: "#aaaaaa", fontSize: 12, margin: 0 }}>
                         {formatTime(watchedSeconds)}まで視聴
                       </p>

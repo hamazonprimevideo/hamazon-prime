@@ -1,14 +1,12 @@
-
 "use client";
-
 import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/lib/supabase";
-
 type Video = {
   id: string;
   title: string;
   description: string | null;
   genre: string | null;
+  director: string | null;
   poster_url: string | null;
   video_url: string | null;
   hero_url: string | null;
@@ -18,7 +16,6 @@ type Video = {
   duration_seconds: number | null;
   created_at: string;
 };
-
 type WatchEvent = {
   id: string;
   user_id: string;
@@ -27,9 +24,7 @@ type WatchEvent = {
   watched_seconds: number | null;
   created_at: string;
 };
-
 const GOLD = "#D6AD55";
-
 const inputStyle = {
   padding: 13,
   background: "#191b22",
@@ -39,15 +34,12 @@ const inputStyle = {
   width: "100%",
   boxSizing: "border-box" as const,
 };
-
 function getYouTubeId(url: string): string | null {
   try {
     const parsed = new URL(url.trim());
-
     if (parsed.hostname === "youtu.be") {
       return parsed.pathname.slice(1).split("/")[0] || null;
     }
-
     if (
       parsed.hostname === "www.youtube.com" ||
       parsed.hostname === "youtube.com" ||
@@ -56,43 +48,35 @@ function getYouTubeId(url: string): string | null {
       if (parsed.pathname === "/watch") {
         return parsed.searchParams.get("v");
       }
-
       const match = parsed.pathname.match(
         /^\/(?:embed|shorts)\/([^/]+)/
       );
-
       return match?.[1] ?? null;
     }
-
     return null;
   } catch {
     return null;
   }
 }
-
 function formatDuration(seconds: number | null) {
   if (seconds === null || seconds <= 0) return "";
-
   const hours = Math.floor(seconds / 3600);
   const minutes = Math.floor((seconds % 3600) / 60);
   const remainingSeconds = seconds % 60;
-
   if (hours > 0) {
     return minutes > 0 ? `${hours}時間${minutes}分` : `${hours}時間`;
   }
-
   if (minutes > 0) return `${minutes}分`;
   return `${remainingSeconds}秒`;
 }
-
 export default function AdminPage() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [watchEvents, setWatchEvents] = useState<WatchEvent[]>([]);
   const [period, setPeriod] = useState("7日間");
-
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [genre, setGenre] = useState("");
+  const [director, setDirector] = useState("");
   const [durationMinutes, setDurationMinutes] = useState("");
   const [posterUrl, setPosterUrl] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
@@ -100,66 +84,51 @@ export default function AdminPage() {
   const [releaseDate, setReleaseDate] = useState("");
   const [published, setPublished] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
-
   const [selectedPosterFile, setSelectedPosterFile] = useState<File | null>(null);
   const [selectedHeroFile, setSelectedHeroFile] = useState<File | null>(null);
-
   const [posterPreviewUrl, setPosterPreviewUrl] = useState("");
   const [heroPreviewUrl, setHeroPreviewUrl] = useState("");
-
   const [message, setMessage] = useState("");
   const [analyticsMessage, setAnalyticsMessage] = useState("");
   const [loading, setLoading] = useState(false);
-
   const youtubeId = getYouTubeId(videoUrl);
-
   useEffect(() => {
     refreshAll();
   }, []);
-
   useEffect(() => {
     if (!selectedPosterFile) {
       setPosterPreviewUrl("");
       return;
     }
-
     const objectUrl = URL.createObjectURL(selectedPosterFile);
     setPosterPreviewUrl(objectUrl);
-
     return () => URL.revokeObjectURL(objectUrl);
   }, [selectedPosterFile]);
-
   useEffect(() => {
     if (!selectedHeroFile) {
       setHeroPreviewUrl("");
       return;
     }
-
     const objectUrl = URL.createObjectURL(selectedHeroFile);
     setHeroPreviewUrl(objectUrl);
-
     return () => URL.revokeObjectURL(objectUrl);
   }, [selectedHeroFile]);
-
   async function loadVideos() {
     const { data, error } = await supabase
       .from("videos")
       .select("*")
       .order("created_at", { ascending: false });
-
     if (error) {
       setMessage("読み込みエラー：" + error.message);
     } else {
       setVideos((data ?? []) as Video[]);
     }
   }
-
   async function loadAnalytics() {
     const { data, error } = await supabase
       .from("watch_events")
       .select("*")
       .order("created_at", { ascending: false });
-
     if (error) {
       setAnalyticsMessage("視聴データの読み込みエラー：" + error.message);
     } else {
@@ -167,15 +136,14 @@ export default function AdminPage() {
       setAnalyticsMessage("");
     }
   }
-
   async function refreshAll() {
     await Promise.all([loadVideos(), loadAnalytics()]);
   }
-
   function resetForm() {
     setTitle("");
     setDescription("");
     setGenre("");
+    setDirector("");
     setDurationMinutes("");
     setPosterUrl("");
     setVideoUrl("");
@@ -188,62 +156,49 @@ export default function AdminPage() {
     setPosterPreviewUrl("");
     setHeroPreviewUrl("");
   }
-
   async function uploadImage(file: File): Promise<string | null> {
     const extension = file.name.split(".").pop() || "jpg";
     const filePath = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
     const { error } = await supabase.storage
       .from("videos")
       .upload(filePath, file);
-
     if (error) {
       setMessage("画像アップロードエラー：" + error.message);
       return null;
     }
-
     const { data } = supabase.storage
       .from("videos")
       .getPublicUrl(filePath);
-
     return data.publicUrl;
   }
-
   async function saveVideo(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-
     if (!youtubeId) {
       setMessage("正しいYouTubeの動画URLを入力してください。");
       return;
     }
-
     setLoading(true);
     setMessage("");
-
     try {
       let uploadedPosterUrl = posterUrl || null;
       let uploadedHeroUrl = heroUrl || null;
-
       if (selectedPosterFile) {
         uploadedPosterUrl = await uploadImage(selectedPosterFile);
-
         if (!uploadedPosterUrl) {
           throw new Error("ポスター画像のアップロードに失敗しました。");
         }
       }
-
       if (selectedHeroFile) {
         uploadedHeroUrl = await uploadImage(selectedHeroFile);
-
         if (!uploadedHeroUrl) {
           throw new Error("メインビジュアル画像のアップロードに失敗しました。");
         }
       }
-
       const videoData = {
         title,
         description,
         genre,
+        director: director.trim() || null,
         poster_url: uploadedPosterUrl,
         video_url: videoUrl.trim(),
         hero_url: uploadedHeroUrl,
@@ -253,19 +208,15 @@ export default function AdminPage() {
           : null,
         published,
       };
-
       const result = editingId
         ? await supabase.from("videos").update(videoData).eq("id", editingId)
         : await supabase.from("videos").insert(videoData);
-
       if (result.error) {
         throw new Error("保存エラー：" + result.error.message);
       }
-
       setMessage(
         editingId ? "作品を更新しました！" : "作品を登録しました！"
       );
-
       resetForm();
       await loadVideos();
     } catch (error) {
@@ -278,12 +229,12 @@ export default function AdminPage() {
       setLoading(false);
     }
   }
-
   function startEdit(video: Video) {
     setEditingId(video.id);
     setTitle(video.title);
     setDescription(video.description ?? "");
     setGenre(video.genre ?? "");
+    setDirector(video.director ?? "");
     setDurationMinutes(
       video.duration_seconds
         ? String(Math.round(video.duration_seconds / 60))
@@ -298,13 +249,11 @@ export default function AdminPage() {
     setSelectedHeroFile(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
-
   async function togglePublished(video: Video) {
     const { error } = await supabase
       .from("videos")
       .update({ published: !video.published })
       .eq("id", video.id);
-
     if (error) {
       setMessage("公開設定エラー：" + error.message);
     } else {
@@ -312,36 +261,29 @@ export default function AdminPage() {
       await loadVideos();
     }
   }
-
   async function setFeatured(video: Video | null) {
     const confirmed = window.confirm(
       video
         ? `「${video.title}」をメインビジュアルに設定しますか？`
         : "現在のメインビジュアル設定を解除しますか？"
     );
-
     if (!confirmed) return;
-
     setLoading(true);
     setMessage("");
-
     const { error: clearError } = await supabase
       .from("videos")
       .update({ is_featured: false })
       .eq("is_featured", true);
-
     if (clearError) {
       setMessage("設定解除エラー：" + clearError.message);
       setLoading(false);
       return;
     }
-
     if (video) {
       const { error } = await supabase
         .from("videos")
         .update({ is_featured: true })
         .eq("id", video.id);
-
       if (error) {
         setMessage("設定エラー：" + error.message);
       } else {
@@ -350,19 +292,15 @@ export default function AdminPage() {
     } else {
       setMessage("メインビジュアルを解除しました。");
     }
-
     await loadVideos();
     setLoading(false);
   }
-
   async function deleteVideo(id: string) {
     if (!window.confirm("この作品を削除します。よろしいですか？")) return;
-
     const { error } = await supabase
       .from("videos")
       .delete()
       .eq("id", id);
-
     if (error) {
       setMessage("削除エラー：" + error.message);
     } else {
@@ -370,10 +308,8 @@ export default function AdminPage() {
       await loadVideos();
     }
   }
-
   const now = new Date();
   const startDate = new Date();
-
   if (period === "今日") {
     startDate.setHours(0, 0, 0, 0);
   } else if (period === "7日間") {
@@ -381,47 +317,38 @@ export default function AdminPage() {
   } else if (period === "30日間") {
     startDate.setDate(startDate.getDate() - 30);
   }
-
   const filteredEvents = period === "全期間"
     ? watchEvents
     : watchEvents.filter(event =>
         new Date(event.created_at) >= startDate &&
         new Date(event.created_at) <= now
       );
-
   const totalViews = filteredEvents.length;
   const uniqueUsers = new Set(
     filteredEvents.map(event => event.user_id)
   ).size;
-
   const totalSeconds = filteredEvents.reduce(
     (sum, event) => sum + (event.watched_seconds ?? 0),
     0
   );
-
   const totalHours = (totalSeconds / 3600).toFixed(1);
-
   const hourlyViews = Array.from({ length: 24 }, (_, hour) => ({
     hour,
     count: filteredEvents.filter(event =>
       new Date(event.created_at).getHours() === hour
     ).length,
   }));
-
   const maxHourlyViews = Math.max(
     ...hourlyViews.map(item => item.count),
     1
   );
-
   const videoViews = videos.map(video => ({
     ...video,
     views: filteredEvents.filter(
       event => event.video_id === video.id
     ).length,
   })).sort((a, b) => b.views - a.views);
-
   const currentFeatured = videos.find(video => video.is_featured);
-
   return (
     <main style={{
       minHeight: "100vh",
@@ -435,7 +362,6 @@ export default function AdminPage() {
       <p style={{ color: "#aaa" }}>
         作品の登録・編集・公開設定・削除を行います。
       </p>
-
       <section style={{
         maxWidth: 700,
         marginTop: 35,
@@ -445,7 +371,6 @@ export default function AdminPage() {
         border: "1px solid #393328"
       }}>
         <h2>{editingId ? "作品情報を編集" : "新しい作品を登録"}</h2>
-
         <form onSubmit={saveVideo} style={{ display: "grid", gap: 18 }}>
           <label>
             作品名
@@ -456,7 +381,6 @@ export default function AdminPage() {
               required
             />
           </label>
-
           <label>
             ジャンル
             <input
@@ -466,7 +390,15 @@ export default function AdminPage() {
               required
             />
           </label>
-
+          <label>
+            監督名
+            <input
+              style={inputStyle}
+              value={director}
+              onChange={e => setDirector(e.target.value)}
+              placeholder="例：山田太郎"
+            />
+          </label>
           <label>
             作品の尺（分）
             <input
@@ -479,7 +411,6 @@ export default function AdminPage() {
               placeholder="例：120"
             />
           </label>
-
           <div style={{
             padding: 18,
             background: "#191713",
@@ -489,12 +420,10 @@ export default function AdminPage() {
             <h3 style={{ color: GOLD, marginTop: 0 }}>
               ポスター画像
             </h3>
-
             <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>
               作品一覧に表示する縦長の画像です。
               2:3（例：1000 × 1500 px）を推奨します。
             </p>
-
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -502,13 +431,11 @@ export default function AdminPage() {
                 setSelectedPosterFile(e.target.files?.[0] ?? null)
               }
             />
-
             {selectedPosterFile && (
               <p style={{ color: "#62d69b", fontSize: 13 }}>
                 選択中：{selectedPosterFile.name}
               </p>
             )}
-
             {(posterPreviewUrl || posterUrl) ? (
               <img
                 src={posterPreviewUrl || posterUrl}
@@ -529,7 +456,6 @@ export default function AdminPage() {
               </p>
             )}
           </div>
-
           <div style={{
             padding: 18,
             background: "#191713",
@@ -539,12 +465,10 @@ export default function AdminPage() {
             <h3 style={{ color: GOLD, marginTop: 0 }}>
               YouTube動画
             </h3>
-
             <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>
               YouTubeに限定公開で投稿した動画のURLを貼り付けてください。
               例：https://www.youtube.com/watch?v=xxxxxxxxxxx
             </p>
-
             <input
               type="url"
               style={inputStyle}
@@ -553,7 +477,6 @@ export default function AdminPage() {
               placeholder="https://www.youtube.com/watch?v=..."
               required
             />
-
             {youtubeId ? (
               <div style={{ marginTop: 15 }}>
                 <p style={{ color: "#62d69b", fontSize: 13 }}>
@@ -575,7 +498,6 @@ export default function AdminPage() {
               </p>
             )}
           </div>
-
           <div style={{
             padding: 18,
             background: "#191713",
@@ -585,12 +507,10 @@ export default function AdminPage() {
             <h3 style={{ color: GOLD, marginTop: 0 }}>
               メインビジュアル画像
             </h3>
-
             <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>
               トップページ上部に表示する横長の画像です。
               1920 × 1080 px（16:9）を推奨します。
             </p>
-
             <input
               type="file"
               accept="image/jpeg,image/png,image/webp"
@@ -598,13 +518,11 @@ export default function AdminPage() {
                 setSelectedHeroFile(e.target.files?.[0] ?? null)
               }
             />
-
             {selectedHeroFile && (
               <p style={{ color: "#62d69b", fontSize: 13 }}>
                 選択中：{selectedHeroFile.name}
               </p>
             )}
-
             {(heroPreviewUrl || heroUrl) && (
               <img
                 src={heroPreviewUrl || heroUrl}
@@ -616,14 +534,12 @@ export default function AdminPage() {
                 }}
               />
             )}
-
             {!selectedHeroFile && !heroUrl && (
               <p style={{ color: "#777", fontSize: 12 }}>
                 メインビジュアル画像はまだ登録されていません。
               </p>
             )}
           </div>
-
           <label>
             作品説明
             <textarea
@@ -633,7 +549,6 @@ export default function AdminPage() {
               onChange={e => setDescription(e.target.value)}
             />
           </label>
-
           <div style={{
             padding: 18,
             background: "#191713",
@@ -643,18 +558,15 @@ export default function AdminPage() {
             <h3 style={{ color: GOLD, marginTop: 0 }}>
               配信開始日
             </h3>
-
             <p style={{ color: "#aaa", fontSize: 13 }}>
               配信予定作品の場合、配信開始日を設定してください。
             </p>
-
             <input
               type="date"
               value={releaseDate}
               onChange={e => setReleaseDate(e.target.value)}
               style={inputStyle}
             />
-
             {releaseDate && (
               <p style={{ color: GOLD, fontSize: 14 }}>
                 配信開始予定：
@@ -663,7 +575,6 @@ export default function AdminPage() {
               </p>
             )}
           </div>
-
           <label style={{ display: "flex", gap: 10, alignItems: "center" }}>
             <input
               type="checkbox"
@@ -672,12 +583,10 @@ export default function AdminPage() {
             />
             公開する（作品一覧に表示する）
           </label>
-
           <p style={{ color: "#aaa", fontSize: 12, marginTop: -12 }}>
             配信前の作品はチェックを外したまま登録してください。
             メインビジュアルには設定できます。
           </p>
-
           <button
             type="submit"
             disabled={loading}
@@ -697,7 +606,6 @@ export default function AdminPage() {
                 ? "変更を保存する"
                 : "作品を登録する"}
           </button>
-
           {editingId && (
             <button
               type="button"
@@ -709,13 +617,11 @@ export default function AdminPage() {
           )}
         </form>
       </section>
-
       {message && (
         <p style={{ marginTop: 20, color: GOLD }}>
           {message}
         </p>
       )}
-
       <section style={{
         marginTop: 45,
         padding: 25,
@@ -724,19 +630,16 @@ export default function AdminPage() {
         borderRadius: 10
       }}>
         <h2 style={{ color: GOLD }}>メインビジュアル設定</h2>
-
         {currentFeatured ? (
           <>
             <p>現在のメインビジュアル</p>
             <h3>{currentFeatured.title}</h3>
-
             {currentFeatured.release_date && (
               <p style={{ color: GOLD }}>
                 {Number(currentFeatured.release_date.split("-")[1])}月
                 {Number(currentFeatured.release_date.split("-")[2])}日 配信開始
               </p>
             )}
-
             {currentFeatured.hero_url ? (
               <img
                 src={currentFeatured.hero_url}
@@ -752,7 +655,6 @@ export default function AdminPage() {
                 この作品にはメインビジュアル画像が登録されていません。
               </p>
             )}
-
             <button
               onClick={() => setFeatured(null)}
               disabled={loading}
@@ -766,11 +668,9 @@ export default function AdminPage() {
             メインビジュアルはまだ設定されていません。
           </p>
         )}
-
         <p style={{ color: "#aaa", fontSize: 13, marginTop: 20 }}>
           公開中・配信予定を問わず、登録作品から選択できます。
         </p>
-
         {videos.map(video => (
           <div
             key={video.id}
@@ -800,7 +700,6 @@ export default function AdminPage() {
                 </p>
               )}
             </div>
-
             <button
               onClick={() => setFeatured(video)}
               disabled={loading || video.is_featured}
@@ -818,12 +717,10 @@ export default function AdminPage() {
             </button>
           </div>
         ))}
-
         {videos.length === 0 && (
           <p style={{ color: "#aaa" }}>登録作品がありません。</p>
         )}
       </section>
-
       <section style={{
         marginTop: 55,
         padding: 25,
@@ -844,7 +741,6 @@ export default function AdminPage() {
               hamazon prime の視聴状況
             </p>
           </div>
-
           <button
             onClick={refreshAll}
             style={{
@@ -860,7 +756,6 @@ export default function AdminPage() {
             データを更新
           </button>
         </div>
-
         <div style={{
           display: "flex",
           flexWrap: "wrap",
@@ -885,15 +780,12 @@ export default function AdminPage() {
             </button>
           ))}
         </div>
-
         <p style={{ color: "#aaa", fontSize: 12, marginTop: 15 }}>
           集計期間：{period}
         </p>
-
         {analyticsMessage && (
           <p style={{ color: "#ff7777" }}>{analyticsMessage}</p>
         )}
-
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))",
@@ -929,12 +821,10 @@ export default function AdminPage() {
             </div>
           ))}
         </div>
-
         <h3 style={{ marginTop: 40 }}>時間帯別の視聴回数</h3>
         <p style={{ color: "#aaa", fontSize: 12 }}>
           視聴を開始した時刻を1時間ごとに集計しています。
         </p>
-
         <div style={{
           display: "grid",
           gridTemplateColumns: "repeat(12, minmax(0, 1fr))",
@@ -970,9 +860,7 @@ export default function AdminPage() {
             </div>
           ))}
         </div>
-
         <h3 style={{ marginTop: 40 }}>作品別の視聴回数</h3>
-
         <div style={{ display: "grid", gap: 12 }}>
           {videoViews.map(video => (
             <div
@@ -991,22 +879,18 @@ export default function AdminPage() {
               <strong style={{ color: GOLD }}>{video.views} 回</strong>
             </div>
           ))}
-
           {videos.length === 0 && (
             <p style={{ color: "#aaa" }}>登録作品はありません。</p>
           )}
         </div>
-
         {filteredEvents.length === 0 && (
           <p style={{ color: "#aaa", marginTop: 20 }}>
             選択した期間の視聴データはありません。
           </p>
         )}
       </section>
-
       <section style={{ marginTop: 55 }}>
         <h2>登録済み作品（{videos.length}作品）</h2>
-
         <div style={{ display: "grid", gap: 15, marginTop: 20 }}>
           {videos.map(video => (
             <div
@@ -1019,14 +903,12 @@ export default function AdminPage() {
               }}
             >
               <strong style={{ fontSize: 17 }}>{video.title}</strong>
-
               <p style={{ color: "#aaa", fontSize: 13 }}>
                 {video.genre ?? "ジャンル未設定"}
                 {video.duration_seconds
                   ? ` ｜ ${formatDuration(video.duration_seconds)}`
                   : ""}
               </p>
-
               {video.poster_url && (
                 <img
                   src={video.poster_url}
@@ -1040,25 +922,21 @@ export default function AdminPage() {
                   }}
                 />
               )}
-
               <p>
                 公開状態：
                 <span style={{ color: video.published ? "#62d69b" : GOLD }}>
                   {video.published ? "公開中" : "非公開・配信予定"}
                 </span>
               </p>
-
               {video.release_date && (
                 <p style={{ color: GOLD, fontSize: 13 }}>
                   {Number(video.release_date.split("-")[1])}月
                   {Number(video.release_date.split("-")[2])}日 配信開始
                 </p>
               )}
-
               <p style={{ color: GOLD, fontSize: 12 }}>
                 {video.is_featured ? "★ メインビジュアル設定中" : ""}
               </p>
-
               <div style={{
                 display: "flex",
                 flexWrap: "wrap",
@@ -1070,14 +948,12 @@ export default function AdminPage() {
                 >
                   編集
                 </button>
-
                 <button
                   onClick={() => togglePublished(video)}
                   style={inputStyle}
                 >
                   {video.published ? "非公開にする" : "公開する"}
                 </button>
-
                 <button
                   onClick={() => deleteVideo(video.id)}
                   style={{ ...inputStyle, color: "#ff7777" }}
@@ -1087,7 +963,6 @@ export default function AdminPage() {
               </div>
             </div>
           ))}
-
           {videos.length === 0 && (
             <p style={{ color: "#aaa" }}>登録された作品はありません。</p>
           )}
