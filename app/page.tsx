@@ -34,19 +34,11 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [loading, setLoading] = useState(true);
-  const [showIntro, setShowIntro] = useState(true);
-  const [introLeaving, setIntroLeaving] = useState(false);
+
 
   const gold = "#D6AD55";
 
-  useEffect(() => {
-    const leaveTimer = window.setTimeout(() => setIntroLeaving(true), 4500);
-    const removeTimer = window.setTimeout(() => setShowIntro(false), 5100);
-    return () => {
-      window.clearTimeout(leaveTimer);
-      window.clearTimeout(removeTimer);
-    };
-  }, []);
+ 
 
   useEffect(() => {
     const loadVideos = async () => {
@@ -343,77 +335,6 @@ export default function Home() {
       color: "#ffffff",
       fontFamily: "Arial, sans-serif",
     }}>
-      {showIntro && (
-        <>
-          <style>{`
-            @keyframes introLogoReveal {
-              0% { opacity: 0; transform: translateY(8px) scale(.985); filter: blur(12px); }
-              100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-            }
-            @keyframes introScreenOut { to { opacity: 0; visibility: hidden; } }
-            @keyframes introLightSweep {
-              0% { stroke-dashoffset: 1000; opacity: 0; }
-              12% { opacity: .95; }
-              78% { opacity: .9; }
-              100% { stroke-dashoffset: 0; opacity: 0; }
-            }
-            .intro-screen {
-              position: fixed; inset: 0; z-index: 9999; display: flex;
-              align-items: center; justify-content: center; overflow: hidden;
-              background: #000000;
-            }
-            .intro-screen.intro-leave { animation: introScreenOut .6s ease forwards; }
-            .intro-logo {
-              position: relative; display: inline-block; opacity: 0;
-              animation: introLogoReveal 2s cubic-bezier(.2,.7,.2,1) .65s both;
-            }
-            .intro-wordmark {
-              position: relative; z-index: 2;
-              font-family: Arial, Helvetica, sans-serif;
-              font-size: clamp(39px, 9vw, 76px); font-weight: 800;
-              letter-spacing: -3px; white-space: nowrap;
-              text-shadow: 0 0 24px rgba(255,255,255,.08);
-            }
-            .intro-orbit {
-              position: absolute; inset: 0; width: 100vw; height: 100vh;
-              left: 50%; top: 50%; transform: translate(-50%,-50%);
-              overflow: visible; pointer-events: none; z-index: 3;
-            }
-            .intro-arrow-halo, .intro-arrow-line {
-              fill: none; stroke: #168cff; stroke-linecap: round; stroke-linejoin: round;
-            }
-            .intro-arrow-halo { stroke-width: 13; opacity: .18; filter: drop-shadow(0 0 9px rgba(22,140,255,.5)); }
-            .intro-arrow-line { stroke-width: 6; }
-            .intro-arrow-head { fill: #168cff; stroke: #168cff; stroke-linejoin: round; stroke-width: 2; }
-            .intro-arrow-shine {
-              fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round;
-              stroke-dasharray: 55 945; stroke-dashoffset: 1000; opacity: 0;
-              filter: drop-shadow(0 0 5px #8fd4ff) drop-shadow(0 0 12px #168cff);
-              animation: introLightSweep .85s ease-in-out 3.05s 1 both;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .intro-logo { animation-duration: .01ms; animation-delay: 0ms; }
-              .intro-arrow-shine { animation: none; opacity: 0; }
-            }
-          `}</style>
-          <div className={`intro-screen${introLeaving ? " intro-leave" : ""}`} aria-label="hamazon prime 起動画面">
-            <div style={{ width: "100%", padding: "24px", textAlign: "center" }}>
-              <div className="intro-logo">
-                <div className="intro-wordmark">
-                  <span style={{ color: "#ffffff" }}>hamazon</span>
-                  <span style={{ color: "#00A8E0", marginLeft: 6, textShadow: "0 0 22px rgba(0,168,224,.28)" }}>prime</span>
-                </div>
-                <svg className="intro-orbit" viewBox="0 0 1000 600" preserveAspectRatio="none" role="presentation" aria-hidden="true">
-                  <path className="intro-arrow-halo" d="M 365 350 C 445 405, 555 405, 635 350" />
-                  <path className="intro-arrow-line" d="M 365 350 C 445 405, 555 405, 635 350" />
-                  <path className="intro-arrow-head" d="M 619 354 C 635 341 650 332 665 330 C 662 346 657 360 648 373 C 650 357 641 350 619 354 Z" />
-                  <path className="intro-arrow-shine" pathLength="1000" d="M 365 350 C 445 405, 555 405, 635 350" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </>
-      )}
       <header style={{
         height: 76,
         padding: "0 5%",
