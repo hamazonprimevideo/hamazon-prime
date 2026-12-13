@@ -346,84 +346,54 @@ export default function Home() {
       {showIntro && (
         <>
           <style>{`
-            @keyframes introWordReveal {
-              0% { opacity: 0; transform: translateY(10px) scale(.985); filter: blur(14px); }
-              55% { opacity: .42; filter: blur(6px); }
+            @keyframes introLogoReveal {
+              0% { opacity: 0; transform: translateY(8px) scale(.985); filter: blur(12px); }
               100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
             }
-            @keyframes introStrokeDraw {
-              0% { stroke-dashoffset: 1000; opacity: 0; }
-              4% { opacity: 1; }
-              100% { stroke-dashoffset: 0; opacity: 1; }
-            }
-            @keyframes introArrowHeadReveal {
-              0%, 82% { opacity: 0; transform: scale(.25) rotate(-20deg); }
-              100% { opacity: 1; transform: scale(1) rotate(0); }
-            }
-            @keyframes introCometFlash {
-              0% { opacity: 0; transform: scale(.25); }
-              12% { opacity: 1; transform: scale(1.2); }
-              72% { opacity: 1; transform: scale(1); }
-              100% { opacity: 0; transform: scale(.55); }
-            }
-            @keyframes introSparkPulse {
-              0%, 100% { opacity: 0; transform: scale(.25) rotate(0deg); }
-              35% { opacity: 1; transform: scale(1.6) rotate(45deg); }
-              65% { opacity: .75; transform: scale(.9) rotate(90deg); }
-            }
-            @keyframes introArrowGlow {
-              0%, 100% { filter: drop-shadow(0 0 5px rgba(0,145,255,.55)) drop-shadow(0 0 12px rgba(0,110,255,.3)); }
-              50% { filter: drop-shadow(0 0 12px rgba(105,195,255,.95)) drop-shadow(0 0 30px rgba(0,125,255,.75)); }
-            }
-            @keyframes introStarOrbit {
-              0% { opacity: 0; transform: translateY(8px) scale(.35) rotate(0deg); }
-              18% { opacity: 1; }
-              78% { opacity: .9; }
-              100% { opacity: 0; transform: translateY(-8px) scale(1.1) rotate(100deg); }
-            }
-            .intro-trailing-star { fill: #eaf7ff; opacity: 0; filter: url(#introStarGlow); animation: introStarOrbit .85s ease-out 3.05s both; }
-            .intro-trailing-star.t2 { animation-delay: 3.16s; }
-            .intro-trailing-star.t3 { animation-delay: 3.28s; }
-            .intro-trailing-star.t4 { animation-delay: 3.4s; }
-            .intro-trailing-star.t5 { animation-delay: 3.52s; }
             @keyframes introScreenOut { to { opacity: 0; visibility: hidden; } }
+            @keyframes introLightSweep {
+              0% { stroke-dashoffset: 1000; opacity: 0; }
+              12% { opacity: .95; }
+              78% { opacity: .9; }
+              100% { stroke-dashoffset: 0; opacity: 0; }
+            }
             .intro-screen {
               position: fixed; inset: 0; z-index: 9999; display: flex;
               align-items: center; justify-content: center; overflow: hidden;
               background: #000000;
             }
             .intro-screen.intro-leave { animation: introScreenOut .6s ease forwards; }
+            .intro-logo {
+              position: relative; display: inline-block; opacity: 0;
+              animation: introLogoReveal 2s cubic-bezier(.2,.7,.2,1) .65s both;
+            }
             .intro-wordmark {
-              position: relative; z-index: 2; opacity: 0;
-              animation: introWordReveal 1.8s cubic-bezier(.2,.7,.2,1) .8s both;
+              position: relative; z-index: 2;
               font-family: Arial, Helvetica, sans-serif;
               font-size: clamp(39px, 9vw, 76px); font-weight: 800;
               letter-spacing: -3px; white-space: nowrap;
               text-shadow: 0 0 24px rgba(255,255,255,.08);
             }
-            .intro-logo { position: relative; display: inline-block; }
             .intro-orbit {
               position: absolute; inset: 0; width: 100vw; height: 100vh;
               left: 50%; top: 50%; transform: translate(-50%,-50%);
               overflow: visible; pointer-events: none; z-index: 3;
             }
             .intro-arrow-halo, .intro-arrow-line {
-              fill: none; stroke-linecap: round; stroke-dasharray: 1000; stroke-dashoffset: 1000;
-              opacity: 0; animation: introStrokeDraw .72s cubic-bezier(.15,.8,.2,1) 2.95s both, introArrowGlow 1.1s ease-in-out 3.7s infinite;
+              fill: none; stroke: #168cff; stroke-linecap: round; stroke-linejoin: round;
             }
-            .intro-arrow-halo { stroke: #168cff; stroke-width: 15; filter: url(#introStarGlow); }
-            .intro-arrow-line { stroke: #168cff; stroke-width: 7; filter: url(#introStarGlow); }
-            .intro-arrow-head {
-              opacity: 0; fill: #168cff; filter: url(#introStarGlow);
-              transform-box: fill-box; transform-origin: center;
-              animation: introArrowHeadReveal .22s cubic-bezier(.2,.8,.2,1) 3.48s both, introArrowGlow 1.1s ease-in-out 3.7s infinite;
+            .intro-arrow-halo { stroke-width: 13; opacity: .18; filter: drop-shadow(0 0 9px rgba(22,140,255,.5)); }
+            .intro-arrow-line { stroke-width: 6; }
+            .intro-arrow-head { fill: #168cff; stroke: #168cff; stroke-linejoin: round; stroke-width: 2; }
+            .intro-arrow-shine {
+              fill: none; stroke: #ffffff; stroke-width: 3; stroke-linecap: round;
+              stroke-dasharray: 55 945; stroke-dashoffset: 1000; opacity: 0;
+              filter: drop-shadow(0 0 5px #8fd4ff) drop-shadow(0 0 12px #168cff);
+              animation: introLightSweep .85s ease-in-out 3.05s 1 both;
             }
-            .intro-comet-star { opacity: 0; filter: url(#introStarGlow); animation: introCometFlash .72s ease-out 2.92s both; }
-            .intro-spark { fill: #fff8dc; opacity: 0; filter: url(#introStarGlow); animation: introSparkPulse .7s ease-in-out 3.05s 2; }
-            .intro-spark.s2 { animation-delay: 3.22s; }
-            .intro-spark.s3 { animation-delay: 3.38s; }
             @media (prefers-reduced-motion: reduce) {
-              .intro-wordmark, .intro-arrow-halo, .intro-arrow-line, .intro-arrow-head, .intro-comet-star, .intro-spark, .intro-trailing-star { animation-duration: .01ms; animation-delay: 0ms; }
+              .intro-logo { animation-duration: .01ms; animation-delay: 0ms; }
+              .intro-arrow-shine { animation: none; opacity: 0; }
             }
           `}</style>
           <div className={`intro-screen${introLeaving ? " intro-leave" : ""}`} aria-label="hamazon prime 起動画面">
@@ -434,42 +404,10 @@ export default function Home() {
                   <span style={{ color: "#00A8E0", marginLeft: 6, textShadow: "0 0 22px rgba(0,168,224,.28)" }}>prime</span>
                 </div>
                 <svg className="intro-orbit" viewBox="0 0 1000 600" preserveAspectRatio="none" role="presentation" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="introBlue" x1="0%" y1="100%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#0874d8" />
-                      <stop offset="55%" stopColor="#168cff" />
-                      <stop offset="100%" stopColor="#63c4ff" />
-                    </linearGradient>
-                    <filter id="introStarGlow" x="-120%" y="-120%" width="340%" height="340%">
-                      <feGaussianBlur stdDeviation="4" result="blur" />
-                      <feGaussianBlur stdDeviation="11" in="SourceGraphic" result="wide" />
-                      <feMerge><feMergeNode in="wide" /><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-                    </filter>
-                    <radialGradient id="introCometCore">
-                      <stop offset="0%" stopColor="#ffffff" />
-                      <stop offset="35%" stopColor="#fff7d8" />
-                      <stop offset="100%" stopColor="#f2b943" stopOpacity="0" />
-                    </radialGradient>
-                  </defs>
-                  <path className="intro-arrow-halo" pathLength="1000" d="M 365 350 C 445 405, 555 405, 635 350" />
-                  <path className="intro-arrow-line" pathLength="1000" d="M 365 350 C 445 405, 555 405, 635 350" />
+                  <path className="intro-arrow-halo" d="M 365 350 C 445 405, 555 405, 635 350" />
+                  <path className="intro-arrow-line" d="M 365 350 C 445 405, 555 405, 635 350" />
                   <path className="intro-arrow-head" d="M 619 354 C 635 341 650 332 665 330 C 662 346 657 360 648 373 C 650 357 641 350 619 354 Z" />
-                  <g className="intro-comet-star">
-                    <circle r="29" fill="url(#introCometCore)" />
-                    <path d="M 0 -20 L 3 -4 L 19 0 L 3 4 L 0 20 L -3 4 L -19 0 L -3 -4 Z" fill="#fff9e8" />
-                    <circle r="5" fill="#ffffff" />
-                    <animateMotion dur=".72s" begin="2.92s" fill="freeze" path="M 970 35 C 900 55, 850 115, 790 175 C 735 230, 700 270, 650 300 C 560 352, 450 405, 365 350 C 445 405, 555 405, 635 350" />
-                  </g>
-                  <path className="intro-spark" d="M 0 -10 L 2 -2 L 10 0 L 2 2 L 0 10 L -2 2 L -10 0 L -2 -2 Z" transform="translate(810 155)" />
-                  <path className="intro-spark s2" d="M 0 -9 L 2 -2 L 9 0 L 2 2 L 0 9 L -2 2 L -9 0 L -2 -2 Z" transform="translate(710 265)" />
-                  <path className="intro-spark s3" d="M 0 -8 L 2 -2 L 8 0 L 2 2 L 0 8 L -2 2 L -8 0 L -2 -2 Z" transform="translate(565 390)" />
-                  <g aria-hidden="true">
-                    <path className="intro-trailing-star" d="M 0 -6 L 1.5 -1.5 L 6 0 L 1.5 1.5 L 0 6 L -1.5 1.5 L -6 0 L -1.5 -1.5 Z" transform="translate(390 365)" />
-                    <path className="intro-trailing-star t2" d="M 0 -5 L 1 -1 L 5 0 L 1 1 L 0 5 L -1 1 L -5 0 L -1 -1 Z" transform="translate(455 391)" />
-                    <path className="intro-trailing-star t3" d="M 0 -7 L 1.5 -1.5 L 7 0 L 1.5 1.5 L 0 7 L -1.5 1.5 L -7 0 L -1.5 -1.5 Z" transform="translate(525 394)" />
-                    <path className="intro-trailing-star t4" d="M 0 -5 L 1 -1 L 5 0 L 1 1 L 0 5 L -1 1 L -5 0 L -1 -1 Z" transform="translate(585 375)" />
-                    <circle className="intro-trailing-star t5" r="3" cx="620" cy="355" />
-                  </g>
+                  <path className="intro-arrow-shine" pathLength="1000" d="M 365 350 C 445 405, 555 405, 635 350" />
                 </svg>
               </div>
             </div>
