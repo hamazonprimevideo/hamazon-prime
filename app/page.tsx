@@ -336,19 +336,38 @@ export default function Home() {
       color: "#ffffff",
       fontFamily: "Arial, sans-serif",
     }}>
-      <style jsx global>{`
-        @media (max-width: 600px) {
-          .featured-hero {
-            min-height: auto !important;
-            padding: 240px 6% 40px !important;
-            align-items: flex-end !important;
-            background-size: 100% auto !important;
-            background-position: top center !important;
-            background-repeat: no-repeat !important;
-            background-color: #080808 !important;
-          }
-        }
-      `}</style>
+     
+<style jsx global>{`
+  @media (max-width: 600px) {
+    .featured-hero {
+      min-height: 125vw !important;
+      height: 125vw !important;
+      padding: 0 6% 30px !important;
+      align-items: flex-end !important;
+      background-size: 100% auto !important;
+      background-position: top center !important;
+      background-repeat: no-repeat !important;
+      background-color: #080808 !important;
+    }
+
+    .featured-hero > div {
+      max-width: 100% !important;
+      width: 100% !important;
+      padding-top: 0 !important;
+    }
+
+    .featured-hero h1 {
+      font-size: 32px !important;
+      margin-bottom: 12px !important;
+    }
+
+    .featured-hero p {
+      font-size: 13px !important;
+      line-height: 1.7 !important;
+    }
+  }
+`}</style>
+
 
       <header style={{
         height: 76,
