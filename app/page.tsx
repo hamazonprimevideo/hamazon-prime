@@ -17,6 +17,7 @@ type Video = {
   release_date: string | null;
   release_year: number | null;
   duration_seconds: number | null;
+  created_at?: string;
 };
 
 type Progress = {
@@ -45,6 +46,7 @@ export default function Home() {
   const [userId, setUserId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
+  const [selectedSort, setSelectedSort] = useState("newest");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
@@ -168,6 +170,34 @@ export default function Home() {
       return matchesSearch && matchesGenre;
     });
   }, [videos, search, selectedGenre]);
+
+  const sortedFilteredVideos = useMemo(() => {
+    const sorted = [...filteredVideos];
+
+    sorted.sort((a, b) => {
+      if (selectedSort === "rating") {
+        const ratingA = reviewStats[a.id];
+        const ratingB = reviewStats[b.id];
+        if (!ratingA && !ratingB) return 0;
+        if (!ratingA) return 1;
+        if (!ratingB) return -1;
+        return ratingB.average - ratingA.average || ratingB.count - ratingA.count;
+      }
+
+      if (selectedSort === "yearDesc" || selectedSort === "yearAsc") {
+        const yearA = a.release_year;
+        const yearB = b.release_year;
+        if (!yearA && !yearB) return 0;
+        if (!yearA) return 1;
+        if (!yearB) return -1;
+        return selectedSort === "yearDesc" ? yearB - yearA : yearA - yearB;
+      }
+
+      return new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime();
+    });
+
+    return sorted;
+  }, [filteredVideos, reviewStats, selectedSort]);
 
   const myListVideos = videos.filter((video) => myList.includes(video.id));
 
@@ -937,7 +967,7 @@ export default function Home() {
           display: "flex",
           gap: 10,
           flexWrap: "wrap",
-          marginBottom: 32,
+          marginBottom: 20,
         }}>
           {genres.map((genre) => (
             <button
@@ -958,13 +988,38 @@ export default function Home() {
           ))}
         </div>
 
+        <div style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 10, marginBottom: 24, flexWrap: "wrap" }}>
+          <label htmlFor="works-sort" style={{ color: "#aaaaaa", fontSize: 13 }}>
+            並び替え
+          </label>
+          <select
+            id="works-sort"
+            value={selectedSort}
+            onChange={(event) => setSelectedSort(event.target.value)}
+            style={{
+              minWidth: 170,
+              padding: "10px 12px",
+              background: "#171717",
+              border: "1px solid #444444",
+              color: "#ffffff",
+              borderRadius: 4,
+              fontSize: 13,
+            }}
+          >
+            <option value="newest">新着</option>
+            <option value="rating">評価が高い順</option>
+            <option value="yearDesc">公開年が遅い順</option>
+            <option value="yearAsc">公開年が早い順</option>
+          </select>
+        </div>
+
         {filteredVideos.length === 0 ? (
           <p style={{ color: "#aaaaaa", padding: "30px 0" }}>
             公開中の作品はまだありません。
           </p>
         ) : (
           <div style={worksGrid}>
-            {filteredVideos.map((video) => renderVideoCard(video))}
+            {sortedFilteredVideos.map((video) => renderVideoCard(video))}
           </div>
         )}
       </section>
