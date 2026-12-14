@@ -12,6 +12,10 @@ type Video = {
   poster_url: string | null;
   video_url: string | null;
   hero_url: string | null;
+  detail_image_url: string | null;
+  detail_image_url_2: string | null;
+  cast: string | null;
+  staff: string | null;
   published: boolean;
   is_featured: boolean;
   release_date: string | null;
@@ -76,12 +80,18 @@ export default function AdminPage() {
   const [posterUrl, setPosterUrl] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
   const [heroUrl, setHeroUrl] = useState("");
+  const [detailImageUrl, setDetailImageUrl] = useState("");
+  const [detailImageUrl2, setDetailImageUrl2] = useState("");
+  const [cast, setCast] = useState("");
+  const [staff, setStaff] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
   const [releaseYear, setReleaseYear] = useState("");
   const [published, setPublished] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [selectedPosterFile, setSelectedPosterFile] = useState<File | null>(null);
   const [selectedHeroFile, setSelectedHeroFile] = useState<File | null>(null);
+  const [selectedDetailFile, setSelectedDetailFile] = useState<File | null>(null);
+  const [selectedDetailFile2, setSelectedDetailFile2] = useState<File | null>(null);
   const [posterPreviewUrl, setPosterPreviewUrl] = useState("");
   const [heroPreviewUrl, setHeroPreviewUrl] = useState("");
   const [message, setMessage] = useState("");
@@ -122,8 +132,10 @@ export default function AdminPage() {
   function resetForm() {
     setTitle(""); setDescription(""); setGenre(""); setDirector("");
     setDurationMinutes(""); setPosterUrl(""); setVideoUrl(""); setHeroUrl("");
+    setDetailImageUrl(""); setDetailImageUrl2(""); setCast(""); setStaff("");
     setReleaseDate(""); setReleaseYear(""); setPublished(false); setEditingId(null);
     setSelectedPosterFile(null); setSelectedHeroFile(null);
+    setSelectedDetailFile(null); setSelectedDetailFile2(null);
     setPosterPreviewUrl(""); setHeroPreviewUrl("");
   }
 
@@ -147,6 +159,8 @@ export default function AdminPage() {
     try {
       let uploadedPosterUrl = posterUrl || null;
       let uploadedHeroUrl = heroUrl || null;
+      let uploadedDetailUrl = detailImageUrl || null;
+      let uploadedDetailUrl2 = detailImageUrl2 || null;
       if (selectedPosterFile) {
         uploadedPosterUrl = await uploadImage(selectedPosterFile);
         if (!uploadedPosterUrl) throw new Error("ポスター画像のアップロードに失敗しました。");
@@ -155,10 +169,21 @@ export default function AdminPage() {
         uploadedHeroUrl = await uploadImage(selectedHeroFile);
         if (!uploadedHeroUrl) throw new Error("メインビジュアル画像のアップロードに失敗しました。");
       }
+      if (selectedDetailFile) {
+        uploadedDetailUrl = await uploadImage(selectedDetailFile);
+        if (!uploadedDetailUrl) throw new Error("詳細画像1のアップロードに失敗しました。");
+      }
+      if (selectedDetailFile2) {
+        uploadedDetailUrl2 = await uploadImage(selectedDetailFile2);
+        if (!uploadedDetailUrl2) throw new Error("詳細画像2のアップロードに失敗しました。");
+      }
       const videoData = {
         title, description, genre, director: director.trim() || null,
         poster_url: uploadedPosterUrl, video_url: videoUrl.trim() || null,
-        hero_url: uploadedHeroUrl, release_date: releaseDate || null,
+        hero_url: uploadedHeroUrl,
+        detail_image_url: uploadedDetailUrl, detail_image_url_2: uploadedDetailUrl2,
+        cast: cast.trim() || null, staff: staff.trim() || null,
+        release_date: releaseDate || null,
         release_year: releaseYear.trim() ? Number(releaseYear) : null,
         duration_seconds: durationMinutes.trim() ? Math.round(Number(durationMinutes) * 60) : null,
         published,
@@ -180,9 +205,13 @@ export default function AdminPage() {
     setGenre(video.genre ?? ""); setDirector(video.director ?? "");
     setDurationMinutes(video.duration_seconds ? String(Math.round(video.duration_seconds / 60)) : "");
     setPosterUrl(video.poster_url ?? ""); setVideoUrl(video.video_url ?? "");
-    setHeroUrl(video.hero_url ?? ""); setReleaseDate(video.release_date ?? "");
+    setHeroUrl(video.hero_url ?? "");
+    setDetailImageUrl(video.detail_image_url ?? ""); setDetailImageUrl2(video.detail_image_url_2 ?? "");
+    setCast(video.cast ?? ""); setStaff(video.staff ?? "");
+    setReleaseDate(video.release_date ?? "");
     setReleaseYear(video.release_year != null ? String(video.release_year) : "");
     setPublished(video.published); setSelectedPosterFile(null); setSelectedHeroFile(null);
+    setSelectedDetailFile(null); setSelectedDetailFile2(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -279,7 +308,10 @@ export default function AdminPage() {
             {(heroPreviewUrl || heroUrl) ? <img src={heroPreviewUrl || heroUrl} alt="メインビジュアルのプレビュー" style={{ width: "100%", marginTop: 12, borderRadius: 6 }} /> : <p style={{ color: "#777", fontSize: 12 }}>メインビジュアル画像はまだ登録されていません。</p>}
           </div>
 
-          <label>作品説明<textarea style={inputStyle} rows={4} value={description} onChange={e => setDescription(e.target.value)} /></label>
+          <div style={{ padding: 18, background: "#191713", border: "1px solid #78633c", borderRadius: 8 }}><h3 style={{ color: GOLD, marginTop: 0 }}>作品詳細画像（最大2枚）</h3><p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>作品詳細ページに表示する画像です。メインビジュアル画像とは別に登録できます。</p><label>詳細画像1<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setSelectedDetailFile(e.target.files?.[0] ?? null)} /></label>{selectedDetailFile && <p style={{ color: "#62d69b", fontSize: 13 }}>選択中：{selectedDetailFile.name}</p>}{detailImageUrl && <img src={detailImageUrl} alt="詳細画像1" style={{ width: "100%", maxWidth: 420, marginTop: 10, borderRadius: 6 }} />}<label style={{ display: "block", marginTop: 18 }}>詳細画像2<input type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setSelectedDetailFile2(e.target.files?.[0] ?? null)} /></label>{selectedDetailFile2 && <p style={{ color: "#62d69b", fontSize: 13 }}>選択中：{selectedDetailFile2.name}</p>}{detailImageUrl2 && <img src={detailImageUrl2} alt="詳細画像2" style={{ width: "100%", maxWidth: 420, marginTop: 10, borderRadius: 6 }} />}</div>
+          <label>作品紹介文<textarea style={inputStyle} rows={4} value={description} onChange={e => setDescription(e.target.value)} /></label>
+          <label>キャスト<textarea style={inputStyle} rows={4} value={cast} onChange={e => setCast(e.target.value)} placeholder={"例：主演：〇〇\n出演：〇〇"} /></label>
+          <label>スタッフ<textarea style={inputStyle} rows={4} value={staff} onChange={e => setStaff(e.target.value)} placeholder={"例：監督：〇〇\n脚本：〇〇\n撮影：〇〇"} /></label>
 
           <div style={{ padding: 18, background: "#191713", border: "1px solid #78633c", borderRadius: 8 }}>
             <h3 style={{ color: GOLD, marginTop: 0 }}>公開年</h3>
