@@ -1,0 +1,366 @@
+
+"use client";
+
+import { useCallback, useEffect, useRef } from "react";
+import { supabase } from "@/lib/supabase";
+
+declare global {
+  interface Window {
+    YT?: any;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+type Props = {
+  databaseVideoId: string;
+  youtubeVideoId: string;
+  userId: string;
+};
+
+export default function WatchTracker({
+  databaseVideoId,
+  youtubeVideoId,
+  userId,
+}: Props) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const playerRef = useRef<any>(null);
+  const eventIdRef = useRef<string | null>(null);
+  const sessionIdRef = useRef<string | null>(null);
+  const totalWatchedRef = useRef(0);
+  const lastPositionRef = useRef<number | null>(null);
+  const durationRef = useRef(0);
+  const playingRef = useRef(false);
+  const savingRef = useRef(false);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const mountedRef = useRef(true);
+
+  const saveProgress = useCallback(async () => {
+    if (!userId || !databaseVideoId) return;
+
+    const position = Math.max(
+      0,
+      Math.floor(playerRef.current?.getCurrentTime?.() || 0)
+    );
+
+    const duration = Math.max(
+      0,
+      Math.floor(playerRef.current?.getDuration?.() || durationRef.current)
+    );
+
+    if (position > 0) {
+      await supabase.from("watch_progress").upsert(
+        {
+          user_id: userId,
+          video_id: databaseVideoId,
+          watched_seconds: position,
+          updated_at: new Date().toISOString(),
+        },
+        { onConflict: "user_id,video_id" }
+      );
+    }
+
+    if (eventIdRef.current) {
+      await supabase
+        .from("watch_events")
+        .update({
+          watched_seconds: totalWatchedRef.current,
+          position_seconds: position,
+          duration_seconds: duration,
+          updated_at: new Date().toISOString(),
+        })
+        .eq("id", eventIdRef.current);
+    }
+  }, [databaseVideoId, userId]);
+
+  const startSession = useCallback(async () => {
+    if (eventIdRef.current || !userId || !databaseVideoId) return;
+
+    const sessionId = crypto.randomUUID();
+    sessionIdRef.current = sessionId;
+
+    const position = Math.max(
+      0,
+      Math.floor(playerRef.current?.getCurrentTime?.() || 0)
+    );
+
+    const duration = Math.max(
+      0,
+      Math.floor(playerRef.current?.getDuration?.() || 0)
+    );
+
+    durationRef.current = duration;
+
+    const { data, error } = await supabase
+      .from("watch_events")
+      .insert({
+        user_id: userId,
+        video_id: databaseVideoId,
+        event_type: "play",
+        watched_seconds: 0,
+        session_id: sessionId,
+        position_seconds: position,
+        duration_seconds: duration,
+        completed: false,
+      })
+      .select("id")
+      .single();
+
+    if (error) {
+      console.error("視聴開始記録エラー:", error.message);
+      sessionIdRef.current = null;
+      return;
+    }
+
+    eventIdRef.current = data.id;
+  }, [databaseVideoId, userId]);
+
+  const flush = useCallback(async (completed = false) => {
+    if (savingRef.current) return;
+
+    savingRef.current = true;
+
+    try {
+      const position = Math.max(
+        0,
+        Math.floor(playerRef.current?.getCurrentTime?.() || 0)
+      );
+
+      const duration = Math.max(
+        0,
+        Math.floor(playerRef.current?.getDuration?.() || durationRef.current)
+      );
+
+      durationRef.current = duration;
+
+      if (userId && databaseVideoId && position > 0) {
+        const { error } = await supabase.from("watch_progress").upsert(
+          {
+            user_id: userId,
+            video_id: databaseVideoId,
+            watched_seconds: completed ? 0 : position,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: "user_id,video_id" }
+        );
+
+        if (error) {
+          console.error("視聴位置の保存エラー:", error.message);
+        }
+      }
+
+      if (eventIdRef.current) {
+        const updateData: {
+          watched_seconds: number;
+          position_seconds: number;
+          duration_seconds: number;
+          completed: boolean;
+          event_type?: string;
+          updated_at: string;
+        } = {
+          watched_seconds: totalWatchedRef.current,
+          position_seconds: position,
+          duration_seconds: duration,
+          completed,
+          updated_at: new Date().toISOString(),
+        };
+
+        if (completed) {
+          updateData.event_type = "complete";
+        }
+
+        const { error } = await supabase
+          .from("watch_events")
+          .update(updateData)
+          .eq("id", eventIdRef.current);
+
+        if (error) {
+          console.error("視聴イベント保存エラー:", error.message);
+        }
+      }
+    } finally {
+      savingRef.current = false;
+    }
+  }, [databaseVideoId, userId]);
+
+  useEffect(() => {
+    mountedRef.current = true;
+
+    let destroyed = false;
+
+    async function loadYouTubeAPI() {
+      if (window.YT?.Player) return;
+
+      await new Promise<void>((resolve) => {
+        const previousCallback = window.onYouTubeIframeAPIReady;
+
+        window.onYouTubeIframeAPIReady = () => {
+          previousCallback?.();
+          resolve();
+        };
+
+        const existingScript = document.querySelector(
+          'script[src="https://www.youtube.com/iframe_api"]'
+        );
+
+        if (!existingScript) {
+          const script = document.createElement("script");
+          script.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(script);
+        }
+      });
+    }
+
+    async function initializePlayer() {
+      await loadYouTubeAPI();
+
+      if (destroyed || !containerRef.current || !window.YT?.Player) {
+        return;
+      }
+
+      playerRef.current = new window.YT.Player(containerRef.current, {
+        videoId: youtubeVideoId,
+        playerVars: {
+          autoplay: 1,
+          rel: 0,
+          playsinline: 1,
+        },
+        events: {
+          onReady: (event: any) => {
+            playerRef.current = event.target;
+            durationRef.current = Math.floor(
+              event.target.getDuration() || 0
+            );
+          },
+
+          onStateChange: async (event: any) => {
+            const YT = window.YT;
+
+            if (event.data === YT.PlayerState.PLAYING) {
+              playingRef.current = true;
+
+              if (intervalRef.current) {
+                clearInterval(intervalRef.current);
+              }
+
+              await startSession();
+
+              if (destroyed) return;
+
+              lastPositionRef.current = Math.floor(
+                playerRef.current.getCurrentTime() || 0
+              );
+
+              intervalRef.current = setInterval(() => {
+                if (!playingRef.current || !playerRef.current) return;
+
+                const currentPosition = Math.floor(
+                  playerRef.current.getCurrentTime() || 0
+                );
+
+                const previousPosition = lastPositionRef.current;
+
+                if (previousPosition !== null) {
+                  const difference = currentPosition - previousPosition;
+
+                  if (difference > 0 && difference <= 7) {
+                    totalWatchedRef.current += difference;
+                  }
+                }
+
+                lastPositionRef.current = currentPosition;
+
+                void flush(false);
+              }, 5000);
+            }
+
+            if (event.data === YT.PlayerState.PAUSED) {
+              playingRef.current = false;
+              lastPositionRef.current = null;
+
+              if (intervalRef.current) {
+                clearInterval(intervalRef.current);
+                intervalRef.current = null;
+              }
+
+              void flush(false);
+            }
+
+            if (event.data === YT.PlayerState.ENDED) {
+              playingRef.current = false;
+
+              if (intervalRef.current) {
+                clearInterval(intervalRef.current);
+                intervalRef.current = null;
+              }
+
+              const duration = Math.floor(
+                playerRef.current?.getDuration?.() || durationRef.current
+              );
+
+              if (duration > 0) {
+                durationRef.current = duration;
+              }
+
+              void flush(true);
+            }
+
+            if (event.data === YT.PlayerState.BUFFERING) {
+              lastPositionRef.current = Math.floor(
+                playerRef.current?.getCurrentTime?.() || 0
+              );
+            }
+          },
+        },
+      });
+    }
+
+    void initializePlayer();
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "hidden") {
+        void flush(false);
+      }
+    };
+
+    const handlePageHide = () => {
+      void flush(false);
+    };
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("pagehide", handlePageHide);
+
+    return () => {
+      destroyed = true;
+      mountedRef.current = false;
+      playingRef.current = false;
+
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+        intervalRef.current = null;
+      }
+
+      void flush(false);
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+      window.removeEventListener("pagehide", handlePageHide);
+
+      if (playerRef.current?.destroy) {
+        playerRef.current.destroy();
+      }
+    };
+  }, [youtubeVideoId, startSession, flush]);
+
+  return (
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        height: "100%",
+        minHeight: 200,
+      }}
+    />
+  );
+}

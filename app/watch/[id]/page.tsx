@@ -2,6 +2,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import WatchTracker from "./WatchTracker";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
@@ -41,7 +42,8 @@ function getYouTubeId(url: string): string | null {
     if (
       parsed.hostname === "www.youtube.com" ||
       parsed.hostname === "youtube.com" ||
-      parsed.hostname === "m.youtube.com"
+      parsed.hostname === "m.youtube.com" ||
+      parsed.hostname === "www.youtube-nocookie.com"
     ) {
       let id: string | null = null;
 
@@ -72,11 +74,13 @@ function formatDate(date: string) {
 }
 
 function StarDisplay({ rating }: { rating: number }) {
+  const safeRating = Math.max(0, Math.min(5, Math.round(rating)));
+
   return (
     <span style={{ color: "#D6AD55", letterSpacing: 2 }}>
-      {"★".repeat(rating)}
+      {"★".repeat(safeRating)}
       <span style={{ color: "#555" }}>
-        {"☆".repeat(5 - rating)}
+        {"☆".repeat(5 - safeRating)}
       </span>
     </span>
   );
@@ -246,10 +250,10 @@ function WatchPageContent() {
           video_id: video.id,
           user_id: userId,
           nickname: cleanNickname,
-rating,
-comment: cleanComment,
-review_text: cleanComment,
-gender,
+          rating,
+          comment: cleanComment,
+          review_text: cleanComment,
+          gender,
           updated_at: new Date().toISOString(),
         },
         {
@@ -301,14 +305,16 @@ gender,
 
   if (loading) {
     return (
-      <main style={{
-        minHeight: "100vh",
-        background: "#080808",
-        color: "white",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center"
-      }}>
+      <main
+        style={{
+          minHeight: "100vh",
+          background: "#080808",
+          color: "white",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
         読み込み中...
       </main>
     );
@@ -316,12 +322,14 @@ gender,
 
   if (errorMessage || !video) {
     return (
-      <main style={{
-        minHeight: "100vh",
-        background: "#080808",
-        color: "white",
-        padding: 40
-      }}>
+      <main
+        style={{
+          minHeight: "100vh",
+          background: "#080808",
+          color: "white",
+          padding: 40,
+        }}
+      >
         <p style={{ color: "#D6AD55" }}>
           {errorMessage || "作品を表示できません。"}
         </p>
@@ -334,7 +342,7 @@ gender,
             color: "#111",
             border: "none",
             borderRadius: 5,
-            cursor: "pointer"
+            cursor: "pointer",
           }}
         >
           トップページへ戻る
@@ -358,19 +366,23 @@ gender,
       : 0;
 
   return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#080808",
-      color: "white",
-      paddingBottom: 60
-    }}>
-      <header style={{
-        padding: "20px 5%",
-        borderBottom: "1px solid #292929",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center"
-      }}>
+    <main
+      style={{
+        minHeight: "100vh",
+        background: "#080808",
+        color: "white",
+        paddingBottom: 60,
+      }}
+    >
+      <header
+        style={{
+          padding: "20px 5%",
+          borderBottom: "1px solid #292929",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}
+      >
         <button
           onClick={() => router.push("/")}
           style={{
@@ -379,7 +391,7 @@ gender,
             color: "#D6AD55",
             fontSize: 23,
             fontWeight: "bold",
-            cursor: "pointer"
+            cursor: "pointer",
           }}
         >
           hamazon <span style={{ color: "#D6AD55" }}>prime</span>
@@ -393,48 +405,48 @@ gender,
             color: "white",
             padding: "9px 15px",
             borderRadius: 5,
-            cursor: "pointer"
+            cursor: "pointer",
           }}
         >
           戻る
         </button>
       </header>
 
-      <section style={{
-        width: "90%",
-        maxWidth: 1200,
-        margin: "35px auto 0"
-      }}>
-        <div style={{
-          width: "100%",
-          aspectRatio: "16 / 9",
-          background: "#000",
-          borderRadius: 8,
-          overflow: "hidden",
-          border: "1px solid #333"
-        }}>
+      <section
+        style={{
+          width: "90%",
+          maxWidth: 1200,
+          margin: "35px auto 0",
+        }}
+      >
+        <div
+          style={{
+            width: "100%",
+            aspectRatio: "16 / 9",
+            background: "#000",
+            borderRadius: 8,
+            overflow: "hidden",
+            border: "1px solid #333",
+          }}
+        >
           {youtubeId ? (
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`}
-              title={video.title}
-              style={{
-                width: "100%",
-                height: "100%",
-                border: 0
-              }}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowFullScreen
+            <WatchTracker
+              databaseVideoId={video.id}
+              youtubeVideoId={youtubeId}
+              userId={userId}
             />
           ) : (
-            <div style={{
-              height: "100%",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              padding: 20,
-              textAlign: "center",
-              color: "#aaa"
-            }}>
+            <div
+              style={{
+                height: "100%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: 20,
+                textAlign: "center",
+                color: "#aaa",
+              }}
+            >
               <p>
                 この作品には有効なYouTube動画URLが登録されていません。
                 管理画面からYouTube URLを登録してください。
@@ -445,106 +457,128 @@ gender,
 
         <div style={{ marginTop: 30 }}>
           {video.genre && (
-            <p style={{
-              color: "#D6AD55",
-              fontSize: 14,
-              marginBottom: 10
-            }}>
+            <p
+              style={{
+                color: "#D6AD55",
+                fontSize: 14,
+                marginBottom: 10,
+              }}
+            >
               {video.genre}
             </p>
           )}
 
-          <h1 style={{
-            fontSize: 30,
-            margin: "0 0 18px"
-          }}>
+          <h1
+            style={{
+              fontSize: 30,
+              margin: "0 0 18px",
+            }}
+          >
             {video.title}
           </h1>
 
           {video.description && (
-            <p style={{
-              color: "#ccc",
-              fontSize: 15,
-              lineHeight: 1.9,
-              whiteSpace: "pre-wrap"
-            }}>
+            <p
+              style={{
+                color: "#ccc",
+                fontSize: 15,
+                lineHeight: 1.9,
+                whiteSpace: "pre-wrap",
+              }}
+            >
               {video.description}
             </p>
           )}
         </div>
 
         {/* レビュー */}
-        <section style={{
-          marginTop: 65,
-          borderTop: "1px solid #333",
-          paddingTop: 35
-        }}>
-          <h2 style={{
-            fontSize: 25,
-            marginBottom: 20
-          }}>
+        <section
+          style={{
+            marginTop: 65,
+            borderTop: "1px solid #333",
+            paddingTop: 35,
+          }}
+        >
+          <h2
+            style={{
+              fontSize: 25,
+              marginBottom: 20,
+            }}
+          >
             レビュー
           </h2>
 
-          <div style={{
-            background: "#151515",
-            border: "1px solid #333",
-            borderRadius: 10,
-            padding: 22,
-            marginBottom: 35
-          }}>
-            <div style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 15,
-              flexWrap: "wrap"
-            }}>
-              <span style={{
-                color: "#D6AD55",
-                fontSize: 32,
-                fontWeight: "bold"
-              }}>
+          <div
+            style={{
+              background: "#151515",
+              border: "1px solid #333",
+              borderRadius: 10,
+              padding: 22,
+              marginBottom: 35,
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 15,
+                flexWrap: "wrap",
+              }}
+            >
+              <span
+                style={{
+                  color: "#D6AD55",
+                  fontSize: 32,
+                  fontWeight: "bold",
+                }}
+              >
                 {reviews.length > 0
                   ? averageRating.toFixed(1)
                   : "—"}
               </span>
 
               <div>
-                <StarDisplay
-                  rating={Math.round(averageRating)}
-                />
-                <p style={{
-                  color: "#999",
-                  fontSize: 13,
-                  margin: "5px 0 0"
-                }}>
+                <StarDisplay rating={averageRating} />
+                <p
+                  style={{
+                    color: "#999",
+                    fontSize: 13,
+                    margin: "5px 0 0",
+                  }}
+                >
                   {reviews.length}件のレビュー
                 </p>
               </div>
             </div>
           </div>
 
-          <div style={{
-            background: "#151515",
-            border: "1px solid #333",
-            borderRadius: 10,
-            padding: 22,
-            marginBottom: 35
-          }}>
-            <h3 style={{
-              fontSize: 19,
-              marginTop: 0,
-              marginBottom: 20
-            }}>
+          <div
+            style={{
+              background: "#151515",
+              border: "1px solid #333",
+              borderRadius: 10,
+              padding: 22,
+              marginBottom: 35,
+            }}
+          >
+            <h3
+              style={{
+                fontSize: 19,
+                marginTop: 0,
+                marginBottom: 20,
+              }}
+            >
               {ownReview ? "あなたのレビュー" : "レビューを投稿する"}
             </h3>
 
-            <label style={{
-              display: "block",
-              color: "#ccc",
-              marginBottom: 9,
-              fontSize: 14
-            }}>
+            <label
+              style={{
+                display: "block",
+                color: "#ccc",
+                marginBottom: 9,
+                fontSize: 14,
+              }}
+            >
               ニックネーム（20文字以内）
             </label>
 
@@ -563,24 +597,28 @@ gender,
                 borderRadius: 6,
                 color: "white",
                 fontSize: 15,
-                marginBottom: 20
+                marginBottom: 20,
               }}
             />
 
-            <label style={{
-              display: "block",
-              color: "#ccc",
-              marginBottom: 9,
-              fontSize: 14
-            }}>
+            <label
+              style={{
+                display: "block",
+                color: "#ccc",
+                marginBottom: 9,
+                fontSize: 14,
+              }}
+            >
               性別
             </label>
 
-            <div style={{
-              display: "flex",
-              gap: 10,
-              marginBottom: 22
-            }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 10,
+                marginBottom: 22,
+              }}
+            >
               {["男性", "女性"].map((value) => (
                 <button
                   key={value}
@@ -589,14 +627,14 @@ gender,
                   style={{
                     padding: "10px 24px",
                     borderRadius: 6,
-                    border: gender === value
-                      ? "1px solid #D6AD55"
-                      : "1px solid #555",
-                    background: gender === value
-                      ? "#D6AD55"
-                      : "#080808",
+                    border:
+                      gender === value
+                        ? "1px solid #D6AD55"
+                        : "1px solid #555",
+                    background:
+                      gender === value ? "#D6AD55" : "#080808",
                     color: gender === value ? "#111" : "white",
-                    cursor: "pointer"
+                    cursor: "pointer",
                   }}
                 >
                   {value}
@@ -604,20 +642,24 @@ gender,
               ))}
             </div>
 
-            <label style={{
-              display: "block",
-              color: "#ccc",
-              marginBottom: 9,
-              fontSize: 14
-            }}>
+            <label
+              style={{
+                display: "block",
+                color: "#ccc",
+                marginBottom: 9,
+                fontSize: 14,
+              }}
+            >
               作品の評価
             </label>
 
-            <div style={{
-              display: "flex",
-              gap: 7,
-              marginBottom: 22
-            }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 7,
+                marginBottom: 22,
+              }}
+            >
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
                   key={star}
@@ -630,27 +672,31 @@ gender,
                     color: star <= rating ? "#D6AD55" : "#555",
                     fontSize: 36,
                     cursor: "pointer",
-                    padding: 0
+                    padding: 0,
                   }}
                 >
                   ★
                 </button>
               ))}
-              <span style={{
-                color: "#D6AD55",
-                alignSelf: "center",
-                marginLeft: 8
-              }}>
+              <span
+                style={{
+                  color: "#D6AD55",
+                  alignSelf: "center",
+                  marginLeft: 8,
+                }}
+              >
                 {rating} / 5
               </span>
             </div>
 
-            <label style={{
-              display: "block",
-              color: "#ccc",
-              marginBottom: 9,
-              fontSize: 14
-            }}>
+            <label
+              style={{
+                display: "block",
+                color: "#ccc",
+                marginBottom: 9,
+                fontSize: 14,
+              }}
+            >
               感想（1,000文字以内）
             </label>
 
@@ -671,35 +717,41 @@ gender,
                 fontSize: 15,
                 lineHeight: 1.7,
                 resize: "vertical",
-                marginBottom: 8
+                marginBottom: 8,
               }}
             />
 
-            <p style={{
-              color: "#888",
-              textAlign: "right",
-              fontSize: 12,
-              marginTop: 0
-            }}>
+            <p
+              style={{
+                color: "#888",
+                textAlign: "right",
+                fontSize: 12,
+                marginTop: 0,
+              }}
+            >
               {comment.length} / 1000文字
             </p>
 
             {reviewMessage && (
-              <p style={{
-                color: "#D6AD55",
-                fontSize: 14,
-                marginTop: 15
-              }}>
+              <p
+                style={{
+                  color: "#D6AD55",
+                  fontSize: 14,
+                  marginTop: 15,
+                }}
+              >
                 {reviewMessage}
               </p>
             )}
 
-            <div style={{
-              display: "flex",
-              gap: 10,
-              flexWrap: "wrap",
-              marginTop: 15
-            }}>
+            <div
+              style={{
+                display: "flex",
+                gap: 10,
+                flexWrap: "wrap",
+                marginTop: 15,
+              }}
+            >
               <button
                 type="button"
                 onClick={submitReview}
@@ -712,7 +764,7 @@ gender,
                   borderRadius: 6,
                   fontWeight: "bold",
                   cursor: saving ? "wait" : "pointer",
-                  opacity: saving ? 0.6 : 1
+                  opacity: saving ? 0.6 : 1,
                 }}
               >
                 {saving
@@ -732,7 +784,7 @@ gender,
                     color: "#ccc",
                     border: "1px solid #666",
                     borderRadius: 6,
-                    cursor: "pointer"
+                    cursor: "pointer",
                   }}
                 >
                   レビューを削除
@@ -741,10 +793,12 @@ gender,
             </div>
           </div>
 
-          <h3 style={{
-            fontSize: 19,
-            marginBottom: 20
-          }}>
+          <h3
+            style={{
+              fontSize: 19,
+              marginBottom: 20,
+            }}
+          >
             みんなのレビュー
           </h3>
 
@@ -753,10 +807,12 @@ gender,
               レビューを読み込み中...
             </p>
           ) : reviews.length === 0 ? (
-            <p style={{
-              color: "#999",
-              padding: "20px 0"
-            }}>
+            <p
+              style={{
+                color: "#999",
+                padding: "20px 0",
+              }}
+            >
               まだレビューはありません。最初のレビューを投稿してみましょう。
             </p>
           ) : (
@@ -766,52 +822,60 @@ gender,
                   key={review.id}
                   style={{
                     borderBottom: "1px solid #333",
-                    padding: "22px 0"
+                    padding: "22px 0",
                   }}
                 >
-                  <div style={{
-                    display: "flex",
-                    justifyContent: "space-between",
-                    alignItems: "center",
-                    gap: 12,
-                    flexWrap: "wrap"
-                  }}>
-                    <div style={{
+                  <div
+                    style={{
                       display: "flex",
+                      justifyContent: "space-between",
                       alignItems: "center",
                       gap: 12,
-                      flexWrap: "wrap"
-                    }}>
-                      <strong style={{
-                        fontSize: 16
-                      }}>
+                      flexWrap: "wrap",
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 12,
+                        flexWrap: "wrap",
+                      }}
+                    >
+                      <strong style={{ fontSize: 16 }}>
                         {review.nickname || "ニックネーム未設定"}
                       </strong>
 
-                      <span style={{
-                        color: "#999",
-                        fontSize: 12,
-                        border: "1px solid #555",
-                        borderRadius: 20,
-                        padding: "3px 9px"
-                      }}>
+                      <span
+                        style={{
+                          color: "#999",
+                          fontSize: 12,
+                          border: "1px solid #555",
+                          borderRadius: 20,
+                          padding: "3px 9px",
+                        }}
+                      >
                         {review.gender}
                       </span>
 
                       {review.user_id === userId && (
-                        <span style={{
-                          color: "#D6AD55",
-                          fontSize: 12
-                        }}>
+                        <span
+                          style={{
+                            color: "#D6AD55",
+                            fontSize: 12,
+                          }}
+                        >
                           あなたのレビュー
                         </span>
                       )}
                     </div>
 
-                    <span style={{
-                      color: "#888",
-                      fontSize: 12
-                    }}>
+                    <span
+                      style={{
+                        color: "#888",
+                        fontSize: 12,
+                      }}
+                    >
                       {formatDate(review.created_at)}
                     </span>
                   </div>
@@ -820,13 +884,15 @@ gender,
                     <StarDisplay rating={review.rating} />
                   </div>
 
-                  <p style={{
-                    color: "#ddd",
-                    fontSize: 15,
-                    lineHeight: 1.9,
-                    whiteSpace: "pre-wrap",
-                    marginBottom: 0
-                  }}>
+                  <p
+                    style={{
+                      color: "#ddd",
+                      fontSize: 15,
+                      lineHeight: 1.9,
+                      whiteSpace: "pre-wrap",
+                      marginBottom: 0,
+                    }}
+                  >
                     {review.comment}
                   </p>
                 </article>
@@ -843,14 +909,16 @@ export default function WatchPage() {
   return (
     <Suspense
       fallback={
-        <main style={{
-          minHeight: "100vh",
-          background: "#080808",
-          color: "white",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center"
-        }}>
+        <main
+          style={{
+            minHeight: "100vh",
+            background: "#080808",
+            color: "white",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
           読み込み中...
         </main>
       }
