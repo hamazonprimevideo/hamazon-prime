@@ -1054,13 +1054,14 @@ export default function Home() {
                       right: 0,
                       bottom: "8px",
                       padding: "10px 5px",
-                      background: "rgba(0,0,0,0.30)",
-                      color: gold,
+                      background: "rgba(0,0,0,0.40)",
+                      color: "#C99532",
                       fontSize: 12,
-                      fontWeight: 700,
+                      fontWeight: 800,
                       textAlign: "center",
                       letterSpacing: 1,
-                      borderTop: "1px solid rgba(214,173,85,0.65)",
+                      textShadow: "0 1px 2px rgba(0,0,0,0.85)",
+                      borderTop: "1px solid rgba(214,173,85,0.75)",
                     }}>
                       まもなく配信開始
                     </div>
