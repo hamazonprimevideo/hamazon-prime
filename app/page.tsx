@@ -26,6 +26,16 @@ type Progress = {
   updated_at: string;
 };
 
+type ReviewRating = {
+  video_id: string;
+  rating: number;
+};
+
+type ReviewStat = {
+  average: number;
+  count: number;
+};
+
 export default function Home() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [featured, setFeatured] = useState<Video | null>(null);
@@ -35,6 +45,9 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [loading, setLoading] = useState(true);
+  const [reviewStats, setReviewStats] = useState<
+    Record<string, ReviewStat>
+  >({});
 
   const gold = "#D6AD55";
 
@@ -62,6 +75,48 @@ export default function Home() {
 
       const featuredVideo = allVideos.find((video) => video.is_featured);
       setFeatured(featuredVideo || null);
+
+      // レビューの平均評価を取得
+      const videoIds = allVideos.map((video) => video.id);
+
+      if (videoIds.length > 0) {
+        const { data: reviewData, error: reviewError } = await supabase
+          .from("video_reviews")
+          .select("video_id, rating")
+          .in("video_id", videoIds);
+
+        if (reviewError) {
+          console.error("レビュー評価の取得に失敗しました:", reviewError);
+        } else {
+          const grouped: Record<
+            string,
+            { total: number; count: number }
+          > = {};
+
+          ((reviewData || []) as ReviewRating[]).forEach((review) => {
+            if (!grouped[review.video_id]) {
+              grouped[review.video_id] = {
+                total: 0,
+                count: 0,
+              };
+            }
+
+            grouped[review.video_id].total += review.rating;
+            grouped[review.video_id].count += 1;
+          });
+
+          const stats: Record<string, ReviewStat> = {};
+
+          Object.entries(grouped).forEach(([videoId, value]) => {
+            stats[videoId] = {
+              average: value.total / value.count,
+              count: value.count,
+            };
+          });
+
+          setReviewStats(stats);
+        }
+      }
 
       if (currentUser) {
         const { data: listData, error: listError } = await supabase
@@ -176,6 +231,34 @@ export default function Home() {
     return parts.join(" ｜ ");
   }
 
+  // 作品の平均評価を星だけで表示
+  function renderReviewStars(videoId: string) {
+    const stat = reviewStats[videoId];
+
+    if (!stat || stat.count === 0) return null;
+
+    const roundedRating = Math.round(stat.average);
+
+    return (
+      <div
+        aria-label={`平均評価 ${stat.average.toFixed(1)} 点`}
+        title={`平均評価 ${stat.average.toFixed(1)} 点`}
+        style={{
+          color: gold,
+          fontSize: 16,
+          letterSpacing: 2,
+          margin: "0 0 8px",
+          lineHeight: 1.3,
+        }}
+      >
+        {"★".repeat(roundedRating)}
+        <span style={{ color: "#555555" }}>
+          {"☆".repeat(5 - roundedRating)}
+        </span>
+      </div>
+    );
+  }
+
   async function toggleMyList(videoId: string) {
     if (!userId) {
       alert("マイリストを利用するにはログインしてください。");
@@ -276,6 +359,8 @@ export default function Home() {
             {video.title}
           </h3>
         </div>
+
+        {renderReviewStars(video.id)}
 
         {video.release_year && (
           <p style={{
@@ -443,6 +528,8 @@ export default function Home() {
               {featured.title}
             </h1>
 
+            {renderReviewStars(featured.id)}
+
             {featured.release_year && (
               <div style={{
                 color: "#cccccc",
@@ -593,20 +680,23 @@ export default function Home() {
                       <h3 style={{ fontSize: 15, margin: "12px 0 5px" }}>
                         {video.title}
                       </h3>
-                      {video.release_year && (
-                        <p style={{ color: "#999999", fontSize: 12, margin: "0 0 5px" }}>
-                          {formatReleaseYear(video.release_year)}
-                        </p>
-                      )}
-                      {video.director && (
-                        <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 5px" }}>
-                          監督：{video.director}
-                        </p>
-                      )}
-                      <p style={{ color: "#aaaaaa", fontSize: 12, margin: 0 }}>
-                        {formatTime(watchedSeconds)}まで視聴
-                      </p>
                     </div>
+
+                    {renderReviewStars(video.id)}
+
+                    {video.release_year && (
+                      <p style={{ color: "#999999", fontSize: 12, margin: "0 0 5px" }}>
+                        {formatReleaseYear(video.release_year)}
+                      </p>
+                    )}
+                    {video.director && (
+                      <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 5px" }}>
+                        監督：{video.director}
+                      </p>
+                    )}
+                    <p style={{ color: "#aaaaaa", fontSize: 12, margin: 0 }}>
+                      {formatTime(watchedSeconds)}まで視聴
+                    </p>
                   </div>
                 ))}
               </div>

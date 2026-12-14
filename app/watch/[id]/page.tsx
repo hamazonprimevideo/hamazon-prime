@@ -17,6 +17,18 @@ type Video = {
   release_date: string | null;
 };
 
+type Review = {
+  id: string;
+  video_id: string;
+  user_id: string;
+  nickname: string | null;
+  rating: number;
+  comment: string;
+  gender: string;
+  created_at: string;
+  updated_at: string;
+};
+
 function getYouTubeId(url: string): string | null {
   try {
     const parsed = new URL(url.trim());
@@ -51,6 +63,25 @@ function getYouTubeId(url: string): string | null {
   }
 }
 
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("ja-JP", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
+
+function StarDisplay({ rating }: { rating: number }) {
+  return (
+    <span style={{ color: "#D6AD55", letterSpacing: 2 }}>
+      {"★".repeat(rating)}
+      <span style={{ color: "#555" }}>
+        {"☆".repeat(5 - rating)}
+      </span>
+    </span>
+  );
+}
+
 function WatchPageContent() {
   const params = useParams();
   const router = useRouter();
@@ -59,6 +90,38 @@ function WatchPageContent() {
   const [video, setVideo] = useState<Video | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+
+  const [userId, setUserId] = useState("");
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [reviewLoading, setReviewLoading] = useState(true);
+
+  const [nickname, setNickname] = useState("");
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [gender, setGender] = useState("男性");
+
+  const [editing, setEditing] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [reviewMessage, setReviewMessage] = useState("");
+
+  async function loadReviews(videoId: string) {
+    setReviewLoading(true);
+
+    const { data, error } = await supabase
+      .from("video_reviews")
+      .select("*")
+      .eq("video_id", videoId)
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      setReviewMessage("レビューを読み込めませんでした。");
+      setReviewLoading(false);
+      return;
+    }
+
+    setReviews((data || []) as Review[]);
+    setReviewLoading(false);
+  }
 
   useEffect(() => {
     let cancelled = false;
@@ -78,6 +141,8 @@ function WatchPageContent() {
         router.replace("/login");
         return;
       }
+
+      setUserId(user.id);
 
       const { data, error } = await supabase
         .from("videos")
@@ -101,6 +166,35 @@ function WatchPageContent() {
 
       setVideo(data as Video);
       setLoading(false);
+
+      const { data: reviewData, error: reviewError } =
+        await supabase
+          .from("video_reviews")
+          .select("*")
+          .eq("video_id", id)
+          .order("created_at", { ascending: false });
+
+      if (cancelled) return;
+
+      if (reviewError) {
+        setReviewMessage("レビューを読み込めませんでした。");
+      } else {
+        const loadedReviews = (reviewData || []) as Review[];
+        setReviews(loadedReviews);
+
+        const ownReview = loadedReviews.find(
+          (review) => review.user_id === user.id
+        );
+
+        if (ownReview) {
+          setNickname(ownReview.nickname || "");
+          setRating(ownReview.rating);
+          setComment(ownReview.comment);
+          setGender(ownReview.gender);
+        }
+      }
+
+      setReviewLoading(false);
     }
 
     if (id) {
@@ -111,6 +205,102 @@ function WatchPageContent() {
       cancelled = true;
     };
   }, [id, router]);
+
+  async function submitReview() {
+    setReviewMessage("");
+
+    const cleanNickname = nickname.trim();
+    const cleanComment = comment.trim();
+
+    if (!cleanNickname) {
+      setReviewMessage("ニックネームを入力してください。");
+      return;
+    }
+
+    if (cleanNickname.length > 20) {
+      setReviewMessage("ニックネームは20文字以内で入力してください。");
+      return;
+    }
+
+    if (!cleanComment) {
+      setReviewMessage("感想を入力してください。");
+      return;
+    }
+
+    if (cleanComment.length > 1000) {
+      setReviewMessage("感想は1,000文字以内で入力してください。");
+      return;
+    }
+
+    if (!userId || !video) {
+      setReviewMessage("ログイン状態を確認できませんでした。");
+      return;
+    }
+
+    setSaving(true);
+
+    const { error } = await supabase
+      .from("video_reviews")
+      .upsert(
+        {
+          video_id: video.id,
+          user_id: userId,
+          nickname: cleanNickname,
+rating,
+comment: cleanComment,
+review_text: cleanComment,
+gender,
+          rating,
+          comment: cleanComment,
+          gender,
+          updated_at: new Date().toISOString(),
+        },
+        {
+          onConflict: "video_id,user_id",
+        }
+      );
+
+    setSaving(false);
+
+    if (error) {
+      setReviewMessage(`投稿に失敗しました：${error.message}`);
+      return;
+    }
+
+    setEditing(false);
+    setReviewMessage("レビューを保存しました。");
+    await loadReviews(video.id);
+  }
+
+  async function deleteReview() {
+    if (!video || !userId) return;
+
+    const confirmed = window.confirm(
+      "このレビューを削除しますか？"
+    );
+
+    if (!confirmed) return;
+
+    const { error } = await supabase
+      .from("video_reviews")
+      .delete()
+      .eq("video_id", video.id)
+      .eq("user_id", userId);
+
+    if (error) {
+      setReviewMessage("レビューを削除できませんでした。");
+      return;
+    }
+
+    setNickname("");
+    setRating(5);
+    setComment("");
+    setGender("男性");
+    setEditing(false);
+    setReviewMessage("レビューを削除しました。");
+
+    await loadReviews(video.id);
+  }
 
   if (loading) {
     return (
@@ -159,6 +349,16 @@ function WatchPageContent() {
   const youtubeId = video.video_url
     ? getYouTubeId(video.video_url)
     : null;
+
+  const ownReview = reviews.find(
+    (review) => review.user_id === userId
+  );
+
+  const averageRating =
+    reviews.length > 0
+      ? reviews.reduce((total, review) => total + review.rating, 0) /
+        reviews.length
+      : 0;
 
   return (
     <main style={{
@@ -275,6 +475,368 @@ function WatchPageContent() {
             </p>
           )}
         </div>
+
+        {/* レビュー */}
+        <section style={{
+          marginTop: 65,
+          borderTop: "1px solid #333",
+          paddingTop: 35
+        }}>
+          <h2 style={{
+            fontSize: 25,
+            marginBottom: 20
+          }}>
+            レビュー
+          </h2>
+
+          <div style={{
+            background: "#151515",
+            border: "1px solid #333",
+            borderRadius: 10,
+            padding: 22,
+            marginBottom: 35
+          }}>
+            <div style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 15,
+              flexWrap: "wrap"
+            }}>
+              <span style={{
+                color: "#D6AD55",
+                fontSize: 32,
+                fontWeight: "bold"
+              }}>
+                {reviews.length > 0
+                  ? averageRating.toFixed(1)
+                  : "—"}
+              </span>
+
+              <div>
+                <StarDisplay
+                  rating={Math.round(averageRating)}
+                />
+                <p style={{
+                  color: "#999",
+                  fontSize: 13,
+                  margin: "5px 0 0"
+                }}>
+                  {reviews.length}件のレビュー
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div style={{
+            background: "#151515",
+            border: "1px solid #333",
+            borderRadius: 10,
+            padding: 22,
+            marginBottom: 35
+          }}>
+            <h3 style={{
+              fontSize: 19,
+              marginTop: 0,
+              marginBottom: 20
+            }}>
+              {ownReview ? "あなたのレビュー" : "レビューを投稿する"}
+            </h3>
+
+            <label style={{
+              display: "block",
+              color: "#ccc",
+              marginBottom: 9,
+              fontSize: 14
+            }}>
+              ニックネーム（20文字以内）
+            </label>
+
+            <input
+              type="text"
+              value={nickname}
+              onChange={(e) => setNickname(e.target.value)}
+              maxLength={20}
+              placeholder="表示する名前を入力"
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: 13,
+                background: "#080808",
+                border: "1px solid #555",
+                borderRadius: 6,
+                color: "white",
+                fontSize: 15,
+                marginBottom: 20
+              }}
+            />
+
+            <label style={{
+              display: "block",
+              color: "#ccc",
+              marginBottom: 9,
+              fontSize: 14
+            }}>
+              性別
+            </label>
+
+            <div style={{
+              display: "flex",
+              gap: 10,
+              marginBottom: 22
+            }}>
+              {["男性", "女性"].map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setGender(value)}
+                  style={{
+                    padding: "10px 24px",
+                    borderRadius: 6,
+                    border: gender === value
+                      ? "1px solid #D6AD55"
+                      : "1px solid #555",
+                    background: gender === value
+                      ? "#D6AD55"
+                      : "#080808",
+                    color: gender === value ? "#111" : "white",
+                    cursor: "pointer"
+                  }}
+                >
+                  {value}
+                </button>
+              ))}
+            </div>
+
+            <label style={{
+              display: "block",
+              color: "#ccc",
+              marginBottom: 9,
+              fontSize: 14
+            }}>
+              作品の評価
+            </label>
+
+            <div style={{
+              display: "flex",
+              gap: 7,
+              marginBottom: 22
+            }}>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  onClick={() => setRating(star)}
+                  aria-label={`${star}つ星`}
+                  style={{
+                    background: "none",
+                    border: "none",
+                    color: star <= rating ? "#D6AD55" : "#555",
+                    fontSize: 36,
+                    cursor: "pointer",
+                    padding: 0
+                  }}
+                >
+                  ★
+                </button>
+              ))}
+              <span style={{
+                color: "#D6AD55",
+                alignSelf: "center",
+                marginLeft: 8
+              }}>
+                {rating} / 5
+              </span>
+            </div>
+
+            <label style={{
+              display: "block",
+              color: "#ccc",
+              marginBottom: 9,
+              fontSize: 14
+            }}>
+              感想（1,000文字以内）
+            </label>
+
+            <textarea
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              maxLength={1000}
+              rows={6}
+              placeholder="作品を見た感想を入力してください。"
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: 13,
+                background: "#080808",
+                border: "1px solid #555",
+                borderRadius: 6,
+                color: "white",
+                fontSize: 15,
+                lineHeight: 1.7,
+                resize: "vertical",
+                marginBottom: 8
+              }}
+            />
+
+            <p style={{
+              color: "#888",
+              textAlign: "right",
+              fontSize: 12,
+              marginTop: 0
+            }}>
+              {comment.length} / 1000文字
+            </p>
+
+            {reviewMessage && (
+              <p style={{
+                color: "#D6AD55",
+                fontSize: 14,
+                marginTop: 15
+              }}>
+                {reviewMessage}
+              </p>
+            )}
+
+            <div style={{
+              display: "flex",
+              gap: 10,
+              flexWrap: "wrap",
+              marginTop: 15
+            }}>
+              <button
+                type="button"
+                onClick={submitReview}
+                disabled={saving}
+                style={{
+                  padding: "13px 28px",
+                  background: "#D6AD55",
+                  color: "#111",
+                  border: "none",
+                  borderRadius: 6,
+                  fontWeight: "bold",
+                  cursor: saving ? "wait" : "pointer",
+                  opacity: saving ? 0.6 : 1
+                }}
+              >
+                {saving
+                  ? "保存中..."
+                  : ownReview
+                    ? "レビューを更新する"
+                    : "レビューを投稿する"}
+              </button>
+
+              {ownReview && (
+                <button
+                  type="button"
+                  onClick={deleteReview}
+                  style={{
+                    padding: "13px 22px",
+                    background: "transparent",
+                    color: "#ccc",
+                    border: "1px solid #666",
+                    borderRadius: 6,
+                    cursor: "pointer"
+                  }}
+                >
+                  レビューを削除
+                </button>
+              )}
+            </div>
+          </div>
+
+          <h3 style={{
+            fontSize: 19,
+            marginBottom: 20
+          }}>
+            みんなのレビュー
+          </h3>
+
+          {reviewLoading ? (
+            <p style={{ color: "#999" }}>
+              レビューを読み込み中...
+            </p>
+          ) : reviews.length === 0 ? (
+            <p style={{
+              color: "#999",
+              padding: "20px 0"
+            }}>
+              まだレビューはありません。最初のレビューを投稿してみましょう。
+            </p>
+          ) : (
+            <div>
+              {reviews.map((review) => (
+                <article
+                  key={review.id}
+                  style={{
+                    borderBottom: "1px solid #333",
+                    padding: "22px 0"
+                  }}
+                >
+                  <div style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 12,
+                    flexWrap: "wrap"
+                  }}>
+                    <div style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      flexWrap: "wrap"
+                    }}>
+                      <strong style={{
+                        fontSize: 16
+                      }}>
+                        {review.nickname || "ニックネーム未設定"}
+                      </strong>
+
+                      <span style={{
+                        color: "#999",
+                        fontSize: 12,
+                        border: "1px solid #555",
+                        borderRadius: 20,
+                        padding: "3px 9px"
+                      }}>
+                        {review.gender}
+                      </span>
+
+                      {review.user_id === userId && (
+                        <span style={{
+                          color: "#D6AD55",
+                          fontSize: 12
+                        }}>
+                          あなたのレビュー
+                        </span>
+                      )}
+                    </div>
+
+                    <span style={{
+                      color: "#888",
+                      fontSize: 12
+                    }}>
+                      {formatDate(review.created_at)}
+                    </span>
+                  </div>
+
+                  <div style={{ marginTop: 12 }}>
+                    <StarDisplay rating={review.rating} />
+                  </div>
+
+                  <p style={{
+                    color: "#ddd",
+                    fontSize: 15,
+                    lineHeight: 1.9,
+                    whiteSpace: "pre-wrap",
+                    marginBottom: 0
+                  }}>
+                    {review.comment}
+                  </p>
+                </article>
+              ))}
+            </div>
+          )}
+        </section>
       </section>
     </main>
   );
