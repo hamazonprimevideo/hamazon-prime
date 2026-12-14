@@ -427,7 +427,7 @@ function WatchPageContent() {
       >
         {!showPlayer ? (
           <>
-            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.25) 78%), url("${video.detail_image_url || video.detail_image_url_2 || video.hero_url || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
+            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.25) 78%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
               <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "clamp(20px, 5vw, 55px)" }}>
                 <p style={{ color: "#D6AD55", fontSize: 14, margin: "0 0 12px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
                 <h1 style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: 1.25, margin: "0 0 20px" }}>{video.title}</h1>
