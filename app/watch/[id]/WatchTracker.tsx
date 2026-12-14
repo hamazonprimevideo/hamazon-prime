@@ -223,7 +223,7 @@ export default function WatchTracker({
 
       playerRef.current = new window.YT.Player(containerRef.current, {
         videoId: youtubeVideoId,
-        playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1 },
+        playerVars: { autoplay: 1, controls: 1, disablekb: 0, fs: 1, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1 },
         events: {
           onReady: (event: any) => {
             playerRef.current = event.target;
@@ -380,17 +380,9 @@ export default function WatchTracker({
       <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", background: "#000", overflow: "hidden" }}>
         <div ref={containerRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       </div>
-      <div style={{ padding: "15px 18px 13px", background: "#111", borderTop: "1px solid #292929" }}>
-        <input aria-label="再生位置" type="range" min={0} max={Math.max(duration, 1)} step={1} value={Math.min(currentTime, duration || currentTime)} onChange={(event) => seekTo(Number(event.target.value))} style={{ width: "100%", accentColor: "#D6AD55", cursor: "pointer", display: "block", margin: "0 0 12px" }} />
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <button type="button" onClick={togglePlay} aria-label={isPlaying ? "一時停止" : "再生"} style={{ background: "none", border: 0, color: "#D6AD55", fontSize: 25, cursor: "pointer", padding: 0, width: 34 }}>{isPlaying ? "Ⅱ" : "▶"}</button>
-          <button type="button" onClick={() => seekTo(Math.max(0, currentTime - 10))} style={{ background: "none", border: 0, color: "#ddd", fontSize: 13, cursor: "pointer" }}>↶ 10秒</button>
-          <button type="button" onClick={() => seekTo(Math.min(duration, currentTime + 10))} style={{ background: "none", border: 0, color: "#ddd", fontSize: 13, cursor: "pointer" }}>10秒 ↷</button>
-          <span style={{ color: "#aaa", fontSize: 12, fontVariantNumeric: "tabular-nums" }}>{formatTime(currentTime)} / {formatTime(duration)}</span>
-          <span style={{ flex: 1 }} />
-          <button type="button" onClick={toggleMute} style={{ background: "none", border: 0, color: "#aaa", fontSize: 18, cursor: "pointer" }}>{isMuted ? "🔇" : "🔊"}</button>
-        </div>
-      </div>
+      <p style={{ margin: 0, padding: "9px 14px", background: "#111", color: "#999", fontSize: 12 }}>
+        画質は動画プレイヤー右下の設定（⚙）から変更できます。
+      </p>
     </div>
   );
 }
