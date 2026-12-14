@@ -16,6 +16,7 @@ type Video = {
   published: boolean;
   is_featured: boolean;
   release_date: string | null;
+  release_year: number | null;
   duration_seconds: number | null;
 };
 
@@ -35,10 +36,7 @@ export default function Home() {
   const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [loading, setLoading] = useState(true);
 
-
   const gold = "#D6AD55";
-
- 
 
   useEffect(() => {
     const loadVideos = async () => {
@@ -138,6 +136,11 @@ export default function Home() {
     if (!date) return "配信日未定";
     const parts = date.split("-");
     return `${Number(parts[1])}月${Number(parts[2])}日配信開始`;
+  }
+
+  function formatReleaseYear(year: number | null) {
+    if (!year) return "";
+    return `${year}年`;
   }
 
   function formatDuration(seconds: number | null) {
@@ -274,6 +277,16 @@ export default function Home() {
           </h3>
         </div>
 
+        {video.release_year && (
+          <p style={{
+            color: "#999999",
+            fontSize: 12,
+            margin: "0 0 8px",
+          }}>
+            {formatReleaseYear(video.release_year)}
+          </p>
+        )}
+
         {getGenreAndDuration(video) && (
           <p style={{
             color: gold,
@@ -328,7 +341,6 @@ export default function Home() {
     );
   }
 
-    
   return (
     <main style={{
       minHeight: "100vh",
@@ -336,38 +348,36 @@ export default function Home() {
       color: "#ffffff",
       fontFamily: "Arial, sans-serif",
     }}>
-     
-<style jsx global>{`
-  @media (max-width: 600px) {
-    .featured-hero {
-      min-height: 125vw !important;
-      height: 125vw !important;
-      padding: 0 6% 30px !important;
-      align-items: flex-end !important;
-      background-size: 100% auto !important;
-      background-position: top center !important;
-      background-repeat: no-repeat !important;
-      background-color: #080808 !important;
-    }
 
-    .featured-hero > div {
-      max-width: 100% !important;
-      width: 100% !important;
-      padding-top: 0 !important;
-    }
+      <style jsx global>{`
+        @media (max-width: 600px) {
+          .featured-hero {
+            min-height: 125vw !important;
+            height: 125vw !important;
+            padding: 0 6% 30px !important;
+            align-items: flex-end !important;
+            background-size: 100% auto !important;
+            background-position: top center !important;
+            background-repeat: no-repeat !important;
+          }
 
-    .featured-hero h1 {
-      font-size: 32px !important;
-      margin-bottom: 12px !important;
-    }
+          .featured-hero > div {
+            max-width: 100% !important;
+            width: 100% !important;
+            padding-top: 0 !important;
+          }
 
-    .featured-hero p {
-      font-size: 13px !important;
-      line-height: 1.7 !important;
-    }
-  }
-`}</style>
+          .featured-hero h1 {
+            font-size: 32px !important;
+            margin-bottom: 12px !important;
+          }
 
+          .featured-hero p {
+            font-size: 13px !important;
+            line-height: 1.7 !important;
+          }
+        }
+      `}</style>
 
       <header style={{
         height: 76,
@@ -398,8 +408,9 @@ export default function Home() {
           </a>
         </nav>
       </header>
-{featured ? (
-       <section className="featured-hero" style={{
+
+      {featured ? (
+        <section className="featured-hero" style={{
           minHeight: 490,
           position: "relative",
           display: "flex",
@@ -408,7 +419,7 @@ export default function Home() {
           backgroundImage: featured.hero_url
             ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
             : "linear-gradient(120deg, #242018, #080808 65%)",
-                    backgroundSize: "cover",
+          backgroundSize: "cover",
           backgroundPosition: "center",
           backgroundRepeat: "no-repeat",
         }}>
@@ -431,6 +442,17 @@ export default function Home() {
             }}>
               {featured.title}
             </h1>
+
+            {featured.release_year && (
+              <div style={{
+                color: "#cccccc",
+                fontSize: 13,
+                marginTop: 8,
+                marginBottom: 12,
+              }}>
+                {formatReleaseYear(featured.release_year)}
+              </div>
+            )}
 
             {getGenreAndDuration(featured) && (
               <div style={{ color: gold, marginBottom: 16, fontSize: 14 }}>
@@ -571,6 +593,11 @@ export default function Home() {
                       <h3 style={{ fontSize: 15, margin: "12px 0 5px" }}>
                         {video.title}
                       </h3>
+                      {video.release_year && (
+                        <p style={{ color: "#999999", fontSize: 12, margin: "0 0 5px" }}>
+                          {formatReleaseYear(video.release_year)}
+                        </p>
+                      )}
                       {video.director && (
                         <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 5px" }}>
                           監督：{video.director}
