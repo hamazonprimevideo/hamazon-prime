@@ -371,6 +371,13 @@ export default function Home() {
     scrollSnapAlign: "start",
   };
 
+  const worksGrid: React.CSSProperties = {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))",
+    gap: 24,
+    alignItems: "start",
+  };
+
   function renderVideoCard(video: Video) {
     return (
       <div key={video.id} style={horizontalCard}>
@@ -956,7 +963,7 @@ export default function Home() {
             公開中の作品はまだありません。
           </p>
         ) : (
-          <div style={horizontalRow}>
+          <div style={worksGrid}>
             {filteredVideos.map((video) => renderVideoCard(video))}
           </div>
         )}
