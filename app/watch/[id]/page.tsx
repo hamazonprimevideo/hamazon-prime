@@ -436,13 +436,13 @@ function WatchPageContent() {
             </div>
             <div style={{ marginTop: 28 }}><h2 style={{ color: "#D6AD55", fontSize: 20 }}>作品紹介</h2><p style={{ color: "#ccc", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.description || "作品紹介はまだ登録されていません。"}</p></div>
             {video.detail_image_url ? (
-              <div style={{ position: "relative", width: "100%", marginTop: 30, borderRadius: 8, overflow: "hidden", background: "#171717" }}>
-                <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", maxHeight: 700, minHeight: 300, objectFit: "cover" }} />
+              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", marginTop: 30, borderRadius: 8, overflow: "hidden", background: "#171717" }}>
+                <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
                 {(video.cast || video.staff) && (
-                  <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "clamp(14px, 4vw, 36px)", background: "linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.68) 45%, rgba(0,0,0,0.04) 100%)" }}>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16 }}>
-                      {video.cast && <div><h2 style={{ color: "#D6AD55", fontSize: 18, margin: "0 0 6px" }}>CAST / キャスト</h2><p style={{ color: "#fff", lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0, fontSize: 14 }}>{video.cast}</p></div>}
-                      {video.staff && <div><h2 style={{ color: "#D6AD55", fontSize: 18, margin: "0 0 6px" }}>STAFF / スタッフ</h2><p style={{ color: "#fff", lineHeight: 1.7, whiteSpace: "pre-wrap", margin: 0, fontSize: 14 }}>{video.staff}</p></div>}
+                  <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", overflowY: "auto", padding: "clamp(7px, 2.5vw, 28px)", background: "linear-gradient(0deg, rgba(0,0,0,0.97) 0%, rgba(0,0,0,0.78) 58%, rgba(0,0,0,0.08) 100%)", boxSizing: "border-box" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "clamp(6px, 2vw, 16px)", width: "100%", minWidth: 0 }}>
+                      {video.cast && <div><h2 style={{ color: "#D6AD55", fontSize: "clamp(10px, 2.8vw, 18px)", lineHeight: 1.2, margin: "0 0 4px", overflowWrap: "anywhere" }}>CAST / キャスト</h2><p style={{ color: "#fff", lineHeight: 1.35, whiteSpace: "pre-wrap", overflowWrap: "anywhere", wordBreak: "break-word", margin: 0, fontSize: "clamp(9px, 2.35vw, 14px)" }}>{video.cast}</p></div>}
+                      {video.staff && <div><h2 style={{ color: "#D6AD55", fontSize: "clamp(10px, 2.8vw, 18px)", lineHeight: 1.2, margin: "0 0 4px", overflowWrap: "anywhere" }}>STAFF / スタッフ</h2><p style={{ color: "#fff", lineHeight: 1.35, whiteSpace: "pre-wrap", overflowWrap: "anywhere", wordBreak: "break-word", margin: 0, fontSize: "clamp(9px, 2.35vw, 14px)" }}>{video.staff}</p></div>}
                     </div>
                   </div>
                 )}
