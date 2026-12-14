@@ -551,7 +551,7 @@ export default function Home() {
         </div>
         <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>{formatReleaseDate(video.release_date)}</p>
         {video.release_year && <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>{formatReleaseYear(video.release_year)}</p>}
-        {getGenreAndDuration(video) && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{getGenreAndDuration(video)}</p>}
+        {video.genre?.trim() && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{video.genre.trim()}</p>}
         {video.director && <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>監督：{video.director}</p>}
         {video.description && <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{video.description}</p>}
       </div>
