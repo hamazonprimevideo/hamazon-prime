@@ -106,7 +106,7 @@ function WatchPageContent() {
   const [reviewLoading, setReviewLoading] = useState(true);
 
   const [nickname, setNickname] = useState("");
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState(0);
   const [comment, setComment] = useState("");
   const [gender, setGender] = useState("男性");
 
@@ -232,8 +232,8 @@ function WatchPageContent() {
       return;
     }
 
-    if (!cleanComment) {
-      setReviewMessage("感想を入力してください。");
+    if (rating < 1 || rating > 5) {
+      setReviewMessage("作品の評価を星で選択してください。");
       return;
     }
 
@@ -664,7 +664,7 @@ function WatchPageContent() {
                 fontSize: 14,
               }}
             >
-              感想（1,000文字以内）
+              感想（任意・1,000文字以内）
             </label>
 
             <textarea
@@ -672,7 +672,7 @@ function WatchPageContent() {
               onChange={(e) => setComment(e.target.value)}
               maxLength={1000}
               rows={6}
-              placeholder="作品を見た感想を入力してください。"
+              placeholder="感想は入力しなくても投稿できます。"
               style={{
                 width: "100%",
                 boxSizing: "border-box",
@@ -851,17 +851,19 @@ function WatchPageContent() {
                     <StarDisplay rating={review.rating} />
                   </div>
 
-                  <p
-                    style={{
-                      color: "#ddd",
-                      fontSize: 15,
-                      lineHeight: 1.9,
-                      whiteSpace: "pre-wrap",
-                      marginBottom: 0,
-                    }}
-                  >
-                    {review.comment}
-                  </p>
+                  {review.comment?.trim() && (
+                    <p
+                      style={{
+                        color: "#ddd",
+                        fontSize: 15,
+                        lineHeight: 1.9,
+                        whiteSpace: "pre-wrap",
+                        marginBottom: 0,
+                      }}
+                    >
+                      {review.comment}
+                    </p>
+                  )}
                 </article>
               ))}
             </div>
