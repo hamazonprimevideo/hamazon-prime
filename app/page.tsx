@@ -999,7 +999,7 @@ export default function Home() {
                       right: 0,
                       bottom: 8px,
                       padding: "10px 5px",
-                      background: "rgba(0,0,0,0.58)",
+                      background: "rgba(0,0,0,0.30)",
                       color: gold,
                       fontSize: 12,
                       fontWeight: 700,
