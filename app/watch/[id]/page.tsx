@@ -435,17 +435,13 @@ function WatchPageContent() {
               </div>
             </div>
             <div style={{ marginTop: 28 }}><h2 style={{ color: "#D6AD55", fontSize: 20 }}>作品紹介</h2><p style={{ color: "#ccc", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.description || "作品紹介はまだ登録されていません。"}</p></div>
-            {(video.detail_image_url || video.cast || video.staff) && (
-              <div style={{ position: "relative", width: "100%", marginTop: 30, minHeight: 260, borderRadius: 8, overflow: "hidden", background: "#171717" }}>
-                {video.detail_image_url && <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", maxHeight: 620, minHeight: 260, objectFit: "cover" }} />}
-                <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "clamp(20px, 4vw, 42px)", background: "linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.58) 48%, rgba(0,0,0,0.04) 100%)" }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 22 }}>
-                    <div><h2 style={{ color: "#D6AD55", fontSize: 19, margin: "0 0 8px" }}>CAST</h2><p style={{ color: "#fff", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: 0 }}>{video.cast || "キャスト情報はありません。"}</p></div>
-                    <div><h2 style={{ color: "#D6AD55", fontSize: 19, margin: "0 0 8px" }}>STAFF</h2><p style={{ color: "#fff", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: 0 }}>{video.staff || "スタッフ情報はありません。"}</p></div>
-                  </div>
-                </div>
+            {(video.cast || video.staff) && (
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 22, marginTop: 30, marginBottom: 22, padding: "22px 0", borderTop: "1px solid #393328", borderBottom: "1px solid #393328" }}>
+                {video.cast && <div><h2 style={{ color: "#D6AD55", fontSize: 19, margin: "0 0 8px" }}>CAST / キャスト</h2><p style={{ color: "#fff", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: 0 }}>{video.cast}</p></div>}
+                {video.staff && <div><h2 style={{ color: "#D6AD55", fontSize: 19, margin: "0 0 8px" }}>STAFF / スタッフ</h2><p style={{ color: "#fff", lineHeight: 1.8, whiteSpace: "pre-wrap", margin: 0 }}>{video.staff}</p></div>}
               </div>
             )}
+            {video.detail_image_url && <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", maxHeight: 620, objectFit: "cover", borderRadius: 8, marginTop: 8 }} />}
           </>
         ) : (
           <><button type="button" onClick={() => setShowPlayer(false)} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", aspectRatio: "16 / 9", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333" }}>{youtubeId ? <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} /> : <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}</h1></>
