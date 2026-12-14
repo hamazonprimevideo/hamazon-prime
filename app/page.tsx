@@ -47,6 +47,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [selectedSort, setSelectedSort] = useState("newest");
+  const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming">("published");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
@@ -198,6 +199,17 @@ export default function Home() {
 
     return sorted;
   }, [filteredVideos, reviewStats, selectedSort]);
+
+  const filteredUpcomingVideos = useMemo(() => {
+    return upcomingVideos.filter((video) => {
+      const matchesSearch =
+        video.title.toLowerCase().includes(search.toLowerCase()) ||
+        (video.description || "").toLowerCase().includes(search.toLowerCase());
+      const matchesGenre =
+        selectedGenre === "すべて" || video.genre === selectedGenre;
+      return matchesSearch && matchesGenre;
+    });
+  }, [upcomingVideos, search, selectedGenre]);
 
   const myListVideos = videos.filter((video) => myList.includes(video.id));
 
@@ -517,6 +529,31 @@ export default function Home() {
             ? "✓ マイリスト登録済み"
             : "＋ マイリストに追加"}
         </button>
+      </div>
+    );
+  }
+
+  function renderUpcomingVideoCard(video: Video) {
+    return (
+      <div key={video.id} style={horizontalCard}>
+        <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
+          <div style={{ aspectRatio: "2 / 3", background: "#1b1b1b", borderRadius: 5, overflow: "hidden", border: "1px solid #292929", position: "relative" }}>
+            {video.poster_url ? (
+              <img src={video.poster_url} alt={video.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+            ) : (
+              <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: gold, fontSize: 17, padding: 12, textAlign: "center" }}>{video.title}</div>
+            )}
+            <div style={{ position: "absolute", left: 0, right: 0, bottom: "8px", padding: "10px 5px", background: "rgba(0,0,0,0.40)", color: "#C99532", fontSize: 12, fontWeight: 800, textAlign: "center", letterSpacing: 1, textShadow: "0 1px 2px rgba(0,0,0,0.85)", borderTop: "1px solid rgba(214,173,85,0.75)" }}>
+              まもなく配信開始
+            </div>
+          </div>
+          <h3 style={{ fontSize: 15, margin: "12px 0 6px", fontWeight: 700 }}>{video.title}</h3>
+        </div>
+        <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>{formatReleaseDate(video.release_date)}</p>
+        {video.release_year && <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>{formatReleaseYear(video.release_year)}</p>}
+        {getGenreAndDuration(video) && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{getGenreAndDuration(video)}</p>}
+        {video.director && <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>監督：{video.director}</p>}
+        {video.description && <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{video.description}</p>}
       </div>
     );
   }
@@ -963,6 +1000,18 @@ export default function Home() {
           />
         </div>
 
+        <div style={{ display: "flex", gap: 10, marginBottom: 22, flexWrap: "wrap" }}>
+          {([
+            { value: "published", label: "配信中" },
+            { value: "upcoming", label: "まもなく配信開始" },
+          ] as const).map((tab) => (
+            <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
+              style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
         <div style={{
           display: "flex",
           gap: 10,
@@ -1013,91 +1062,20 @@ export default function Home() {
           </select>
         </div>
 
-        {filteredVideos.length === 0 ? (
-          <p style={{ color: "#aaaaaa", padding: "30px 0" }}>
-            公開中の作品はまだありません。
-          </p>
+        {selectedAvailability === "published" ? (
+          filteredVideos.length === 0 ? (
+            <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信中の作品はまだありません。</p>
+          ) : (
+            <div style={worksGrid}>{sortedFilteredVideos.map((video) => renderVideoCard(video))}</div>
+          )
         ) : (
-          <div style={worksGrid}>
-            {sortedFilteredVideos.map((video) => renderVideoCard(video))}
-          </div>
+          filteredUpcomingVideos.length === 0 ? (
+            <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信予定の作品はまだありません。</p>
+          ) : (
+            <div style={worksGrid}>{filteredUpcomingVideos.map((video) => renderUpcomingVideoCard(video))}</div>
+          )
         )}
       </section>
-
-      {upcomingVideos.length > 0 && (
-        <section style={{ padding: "0 5% 70px" }}>
-          <h2 style={{ fontSize: 25, margin: "0 0 22px" }}>
-            まもなく配信開始
-          </h2>
-          <div style={horizontalRow}>
-            {upcomingVideos.map((video) => (
-              <div key={video.id} style={horizontalCard}>
-                <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
-                  <div style={{
-                    aspectRatio: "2 / 3",
-                    background: "#1b1b1b",
-                    borderRadius: 5,
-                    overflow: "hidden",
-                    border: "1px solid #292929",
-                    position: "relative",
-                  }}>
-                    {video.poster_url ? (
-                      <img src={video.poster_url} alt={video.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
-                    ) : (
-                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: gold, fontSize: 17, padding: 12, textAlign: "center" }}>
-                        {video.title}
-                      </div>
-                    )}
-                    <div style={{
-                      position: "absolute",
-                      left: 0,
-                      right: 0,
-                      bottom: "8px",
-                      padding: "10px 5px",
-                      background: "rgba(0,0,0,0.40)",
-                      color: "#C99532",
-                      fontSize: 12,
-                      fontWeight: 800,
-                      textAlign: "center",
-                      letterSpacing: 1,
-                      textShadow: "0 1px 2px rgba(0,0,0,0.85)",
-                      borderTop: "1px solid rgba(214,173,85,0.75)",
-                    }}>
-                      まもなく配信開始
-                    </div>
-                  </div>
-                  <h3 style={{ fontSize: 15, margin: "12px 0 6px", fontWeight: 700 }}>
-                    {video.title}
-                  </h3>
-                </div>
-                <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>
-                  {formatReleaseDate(video.release_date)}
-                </p>
-                {video.release_year && (
-                  <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>
-                    {formatReleaseYear(video.release_year)}
-                  </p>
-                )}
-                {getGenreAndDuration(video) && (
-                  <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>
-                    {getGenreAndDuration(video)}
-                  </p>
-                )}
-                {video.director && (
-                  <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>
-                    監督：{video.director}
-                  </p>
-                )}
-                {video.description && (
-                  <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
-                    {video.description}
-                  </p>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       <footer style={{
         borderTop: "1px solid #292929",
