@@ -14,6 +14,11 @@ type Video = {
   poster_url: string | null;
   video_url: string | null;
   hero_url: string | null;
+  detail_image_url: string | null;
+  detail_image_url_2: string | null;
+  cast: string | null;
+  staff: string | null;
+  duration_seconds: number | null;
   published: boolean;
   release_date: string | null;
 };
@@ -94,6 +99,7 @@ function WatchPageContent() {
   const [video, setVideo] = useState<Video | null>(null);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
+  const [showPlayer, setShowPlayer] = useState(false);
 
   const [userId, setUserId] = useState("");
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -419,77 +425,22 @@ function WatchPageContent() {
           margin: "35px auto 0",
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            aspectRatio: "16 / 9",
-            background: "#000",
-            borderRadius: 8,
-            overflow: "hidden",
-            border: "1px solid #333",
-          }}
-        >
-          {youtubeId ? (
-            <WatchTracker
-              databaseVideoId={video.id}
-              youtubeVideoId={youtubeId}
-              userId={userId}
-            />
-          ) : (
-            <div
-              style={{
-                height: "100%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                padding: 20,
-                textAlign: "center",
-                color: "#aaa",
-              }}
-            >
-              <p>
-                この作品には有効なYouTube動画URLが登録されていません。
-                管理画面からYouTube URLを登録してください。
-              </p>
+        {!showPlayer ? (
+          <>
+            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.detail_image_url || video.detail_image_url_2 || video.hero_url || video.poster_url ? `linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.25) 78%), url("${video.detail_image_url || video.detail_image_url_2 || video.hero_url || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
+              <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "clamp(20px, 5vw, 55px)" }}>
+                <p style={{ color: "#D6AD55", fontSize: 14, margin: "0 0 12px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
+                <h1 style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: 1.25, margin: "0 0 20px" }}>{video.title}</h1>
+                <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "14px 30px", background: "#D6AD55", color: "#080808", border: "none", borderRadius: 5, fontSize: 16, fontWeight: 700, cursor: "pointer" }}>▶ 今すぐ視聴する</button>
+              </div>
             </div>
-          )}
-        </div>
-
-        <div style={{ marginTop: 30 }}>
-          {video.genre && (
-            <p
-              style={{
-                color: "#D6AD55",
-                fontSize: 14,
-                marginBottom: 10,
-              }}
-            >
-              {video.genre}
-            </p>
-          )}
-
-          <h1
-            style={{
-              fontSize: 30,
-              margin: "0 0 18px",
-            }}
-          >
-            {video.title}
-          </h1>
-
-          {video.description && (
-            <p
-              style={{
-                color: "#ccc",
-                fontSize: 15,
-                lineHeight: 1.9,
-                whiteSpace: "pre-wrap",
-              }}
-            >
-              {video.description}
-            </p>
-          )}
-        </div>
+            <div style={{ marginTop: 28 }}><h2 style={{ color: "#D6AD55", fontSize: 20 }}>作品紹介</h2><p style={{ color: "#ccc", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.description || "作品紹介はまだ登録されていません。"}</p></div>
+            {(video.detail_image_url || video.detail_image_url_2) && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14, marginTop: 24 }}>{video.detail_image_url && <img src={video.detail_image_url} alt={video.title + " 詳細画像1"} style={{ width: "100%", borderRadius: 7, objectFit: "cover" }} />}{video.detail_image_url_2 && <img src={video.detail_image_url_2} alt={video.title + " 詳細画像2"} style={{ width: "100%", borderRadius: 7, objectFit: "cover" }} />}</div>}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 22, marginTop: 30 }}><div><h2 style={{ color: "#D6AD55", fontSize: 19 }}>キャスト</h2><p style={{ color: "#ccc", lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.cast || "キャスト情報はまだ登録されていません。"}</p></div><div><h2 style={{ color: "#D6AD55", fontSize: 19 }}>スタッフ</h2><p style={{ color: "#ccc", lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.staff || "スタッフ情報はまだ登録されていません。"}</p></div></div>
+          </>
+        ) : (
+          <><button type="button" onClick={() => setShowPlayer(false)} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", aspectRatio: "16 / 9", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333" }}>{youtubeId ? <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} /> : <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}</h1></>
+        )}
 
         {/* レビュー */}
         <section
