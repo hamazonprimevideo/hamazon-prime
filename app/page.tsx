@@ -45,9 +45,8 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [loading, setLoading] = useState(true);
-  const [reviewStats, setReviewStats] = useState<
-    Record<string, ReviewStat>
-  >({});
+  const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
+  const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
 
   const gold = "#D6AD55";
 
@@ -76,7 +75,6 @@ export default function Home() {
       const featuredVideo = allVideos.find((video) => video.is_featured);
       setFeatured(featuredVideo || null);
 
-      // レビューの平均評価を取得
       const videoIds = allVideos.map((video) => video.id);
 
       if (videoIds.length > 0) {
@@ -88,32 +86,23 @@ export default function Home() {
         if (reviewError) {
           console.error("レビュー評価の取得に失敗しました:", reviewError);
         } else {
-          const grouped: Record<
-            string,
-            { total: number; count: number }
-          > = {};
+          const grouped: Record<string, { total: number; count: number }> = {};
 
           ((reviewData || []) as ReviewRating[]).forEach((review) => {
             if (!grouped[review.video_id]) {
-              grouped[review.video_id] = {
-                total: 0,
-                count: 0,
-              };
+              grouped[review.video_id] = { total: 0, count: 0 };
             }
-
             grouped[review.video_id].total += review.rating;
             grouped[review.video_id].count += 1;
           });
 
           const stats: Record<string, ReviewStat> = {};
-
           Object.entries(grouped).forEach(([videoId, value]) => {
             stats[videoId] = {
               average: value.total / value.count,
               count: value.count,
             };
           });
-
           setReviewStats(stats);
         }
       }
@@ -187,6 +176,39 @@ export default function Home() {
     window.location.href = `/watch/${id}`;
   };
 
+  // 視聴途中の作品から削除する
+  async function removeContinueWatching(videoId: string) {
+    if (!userId || removingProgressId) return;
+
+    const confirmed = window.confirm(
+      "この作品を「視聴途中の作品」から削除しますか？\n\n視聴イベントやレビューは削除されません。"
+    );
+
+    if (!confirmed) return;
+
+    setRemovingProgressId(videoId);
+
+    const { error } = await supabase
+      .from("watch_progress")
+      .delete()
+      .eq("user_id", userId)
+      .eq("video_id", videoId);
+
+    setRemovingProgressId(null);
+
+    if (error) {
+      console.error("視聴途中の作品の削除に失敗しました:", error);
+      alert(
+        "削除できませんでした。\nデータベースの削除権限を確認してください。"
+      );
+      return;
+    }
+
+    setProgress((current) =>
+      current.filter((item) => item.video_id !== videoId)
+    );
+  }
+
   function formatReleaseDate(date: string | null) {
     if (!date) return "配信日未定";
     const parts = date.split("-");
@@ -208,7 +230,6 @@ export default function Home() {
     if (hours > 0) {
       return minutes > 0 ? `${hours}時間${minutes}分` : `${hours}時間`;
     }
-
     if (minutes > 0) return `${minutes}分`;
     return `${remainingSeconds}秒`;
   }
@@ -231,10 +252,8 @@ export default function Home() {
     return parts.join(" ｜ ");
   }
 
-  // 作品の平均評価を星だけで表示
   function renderReviewStars(videoId: string) {
     const stat = reviewStats[videoId];
-
     if (!stat || stat.count === 0) return null;
 
     const roundedRating = Math.round(stat.average);
@@ -433,7 +452,6 @@ export default function Home() {
       color: "#ffffff",
       fontFamily: "Arial, sans-serif",
     }}>
-
       <style jsx global>{`
         @media (max-width: 600px) {
           .featured-hero {
@@ -660,6 +678,7 @@ export default function Home() {
                             }}
                           />
                         )}
+
                         <div style={{
                           position: "absolute",
                           bottom: 0,
@@ -677,6 +696,7 @@ export default function Home() {
                           }} />
                         </div>
                       </div>
+
                       <h3 style={{ fontSize: 15, margin: "12px 0 5px" }}>
                         {video.title}
                       </h3>
@@ -689,14 +709,37 @@ export default function Home() {
                         {formatReleaseYear(video.release_year)}
                       </p>
                     )}
+
                     {video.director && (
                       <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 5px" }}>
                         監督：{video.director}
                       </p>
                     )}
-                    <p style={{ color: "#aaaaaa", fontSize: 12, margin: 0 }}>
+
+                    <p style={{ color: "#aaaaaa", fontSize: 12, margin: "0 0 12px" }}>
                       {formatTime(watchedSeconds)}まで視聴
                     </p>
+
+                    <button
+                      type="button"
+                      onClick={() => removeContinueWatching(video.id)}
+                      disabled={removingProgressId === video.id}
+                      style={{
+                        width: "100%",
+                        padding: "9px 6px",
+                        background: "#171717",
+                        color: removingProgressId === video.id ? "#777" : "#cccccc",
+                        border: "1px solid #555555",
+                        borderRadius: 4,
+                        cursor: removingProgressId === video.id ? "wait" : "pointer",
+                        fontSize: 12,
+                        opacity: removingProgressId === video.id ? 0.6 : 1,
+                      }}
+                    >
+                      {removingProgressId === video.id
+                        ? "削除中..."
+                        : "× 視聴途中から削除"}
+                    </button>
                   </div>
                 ))}
               </div>
