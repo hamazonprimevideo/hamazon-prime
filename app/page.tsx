@@ -152,12 +152,13 @@ export default function Home() {
   }, [featuredVideos.length, activeFeaturedIndex]);
 
   const genres = useMemo(() => {
-    const values = videos
-      .map((video) => video.genre)
+    const sourceVideos = selectedAvailability === "upcoming" ? upcomingVideos : videos;
+    const values = sourceVideos
+      .map((video) => video.genre?.trim())
       .filter((genre): genre is string => Boolean(genre));
 
     return ["すべて", ...Array.from(new Set(values))];
-  }, [videos]);
+  }, [videos, upcomingVideos, selectedAvailability]);
 
   const filteredVideos = useMemo(() => {
     return videos.filter((video) => {
@@ -551,7 +552,7 @@ export default function Home() {
         </div>
         <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>{formatReleaseDate(video.release_date)}</p>
         {video.release_year && <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>{formatReleaseYear(video.release_year)}</p>}
-        {video.genre?.trim() && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{video.genre.trim()}</p>}
+        {getGenreAndDuration(video) && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{getGenreAndDuration(video)}</p>}
         {video.director && <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>監督：{video.director}</p>}
         {video.description && <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{video.description}</p>}
       </div>
@@ -1005,7 +1006,7 @@ export default function Home() {
             { value: "published", label: "配信中" },
             { value: "upcoming", label: "まもなく配信開始" },
           ] as const).map((tab) => (
-            <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
+            <button key={tab.value} type="button" onClick={() => { setSelectedAvailability(tab.value); setSelectedGenre("すべて"); }} aria-pressed={selectedAvailability === tab.value}
               style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
               {tab.label}
             </button>
