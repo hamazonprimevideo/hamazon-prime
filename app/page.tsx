@@ -997,7 +997,7 @@ export default function Home() {
                       position: "absolute",
                       left: 0,
                       right: 0,
-                      bottom: 0,
+                      bottom: 8px,
                       padding: "10px 5px",
                       background: "rgba(0,0,0,0.82)",
                       color: gold,
