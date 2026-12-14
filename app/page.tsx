@@ -1,7 +1,6 @@
-
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type TouchEvent } from "react";
 import { supabase } from "@/lib/supabase";
 
 type Video = {
@@ -38,7 +37,8 @@ type ReviewStat = {
 
 export default function Home() {
   const [videos, setVideos] = useState<Video[]>([]);
-  const [featured, setFeatured] = useState<Video | null>(null);
+  const [featuredVideos, setFeaturedVideos] = useState<Video[]>([]);
+  const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
   const [myList, setMyList] = useState<string[]>([]);
   const [progress, setProgress] = useState<Progress[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
@@ -47,8 +47,10 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
   const gold = "#D6AD55";
+  const featured = featuredVideos[activeFeaturedIndex] ?? null;
 
   useEffect(() => {
     const loadVideos = async () => {
@@ -71,9 +73,9 @@ export default function Home() {
 
       const allVideos = (videoData || []) as Video[];
       setVideos(allVideos.filter((video) => video.published));
-
-      const featuredVideo = allVideos.find((video) => video.is_featured);
-      setFeatured(featuredVideo || null);
+      const featuredItems = allVideos.filter((video) => video.is_featured);
+      setFeaturedVideos(featuredItems);
+      setActiveFeaturedIndex(0);
 
       const videoIds = allVideos.map((video) => video.id);
 
@@ -139,6 +141,12 @@ export default function Home() {
     loadVideos();
   }, []);
 
+  useEffect(() => {
+    if (activeFeaturedIndex >= featuredVideos.length) {
+      setActiveFeaturedIndex(Math.max(0, featuredVideos.length - 1));
+    }
+  }, [featuredVideos.length, activeFeaturedIndex]);
+
   const genres = useMemo(() => {
     const values = videos
       .map((video) => video.genre)
@@ -176,7 +184,37 @@ export default function Home() {
     window.location.href = `/watch/${id}`;
   };
 
-  // 視聴途中の作品から削除する
+  function showPreviousFeatured() {
+    if (featuredVideos.length < 2) return;
+    setActiveFeaturedIndex((current) =>
+      current === 0 ? featuredVideos.length - 1 : current - 1
+    );
+  }
+
+  function showNextFeatured() {
+    if (featuredVideos.length < 2) return;
+    setActiveFeaturedIndex((current) =>
+      current === featuredVideos.length - 1 ? 0 : current + 1
+    );
+  }
+
+  function handleHeroTouchStart(event: TouchEvent<HTMLElement>) {
+    setTouchStartX(event.changedTouches[0]?.clientX ?? null);
+  }
+
+  function handleHeroTouchEnd(event: TouchEvent<HTMLElement>) {
+    if (touchStartX === null) return;
+    const endX = event.changedTouches[0]?.clientX;
+    if (typeof endX !== "number") return;
+
+    const distance = endX - touchStartX;
+    if (Math.abs(distance) >= 45) {
+      if (distance > 0) showPreviousFeatured();
+      else showNextFeatured();
+    }
+    setTouchStartX(null);
+  }
+
   async function removeContinueWatching(videoId: string) {
     if (!userId || removingProgressId) return;
 
@@ -464,7 +502,7 @@ export default function Home() {
             background-repeat: no-repeat !important;
           }
 
-          .featured-hero > div {
+          .featured-hero-content {
             max-width: 100% !important;
             width: 100% !important;
             padding-top: 0 !important;
@@ -513,20 +551,26 @@ export default function Home() {
       </header>
 
       {featured ? (
-        <section className="featured-hero" style={{
-          minHeight: 490,
-          position: "relative",
-          display: "flex",
-          alignItems: "center",
-          padding: "65px 7%",
-          backgroundImage: featured.hero_url
-            ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
-            : "linear-gradient(120deg, #242018, #080808 65%)",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}>
-          <div style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
+        <section
+          className="featured-hero"
+          onTouchStart={handleHeroTouchStart}
+          onTouchEnd={handleHeroTouchEnd}
+          style={{
+            minHeight: 490,
+            position: "relative",
+            display: "flex",
+            alignItems: "center",
+            padding: "65px 7%",
+            backgroundImage: featured.hero_url
+              ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
+              : "linear-gradient(120deg, #242018, #080808 65%)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            touchAction: "pan-y",
+          }}
+        >
+          <div className="featured-hero-content" style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
               color: gold,
               fontSize: 13,
@@ -617,6 +661,92 @@ export default function Home() {
               </div>
             )}
           </div>
+
+          {featuredVideos.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="前のメインビジュアル"
+                onClick={showPreviousFeatured}
+                className="featured-arrow featured-arrow-left"
+                style={{
+                  position: "absolute",
+                  left: 18,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: 44,
+                  height: 44,
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255,255,255,0.45)",
+                  background: "rgba(0,0,0,0.55)",
+                  color: "white",
+                  fontSize: 25,
+                  cursor: "pointer",
+                  zIndex: 3,
+                }}
+              >
+                ‹
+              </button>
+
+              <button
+                type="button"
+                aria-label="次のメインビジュアル"
+                onClick={showNextFeatured}
+                className="featured-arrow featured-arrow-right"
+                style={{
+                  position: "absolute",
+                  right: 18,
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: 44,
+                  height: 44,
+                  borderRadius: "50%",
+                  border: "1px solid rgba(255,255,255,0.45)",
+                  background: "rgba(0,0,0,0.55)",
+                  color: "white",
+                  fontSize: 25,
+                  cursor: "pointer",
+                  zIndex: 3,
+                }}
+              >
+                ›
+              </button>
+
+              <div
+                aria-label="メインビジュアルの切り替え"
+                style={{
+                  position: "absolute",
+                  left: "50%",
+                  bottom: 17,
+                  transform: "translateX(-50%)",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 10,
+                  zIndex: 4,
+                }}
+              >
+                {featuredVideos.map((video, index) => (
+                  <button
+                    key={video.id}
+                    type="button"
+                    aria-label={`${index + 1}番目のメインビジュアルを表示`}
+                    aria-current={index === activeFeaturedIndex ? "true" : undefined}
+                    onClick={() => setActiveFeaturedIndex(index)}
+                    style={{
+                      width: index === activeFeaturedIndex ? 24 : 9,
+                      height: 9,
+                      padding: 0,
+                      border: "none",
+                      borderRadius: 99,
+                      background: index === activeFeaturedIndex ? gold : "rgba(255,255,255,0.65)",
+                      cursor: "pointer",
+                      transition: "all 180ms ease",
+                    }}
+                  />
+                ))}
+              </div>
+            </>
+          )}
         </section>
       ) : (
         <section style={{
