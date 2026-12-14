@@ -984,6 +984,7 @@ export default function Home() {
                     borderRadius: 5,
                     overflow: "hidden",
                     border: "1px solid #292929",
+                    position: "relative",
                   }}>
                     {video.poster_url ? (
                       <img src={video.poster_url} alt={video.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
@@ -992,6 +993,22 @@ export default function Home() {
                         {video.title}
                       </div>
                     )}
+                    <div style={{
+                      position: "absolute",
+                      left: 0,
+                      right: 0,
+                      bottom: 0,
+                      padding: "10px 5px",
+                      background: "rgba(0,0,0,0.82)",
+                      color: gold,
+                      fontSize: 12,
+                      fontWeight: 700,
+                      textAlign: "center",
+                      letterSpacing: 1,
+                      borderTop: "1px solid rgba(214,173,85,0.65)",
+                    }}>
+                      まもなく配信開始
+                    </div>
                   </div>
                   <h3 style={{ fontSize: 15, margin: "12px 0 6px", fontWeight: 700 }}>
                     {video.title}
