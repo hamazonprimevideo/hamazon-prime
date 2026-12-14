@@ -422,6 +422,10 @@ export default function Home() {
   };
 
   function renderVideoCard(video: Video) {
+    const createdAt = video.created_at ? new Date(video.created_at).getTime() : 0;
+    const age = Date.now() - createdAt;
+    const isNew = createdAt > 0 && age >= 0 && age <= 48 * 60 * 60 * 1000;
+
     return (
       <div key={video.id} style={horizontalCard}>
         <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
@@ -431,6 +435,7 @@ export default function Home() {
             borderRadius: 5,
             overflow: "hidden",
             border: "1px solid #292929",
+            position: "relative",
           }}>
             {video.poster_url ? (
               <img
@@ -455,6 +460,26 @@ export default function Home() {
                 textAlign: "center",
               }}>
                 {video.title}
+              </div>
+            )}
+            {isNew && (
+              <div style={{
+                position: "absolute",
+                left: 0,
+                right: 0,
+                bottom: 10,
+                padding: "8px 5px",
+                background: "rgba(0,0,0,0.72)",
+                color: "#D6AD55",
+                fontSize: 13,
+                fontWeight: 800,
+                textAlign: "center",
+                letterSpacing: 2,
+                borderTop: "1px solid rgba(214,173,85,0.7)",
+                borderBottom: "1px solid rgba(214,173,85,0.7)",
+                textShadow: "0 1px 2px rgba(0,0,0,0.9)",
+              }}>
+                新着
               </div>
             )}
           </div>
