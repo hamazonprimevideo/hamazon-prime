@@ -455,7 +455,7 @@ function WatchPageContent() {
             ) : null}
           </>
         ) : (
-          <><button type="button" onClick={() => setShowPlayer(false)} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", aspectRatio: "16 / 9", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333" }}>{youtubeId ? <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} /> : <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}</h1></>
+          <><button type="button" onClick={() => setShowPlayer(false)} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333" }}>{youtubeId ? <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} /> : <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}</h1></>
         )}
 
         {/* レビュー */}
