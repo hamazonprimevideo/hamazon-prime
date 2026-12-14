@@ -37,6 +37,7 @@ type ReviewStat = {
 
 export default function Home() {
   const [videos, setVideos] = useState<Video[]>([]);
+  const [upcomingVideos, setUpcomingVideos] = useState<Video[]>([]);
   const [featuredVideos, setFeaturedVideos] = useState<Video[]>([]);
   const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
   const [myList, setMyList] = useState<string[]>([]);
@@ -62,7 +63,6 @@ export default function Home() {
       const { data: videoData, error: videoError } = await supabase
         .from("videos")
         .select("*")
-        .or("published.eq.true,is_featured.eq.true")
         .order("created_at", { ascending: false });
 
       if (videoError) {
@@ -73,6 +73,7 @@ export default function Home() {
 
       const allVideos = (videoData || []) as Video[];
       setVideos(allVideos.filter((video) => video.published));
+      setUpcomingVideos(allVideos.filter((video) => !video.published));
       const featuredItems = allVideos.filter((video) => video.is_featured);
       setFeaturedVideos(featuredItems);
       setActiveFeaturedIndex(0);
@@ -960,6 +961,63 @@ export default function Home() {
           </div>
         )}
       </section>
+
+      {upcomingVideos.length > 0 && (
+        <section style={{ padding: "0 5% 70px" }}>
+          <h2 style={{ fontSize: 25, margin: "0 0 22px" }}>
+            まもなく配信開始
+          </h2>
+          <div style={horizontalRow}>
+            {upcomingVideos.map((video) => (
+              <div key={video.id} style={horizontalCard}>
+                <div onClick={() => openVideo(video.id)} style={{ cursor: "pointer" }}>
+                  <div style={{
+                    aspectRatio: "2 / 3",
+                    background: "#1b1b1b",
+                    borderRadius: 5,
+                    overflow: "hidden",
+                    border: "1px solid #292929",
+                  }}>
+                    {video.poster_url ? (
+                      <img src={video.poster_url} alt={video.title} style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                    ) : (
+                      <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: gold, fontSize: 17, padding: 12, textAlign: "center" }}>
+                        {video.title}
+                      </div>
+                    )}
+                  </div>
+                  <h3 style={{ fontSize: 15, margin: "12px 0 6px", fontWeight: 700 }}>
+                    {video.title}
+                  </h3>
+                </div>
+                <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>
+                  {formatReleaseDate(video.release_date)}
+                </p>
+                {video.release_year && (
+                  <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>
+                    {formatReleaseYear(video.release_year)}
+                  </p>
+                )}
+                {getGenreAndDuration(video) && (
+                  <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>
+                    {getGenreAndDuration(video)}
+                  </p>
+                )}
+                {video.director && (
+                  <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>
+                    監督：{video.director}
+                  </p>
+                )}
+                {video.description && (
+                  <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                    {video.description}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <footer style={{
         borderTop: "1px solid #292929",
