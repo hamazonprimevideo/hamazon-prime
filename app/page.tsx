@@ -253,7 +253,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!previousFeatured) return;
-    const timer = window.setTimeout(() => setPreviousFeatured(null), 750);
+    const timer = window.setTimeout(() => setPreviousFeatured(null), 1100);
     return () => window.clearTimeout(timer);
   }, [activeFeaturedIndex, previousFeatured]);
 
@@ -608,8 +608,9 @@ export default function Home() {
     }}>
       <style jsx global>{`
         @keyframes featuredDissolve {
-          from { opacity: 0; }
-          to { opacity: 1; }
+          0% { opacity: 0; filter: blur(4px); }
+          18% { opacity: 0.18; filter: blur(3px); }
+          100% { opacity: 1; filter: blur(0); }
         }
 
         @media (max-width: 600px) {
@@ -698,26 +699,22 @@ export default function Home() {
           onTouchEnd={handleHeroTouchEnd}
           style={{
             minHeight: 490,
+            height: 620,
+            boxSizing: "border-box",
+            overflow: "hidden",
             position: "relative",
             display: "flex",
             alignItems: "center",
             padding: "65px 7%",
-            backgroundImage: previousFeatured?.hero_url
-              ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`
-              : featured.hero_url
-                ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
-                : "linear-gradient(120deg, #242018, #080808 65%)",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
+            background: "linear-gradient(120deg, #242018, #080808 65%)",
             touchAction: "pan-y",
           }}
         >
           {previousFeatured?.hero_url && (
-            <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", pointerEvents: "none" }} />
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", pointerEvents: "none", zIndex: 0 }} />
           )}
-          {featured.hero_url && previousFeatured && (
-            <div key={featured.id} aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", animation: "featuredDissolve 700ms ease-in-out forwards", pointerEvents: "none" }} />
+          {featured.hero_url && (
+            <div key={featured.id} aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", animation: previousFeatured ? "featuredDissolve 1050ms cubic-bezier(0.22, 0.61, 0.36, 1) both" : "none", pointerEvents: "none", zIndex: 0 }} />
           )}
           <div className="featured-hero-content" style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
