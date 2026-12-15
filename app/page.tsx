@@ -8,6 +8,7 @@ type Video = {
   title: string;
   description: string | null;
   genre: string | null;
+  content_type: string | null;
   director: string | null;
   poster_url: string | null;
   video_url: string | null;
@@ -343,6 +344,7 @@ export default function Home() {
 
   function getGenreAndDuration(video: Video) {
     const parts = [];
+    if (video.content_type) parts.push(video.content_type);
     if (video.genre) parts.push(video.genre);
 
     const duration = formatDuration(video.duration_seconds);
