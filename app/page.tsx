@@ -41,6 +41,7 @@ export default function Home() {
   const [upcomingVideos, setUpcomingVideos] = useState<Video[]>([]);
   const [featuredVideos, setFeaturedVideos] = useState<Video[]>([]);
   const [activeFeaturedIndex, setActiveFeaturedIndex] = useState(0);
+  const [previousFeatured, setPreviousFeatured] = useState<Video | null>(null);
   const [myList, setMyList] = useState<string[]>([]);
   const [progress, setProgress] = useState<Progress[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
@@ -230,6 +231,7 @@ export default function Home() {
 
   function showPreviousFeatured() {
     if (featuredVideos.length < 2) return;
+    setPreviousFeatured(featured);
     setActiveFeaturedIndex((current) =>
       current === 0 ? featuredVideos.length - 1 : current - 1
     );
@@ -237,10 +239,23 @@ export default function Home() {
 
   function showNextFeatured() {
     if (featuredVideos.length < 2) return;
+    setPreviousFeatured(featured);
     setActiveFeaturedIndex((current) =>
       current === featuredVideos.length - 1 ? 0 : current + 1
     );
   }
+
+  function selectFeatured(index: number) {
+    if (index === activeFeaturedIndex) return;
+    setPreviousFeatured(featured);
+    setActiveFeaturedIndex(index);
+  }
+
+  useEffect(() => {
+    if (!previousFeatured) return;
+    const timer = window.setTimeout(() => setPreviousFeatured(null), 750);
+    return () => window.clearTimeout(timer);
+  }, [activeFeaturedIndex, previousFeatured]);
 
   function handleHeroTouchStart(event: TouchEvent<HTMLElement>) {
     setTouchStartX(event.changedTouches[0]?.clientX ?? null);
@@ -592,6 +607,11 @@ export default function Home() {
       fontFamily: "Arial, sans-serif",
     }}>
       <style jsx global>{`
+        @keyframes featuredDissolve {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+
         @media (max-width: 600px) {
           .featured-hero {
             min-height: 125vw !important;
@@ -682,15 +702,23 @@ export default function Home() {
             display: "flex",
             alignItems: "center",
             padding: "65px 7%",
-            backgroundImage: featured.hero_url
-              ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
-              : "linear-gradient(120deg, #242018, #080808 65%)",
+            backgroundImage: previousFeatured?.hero_url
+              ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`
+              : featured.hero_url
+                ? `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`
+                : "linear-gradient(120deg, #242018, #080808 65%)",
             backgroundSize: "cover",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
             touchAction: "pan-y",
           }}
         >
+          {previousFeatured?.hero_url && (
+            <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", pointerEvents: "none" }} />
+          )}
+          {featured.hero_url && previousFeatured && (
+            <div key={featured.id} aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", animation: "featuredDissolve 700ms ease-in-out forwards", pointerEvents: "none" }} />
+          )}
           <div className="featured-hero-content" style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
               color: gold,
@@ -788,54 +816,6 @@ export default function Home() {
 
           {featuredVideos.length > 1 && (
             <>
-              <button
-                type="button"
-                aria-label="前のメインビジュアル"
-                onClick={showPreviousFeatured}
-                className="featured-arrow featured-arrow-left"
-                style={{
-                  position: "absolute",
-                  left: 18,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
-                  border: "1px solid rgba(255,255,255,0.45)",
-                  background: "rgba(0,0,0,0.55)",
-                  color: "white",
-                  fontSize: 25,
-                  cursor: "pointer",
-                  zIndex: 3,
-                }}
-              >
-                ‹
-              </button>
-
-              <button
-                type="button"
-                aria-label="次のメインビジュアル"
-                onClick={showNextFeatured}
-                className="featured-arrow featured-arrow-right"
-                style={{
-                  position: "absolute",
-                  right: 18,
-                  top: "50%",
-                  transform: "translateY(-50%)",
-                  width: 44,
-                  height: 44,
-                  borderRadius: "50%",
-                  border: "1px solid rgba(255,255,255,0.45)",
-                  background: "rgba(0,0,0,0.55)",
-                  color: "white",
-                  fontSize: 25,
-                  cursor: "pointer",
-                  zIndex: 3,
-                }}
-              >
-                ›
-              </button>
-
               <div
                 aria-label="メインビジュアルの切り替え"
                 style={{
@@ -855,7 +835,7 @@ export default function Home() {
                     type="button"
                     aria-label={`${index + 1}番目のメインビジュアルを表示`}
                     aria-current={index === activeFeaturedIndex ? "true" : undefined}
-                    onClick={() => setActiveFeaturedIndex(index)}
+                    onClick={() => selectFeatured(index)}
                     style={{
                       width: index === activeFeaturedIndex ? 24 : 9,
                       height: 9,
