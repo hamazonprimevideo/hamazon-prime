@@ -427,14 +427,19 @@ function WatchPageContent() {
       >
         {!showPlayer ? (
           <>
-            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(0deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.25) 78%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
-              <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", padding: "clamp(20px, 5vw, 55px)" }}>
-                <p style={{ color: "#D6AD55", fontSize: 14, margin: "0 0 12px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
-                <h1 style={{ fontSize: "clamp(28px, 5vw, 48px)", lineHeight: 1.25, margin: "0 0 20px" }}>{video.title}</h1>
-                <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "14px 30px", background: "#D6AD55", color: "#080808", border: "none", borderRadius: 5, fontSize: 16, fontWeight: 700, cursor: "pointer" }}>▶ 今すぐ視聴する</button>
+            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(90deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.55) 48%, rgba(0,0,0,0.88) 100%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
+              <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 0.9fr)", alignItems: "end", gap: "clamp(12px, 3vw, 36px)", padding: "clamp(16px, 4vw, 48px)", boxSizing: "border-box" }}>
+                <div style={{ minWidth: 0 }}>
+                  <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
+                  <h1 style={{ fontSize: "clamp(22px, 4vw, 48px)", lineHeight: 1.2, margin: "0 0 18px", overflowWrap: "anywhere" }}>{video.title}</h1>
+                  <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "#D6AD55", color: "#080808", border: "none", borderRadius: 5, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 700, cursor: "pointer" }}>▶ 今すぐ視聴する</button>
+                </div>
+                <div style={{ minWidth: 0, maxHeight: "100%", overflowY: "auto", padding: "clamp(10px, 2vw, 22px)", background: "rgba(0,0,0,0.38)", borderRadius: 6, boxSizing: "border-box" }}>
+                  <h2 style={{ color: "#D6AD55", fontSize: "clamp(12px, 1.8vw, 20px)", margin: "0 0 8px" }}>作品紹介</h2>
+                  <p style={{ color: "#fff", fontSize: "clamp(10px, 1.35vw, 15px)", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{video.description || "作品紹介はまだ登録されていません。"}</p>
+                </div>
               </div>
             </div>
-            <div style={{ marginTop: 28 }}><h2 style={{ color: "#D6AD55", fontSize: 20 }}>作品紹介</h2><p style={{ color: "#ccc", fontSize: 15, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>{video.description || "作品紹介はまだ登録されていません。"}</p></div>
             {video.detail_image_url ? (
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", marginTop: 30, borderRadius: 8, overflow: "hidden", background: "#171717" }}>
                 <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
