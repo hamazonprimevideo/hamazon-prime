@@ -95,6 +95,7 @@ export default function AdminPage() {
   const [message, setMessage] = useState("");
   const [analyticsMessage, setAnalyticsMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const [featuredUpdating, setFeaturedUpdating] = useState(false);
   const youtubeId = getYouTubeId(videoUrl);
 
   useEffect(() => { refreshAll(); }, []);
@@ -216,9 +217,9 @@ export default function AdminPage() {
 
   // 作品ごとに独立して切り替え、ほかのメインビジュアル設定は変更しない
   async function toggleFeatured(video: Video) {
-    if (loading) return;
+    if (featuredUpdating) return;
     const nextValue = !video.is_featured;
-    setLoading(true);
+    setFeaturedUpdating(true);
     setMessage("");
     try {
       const { error } = await supabase
@@ -244,7 +245,7 @@ export default function AdminPage() {
           (error instanceof Error ? error.message : "更新に失敗しました。")
       );
     } finally {
-      setLoading(false);
+      setFeaturedUpdating(false);
     }
   }
 
@@ -355,7 +356,7 @@ export default function AdminPage() {
             {video.release_year && <p style={{ color: GOLD, marginBottom: 5 }}>{video.release_year}年公開</p>}
             {video.release_date && <p style={{ color: GOLD, marginTop: 5 }}>{Number(video.release_date.split("-")[1])}月{Number(video.release_date.split("-")[2])}日 配信開始</p>}
             {video.hero_url ? <img src={video.hero_url} alt={video.title} style={{ width: "100%", maxWidth: 650, borderRadius: 8 }} /> : <p style={{ color: "#aaa" }}>この作品にはメインビジュアル画像が登録されていません。</p>}
-            <button onClick={() => toggleFeatured(video)} disabled={loading} style={{ ...inputStyle, marginTop: 12, cursor: "pointer", maxWidth: 320 }}>メインビジュアルから解除</button>
+            <button onClick={() => toggleFeatured(video)} disabled={featuredUpdating} style={{ ...inputStyle, marginTop: 12, cursor: featuredUpdating ? "wait" : "pointer", maxWidth: 320 }}>{featuredUpdating ? "更新中..." : "メインビジュアルから解除"}</button>
           </div>
         )) : <p style={{ color: "#aaa" }}>メインビジュアルはまだ設定されていません。</p>}
 
@@ -369,7 +370,7 @@ export default function AdminPage() {
               <p style={{ color: "#aaa", fontSize: 12, marginBottom: 0 }}>{video.published ? "公開中" : "配信予定・非公開"} ／ {video.hero_url ? "画像登録済み" : "画像未登録"}</p>
               {video.release_date && <p style={{ color: GOLD, fontSize: 12 }}>{Number(video.release_date.split("-")[1])}月{Number(video.release_date.split("-")[2])}日 配信開始</p>}
             </div>
-            <button onClick={() => toggleFeatured(video)} disabled={loading} style={{ padding: "10px 15px", background: video.is_featured ? "#555" : GOLD, color: video.is_featured ? "white" : "#111", border: "none", borderRadius: 5, cursor: loading ? "wait" : "pointer", fontWeight: "bold" }}>
+            <button type="button" onClick={() => toggleFeatured(video)} disabled={featuredUpdating} style={{ padding: "10px 15px", background: video.is_featured ? "#555" : GOLD, color: video.is_featured ? "white" : "#111", border: "none", borderRadius: 5, cursor: featuredUpdating ? "wait" : "pointer", fontWeight: "bold" }}>
               {video.is_featured ? "設定中・クリックで解除" : "メインビジュアルに設定"}
             </button>
           </div>
