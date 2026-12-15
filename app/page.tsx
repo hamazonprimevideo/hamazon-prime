@@ -56,6 +56,8 @@ export default function Home() {
 
   const gold = "#D6AD55";
   const featured = featuredVideos[activeFeaturedIndex] ?? null;
+  const featuredCreatedAt = featured && featured.created_at ? new Date(featured.created_at).getTime() : 0;
+  const featuredIsNew = featuredCreatedAt > 0 && Date.now() >= featuredCreatedAt && Date.now() - featuredCreatedAt <= 48 * 60 * 60 * 1000;
 
   useEffect(() => {
     const loadVideos = async () => {
@@ -783,6 +785,12 @@ export default function Home() {
             </p>
 
             {featured.published ? (
+              <>
+                {featuredIsNew && (
+                  <div style={{ display: "inline-block", marginBottom: 10, padding: "5px 13px", background: "rgba(0,0,0,0.62)", color: gold, border: "1px solid " + gold, borderRadius: 3, fontSize: 13, fontWeight: 800, letterSpacing: 2 }}>
+                    新着
+                  </div>
+                )}
               <button
                 onClick={() => openVideo(featured.id)}
                 className="featured-watch-button"
@@ -801,6 +809,7 @@ export default function Home() {
                 <span className="watch-label-desktop">視聴する</span>
                 <span className="watch-label-mobile" style={{ display: "none" }}>視聴する</span>
               </button>
+              </>
             ) : (
               <div style={{
                 display: "inline-block",
