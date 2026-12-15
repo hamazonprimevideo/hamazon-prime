@@ -427,7 +427,7 @@ function WatchPageContent() {
       >
         {!showPlayer ? (
           <>
-            <div style={{ width: "100%", minHeight: 0, aspectRatio: "16 / 9", maxHeight: "70vh", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", backgroundColor: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(90deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.22) 48%, rgba(0,0,0,0.62) 100%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "contain", backgroundPosition: "center", backgroundRepeat: "no-repeat" }}>
+            <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(90deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.22) 48%, rgba(0,0,0,0.62) 100%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
               <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 0.9fr)", alignItems: "end", gap: "clamp(12px, 3vw, 36px)", padding: "clamp(16px, 4vw, 48px)", boxSizing: "border-box" }}>
                 <div style={{ minWidth: 0 }}>
                   <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
@@ -442,7 +442,7 @@ function WatchPageContent() {
             </div>
             {video.detail_image_url ? (
               <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", marginTop: 30, borderRadius: 8, overflow: "hidden", background: "#171717" }}>
-                <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", height: "100%", objectFit: "contain" }} />
+                <img src={video.detail_image_url} alt={video.title + " 詳細画像"} style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }} />
                 {(video.cast || video.staff) && (
                   <div style={{ position: "absolute", inset: 0, display: "flex", flexDirection: "column", justifyContent: "flex-end", overflowY: "auto", padding: "clamp(7px, 2.5vw, 28px)", background: "linear-gradient(0deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.48) 58%, rgba(0,0,0,0.02) 100%)", boxSizing: "border-box" }}>
                     <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "clamp(6px, 2vw, 16px)", width: "100%", minWidth: 0 }}>
