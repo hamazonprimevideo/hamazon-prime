@@ -615,12 +615,18 @@ export default function Home() {
 
         @media (max-width: 600px) {
           .featured-hero {
-            min-height: 125vw !important;
-            height: 125vw !important;
-            padding: 0 6% 30px !important;
+            min-height: 420px !important;
+            height: 112vw !important;
+            padding: 0 6% 24px !important;
             align-items: flex-end !important;
             background-size: 100% auto !important;
             background-position: top center !important;
+            background-repeat: no-repeat !important;
+          }
+
+          .featured-hero-image {
+            background-size: 100% 100%, 100% auto !important;
+            background-position: center, top center !important;
             background-repeat: no-repeat !important;
           }
 
@@ -712,10 +718,10 @@ export default function Home() {
           }}
         >
           {previousFeatured?.hero_url && (
-            <div aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", pointerEvents: "none", zIndex: 0 }} />
+            <div className="featured-hero-image" aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${previousFeatured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", pointerEvents: "none", zIndex: 0 }} />
           )}
           {featured.hero_url && (
-            <div key={featured.id} aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", animation: previousFeatured ? "featuredDissolve 1050ms cubic-bezier(0.22, 0.61, 0.36, 1) both" : "none", pointerEvents: "none", zIndex: 0 }} />
+            <div className="featured-hero-image" key={featured.id} aria-hidden="true" style={{ position: "absolute", inset: 0, backgroundImage: `linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.72) 43%, rgba(0,0,0,0.12) 100%), url("${featured.hero_url}")`, backgroundSize: "cover", backgroundPosition: "center", backgroundRepeat: "no-repeat", animation: previousFeatured ? "featuredDissolve 1050ms cubic-bezier(0.22, 0.61, 0.36, 1) both" : "none", pointerEvents: "none", zIndex: 0 }} />
           )}
           <div className="featured-hero-content" style={{ maxWidth: 590, position: "relative", zIndex: 1 }}>
             <div style={{
