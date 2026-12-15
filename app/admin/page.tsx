@@ -84,6 +84,7 @@ export default function AdminPage() {
   const [cast, setCast] = useState("");
   const [staff, setStaff] = useState("");
   const [releaseDate, setReleaseDate] = useState("");
+  const [releaseScheduleMode, setReleaseScheduleMode] = useState<"date" | "soon">("date");
   const [releaseYear, setReleaseYear] = useState("");
   const [published, setPublished] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -132,7 +133,7 @@ export default function AdminPage() {
     setTitle(""); setDescription(""); setGenre(""); setDirector("");
     setDurationMinutes(""); setPosterUrl(""); setVideoUrl(""); setHeroUrl("");
     setDetailImageUrl(""); setCast(""); setStaff("");
-    setReleaseDate(""); setReleaseYear(""); setPublished(false); setEditingId(null);
+    setReleaseDate(""); setReleaseScheduleMode("date"); setReleaseYear(""); setPublished(false); setEditingId(null);
     setSelectedPosterFile(null); setSelectedHeroFile(null);
     setSelectedDetailFile(null);
     setPosterPreviewUrl(""); setHeroPreviewUrl("");
@@ -177,7 +178,7 @@ export default function AdminPage() {
         hero_url: uploadedHeroUrl,
         detail_image_url: uploadedDetailUrl,
         cast: cast.trim() || null, staff: staff.trim() || null,
-        release_date: releaseDate || null,
+        release_date: !published && releaseScheduleMode === "date" ? (releaseDate || null) : null,
         release_year: releaseYear.trim() ? Number(releaseYear) : null,
         duration_seconds: durationMinutes.trim() ? Math.round(Number(durationMinutes) * 60) : null,
         published,
@@ -203,6 +204,7 @@ export default function AdminPage() {
     setDetailImageUrl(video.detail_image_url ?? "");
     setCast(video.cast ?? ""); setStaff(video.staff ?? "");
     setReleaseDate(video.release_date ?? "");
+    setReleaseScheduleMode(video.release_date ? "date" : "soon");
     setReleaseYear(video.release_year != null ? String(video.release_year) : "");
     setPublished(video.published); setSelectedPosterFile(null); setSelectedHeroFile(null);
     setSelectedDetailFile(null);
@@ -338,10 +340,24 @@ export default function AdminPage() {
           </div>
 
           <div style={{ padding: 18, background: "#191713", border: "1px solid #78633c", borderRadius: 8 }}>
-            <h3 style={{ color: GOLD, marginTop: 0 }}>配信開始日</h3>
-            <p style={{ color: "#aaa", fontSize: 13 }}>配信予定作品の場合、配信開始日を設定してください。</p>
-            <input type="date" value={releaseDate} onChange={e => setReleaseDate(e.target.value)} style={inputStyle} />
-            {releaseDate && <p style={{ color: GOLD, fontSize: 14 }}>配信開始予定：{Number(releaseDate.split("-")[1])}月{Number(releaseDate.split("-")[2])}日</p>}
+            <h3 style={{ color: GOLD, marginTop: 0 }}>配信開始の表示</h3>
+            <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>非公開作品は、配信開始日を指定するか、日付を指定せず「まもなく配信開始」と表示するかを選べます。</p>
+            <label style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 12 }}>
+              <input type="radio" name="releaseScheduleMode" checked={releaseScheduleMode === "date"} onChange={() => setReleaseScheduleMode("date")} />
+              配信開始日を入力する
+            </label>
+            <label style={{ display: "flex", alignItems: "center", gap: 9, marginBottom: 12 }}>
+              <input type="radio" name="releaseScheduleMode" checked={releaseScheduleMode === "soon"} onChange={() => { setReleaseScheduleMode("soon"); setReleaseDate(""); }} />
+              日時を入れず「まもなく配信開始」と表示する
+            </label>
+            {releaseScheduleMode === "date" ? (
+              <>
+                <input type="date" value={releaseDate} onChange={e => setReleaseDate(e.target.value)} style={inputStyle} />
+                {releaseDate && <p style={{ color: GOLD, fontSize: 14 }}>配信開始予定：{Number(releaseDate.split("-")[1])}月{Number(releaseDate.split("-")[2])}日</p>}
+              </>
+            ) : (
+              <p style={{ color: GOLD, fontSize: 14, marginBottom: 0 }}>表示：「まもなく配信開始」</p>
+            )}
           </div>
 
           <label style={{ display: "flex", gap: 10, alignItems: "center" }}><input type="checkbox" checked={published} onChange={e => setPublished(e.target.checked)} />公開する（作品一覧に表示する）</label>
