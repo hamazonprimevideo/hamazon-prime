@@ -795,7 +795,7 @@ export default function Home() {
               >
                 <span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />
                 <span className="watch-label-desktop">視聴する</span>
-                <span className="watch-label-mobile" style={{ display: "none" }}>今すぐ視聴する</span>
+                <span className="watch-label-mobile" style={{ display: "none" }}>視聴する</span>
               </button>
             ) : (
               <div style={{
