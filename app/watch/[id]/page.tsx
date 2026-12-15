@@ -11,6 +11,7 @@ type Video = {
   title: string;
   description: string | null;
   genre: string | null;
+  content_type: string | null;
   poster_url: string | null;
   video_url: string | null;
   hero_url: string | null;
@@ -430,7 +431,7 @@ function WatchPageContent() {
             <div style={{ width: "100%", minHeight: 360, aspectRatio: "16 / 9", position: "relative", overflow: "hidden", borderRadius: 8, border: "1px solid #333", background: "#171717", backgroundImage: video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url ? `linear-gradient(90deg, rgba(0,0,0,0.48) 0%, rgba(0,0,0,0.22) 48%, rgba(0,0,0,0.62) 100%), url("${video.hero_url || video.detail_image_url || video.detail_image_url_2 || video.poster_url}")` : "linear-gradient(135deg, #28231a, #080808)", backgroundSize: "cover", backgroundPosition: "center" }}>
               <div style={{ position: "absolute", inset: 0, display: "grid", gridTemplateColumns: "minmax(0, 0.9fr) minmax(0, 1.1fr)", alignItems: "end", gap: "clamp(12px, 2vw, 26px)", padding: "clamp(16px, 4vw, 48px)", boxSizing: "border-box" }}>
                 <div style={{ minWidth: 0 }}>
-                  <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{video.genre || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
+                  <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{[video.content_type, video.genre].filter(Boolean).join(" ｜ ") || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
                   <h1 style={{ fontSize: "clamp(22px, 4vw, 48px)", lineHeight: 1.2, margin: "0 0 18px", overflowWrap: "anywhere" }}>{video.title}</h1>
                   <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%)", color: "#17110A", border: "1px solid rgba(255,235,180,0.8)", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 800, letterSpacing: "0.04em", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45)" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />視聴する</button>
                 </div>
