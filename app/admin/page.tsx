@@ -240,10 +240,16 @@ export default function AdminPage() {
       );
       await loadVideos();
     } catch (error) {
-      setMessage(
-        "メインビジュアル設定エラー：" +
-          (error instanceof Error ? error.message : "更新に失敗しました。")
-      );
+      const detail =
+        error && typeof error === "object"
+          ? [
+              "message" in error ? String(error.message) : "",
+              "code" in error ? "code: " + String(error.code) : "",
+              "details" in error ? "details: " + String(error.details) : "",
+              "hint" in error ? "hint: " + String(error.hint) : "",
+            ].filter(Boolean).join(" / ")
+          : error instanceof Error ? error.message : String(error);
+      setMessage("メインビジュアル設定エラー：" + (detail || "原因不明の更新エラー"));
     } finally {
       setFeaturedUpdating(false);
     }
