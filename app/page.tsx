@@ -615,9 +615,9 @@ export default function Home() {
 
         @media (max-width: 600px) {
           .featured-hero {
-            min-height: 480px !important;
-            height: 138vw !important;
-            padding: 10px 6% 16px !important;
+            min-height: 420px !important;
+            height: 112vw !important;
+            padding: 0 6% 24px !important;
             align-items: flex-end !important;
             background-size: 100% auto !important;
             background-position: top center !important;
@@ -625,8 +625,8 @@ export default function Home() {
           }
 
           .featured-hero-image {
-            background-size: 100% 100%, 100% 100% !important;
-            background-position: center, center !important;
+            background-size: 100% 100%, 100% auto !important;
+            background-position: center, top center !important;
             background-repeat: no-repeat !important;
           }
 
@@ -634,35 +634,20 @@ export default function Home() {
             max-width: 100% !important;
             width: 100% !important;
             padding-top: 0 !important;
-            margin-top: 0 !important;
-          }
-
-          .featured-hero-content > div:first-child {
-            font-size: 10px !important;
-            letter-spacing: 2px !important;
-            margin-bottom: 7px !important;
           }
 
           .featured-hero h1 {
-            font-size: 26px !important;
-            line-height: 1.12 !important;
-            margin-bottom: 7px !important;
+            font-size: 32px !important;
+            margin-bottom: 12px !important;
           }
 
           .featured-hero p {
-            font-size: 11px !important;
-            line-height: 1.35 !important;
-            margin-top: 4px !important;
-            margin-bottom: 10px !important;
-          }
-
-          .featured-hero-content > div {
-            margin-top: 4px !important;
-            margin-bottom: 7px !important;
+            font-size: 13px !important;
+            line-height: 1.7 !important;
           }
 
           .featured-watch-button {
-            padding: 9px 18px !important;
+            padding: 12px 22px !important;
             background: linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%) !important;
             color: #17110A !important;
             border: 1px solid rgba(255,235,180,0.8) !important;
