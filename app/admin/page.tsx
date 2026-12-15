@@ -214,21 +214,38 @@ export default function AdminPage() {
     else { setMessage("公開設定を変更しました。"); await loadVideos(); }
   }
 
-  // 選択した作品だけを更新し、ほかのメインビジュアル設定は維持する
+  // 作品ごとに独立して切り替え、ほかのメインビジュアル設定は変更しない
   async function toggleFeatured(video: Video) {
+    if (loading) return;
     const nextValue = !video.is_featured;
-    const confirmed = window.confirm(
-      nextValue
-        ? `「${video.title}」をメインビジュアルに追加しますか？`
-        : `「${video.title}」をメインビジュアルから解除しますか？`
-    );
-    if (!confirmed) return;
-    setLoading(true); setMessage("");
-    const { error } = await supabase.from("videos").update({ is_featured: nextValue }).eq("id", video.id);
-    if (error) setMessage("メインビジュアル設定エラー：" + error.message);
-    else setMessage(nextValue ? `「${video.title}」をメインビジュアルに追加しました！` : `「${video.title}」をメインビジュアルから解除しました。`);
-    await loadVideos();
-    setLoading(false);
+    setLoading(true);
+    setMessage("");
+    try {
+      const { error } = await supabase
+        .from("videos")
+        .update({ is_featured: nextValue })
+        .eq("id", video.id);
+      if (error) throw error;
+
+      setVideos((current) =>
+        current.map((item) =>
+          item.id === video.id ? { ...item, is_featured: nextValue } : item
+        )
+      );
+      setMessage(
+        nextValue
+          ? `「${video.title}」をメインビジュアルに追加しました！`
+          : `「${video.title}」をメインビジュアルから解除しました。`
+      );
+      await loadVideos();
+    } catch (error) {
+      setMessage(
+        "メインビジュアル設定エラー：" +
+          (error instanceof Error ? error.message : "更新に失敗しました。")
+      );
+    } finally {
+      setLoading(false);
+    }
   }
 
   async function deleteVideo(id: string) {
