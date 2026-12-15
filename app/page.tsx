@@ -618,6 +618,26 @@ export default function Home() {
             font-size: 13px !important;
             line-height: 1.7 !important;
           }
+
+          .featured-watch-button {
+            padding: 12px 22px !important;
+            background: linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%) !important;
+            color: #17110A !important;
+            border: 1px solid rgba(255,235,180,0.8) !important;
+            border-radius: 7px !important;
+            font-size: 14px !important;
+            font-weight: 800 !important;
+            letter-spacing: 0.04em !important;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45) !important;
+          }
+
+          .featured-watch-button .watch-label-desktop {
+            display: none !important;
+          }
+
+          .featured-watch-button .watch-label-mobile {
+            display: inline !important;
+          }
         }
       `}</style>
 
@@ -733,6 +753,7 @@ export default function Home() {
             {featured.published ? (
               <button
                 onClick={() => openVideo(featured.id)}
+                className="featured-watch-button"
                 style={{
                   background: gold,
                   color: "#080808",
@@ -744,7 +765,9 @@ export default function Home() {
                   borderRadius: 3,
                 }}
               >
-                ▶ 視聴する
+                <span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />
+                <span className="watch-label-desktop">視聴する</span>
+                <span className="watch-label-mobile" style={{ display: "none" }}>今すぐ視聴する</span>
               </button>
             ) : (
               <div style={{
