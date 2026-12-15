@@ -223,7 +223,7 @@ export default function WatchTracker({
 
       playerRef.current = new window.YT.Player(containerRef.current, {
         videoId: youtubeVideoId,
-        playerVars: { autoplay: 1, controls: 1, disablekb: 0, fs: 1, rel: 0, playsinline: 1, iv_load_policy: 3, modestbranding: 1 },
+        playerVars: { autoplay: 1, controls: 1, disablekb: 0, fs: 1, rel: 0, playsinline: 1, iv_load_policy: 3 },
         events: {
           onReady: (event: any) => {
             playerRef.current = event.target;
@@ -380,9 +380,6 @@ export default function WatchTracker({
       <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 9", background: "#000", overflow: "hidden" }}>
         <div ref={containerRef} style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />
       </div>
-      <p style={{ margin: 0, padding: "9px 14px", background: "#111", color: "#999", fontSize: 12 }}>
-        画質は動画プレイヤー右下の設定（⚙）から変更できます。
-      </p>
     </div>
   );
 }
