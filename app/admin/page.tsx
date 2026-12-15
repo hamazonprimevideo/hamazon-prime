@@ -8,6 +8,7 @@ type Video = {
   title: string;
   description: string | null;
   genre: string | null;
+  content_type: string | null;
   director: string | null;
   poster_url: string | null;
   video_url: string | null;
@@ -75,6 +76,7 @@ export default function AdminPage() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [genre, setGenre] = useState("");
+  const [contentType, setContentType] = useState("映画");
   const [director, setDirector] = useState("");
   const [durationMinutes, setDurationMinutes] = useState("");
   const [posterUrl, setPosterUrl] = useState("");
@@ -130,7 +132,7 @@ export default function AdminPage() {
   async function refreshAll() { await Promise.all([loadVideos(), loadAnalytics()]); }
 
   function resetForm() {
-    setTitle(""); setDescription(""); setGenre(""); setDirector("");
+    setTitle(""); setDescription(""); setGenre(""); setContentType("映画"); setDirector("");
     setDurationMinutes(""); setPosterUrl(""); setVideoUrl(""); setHeroUrl("");
     setDetailImageUrl(""); setCast(""); setStaff("");
     setReleaseDate(""); setReleaseScheduleMode("date"); setReleaseYear(""); setPublished(false); setEditingId(null);
@@ -173,7 +175,7 @@ export default function AdminPage() {
         if (!uploadedDetailUrl) throw new Error("詳細画像1のアップロードに失敗しました。");
       }
       const videoData = {
-        title, description, genre, director: director.trim() || null,
+        title, description, genre, content_type: contentType, director: director.trim() || null,
         poster_url: uploadedPosterUrl, video_url: videoUrl.trim() || null,
         hero_url: uploadedHeroUrl,
         detail_image_url: uploadedDetailUrl,
@@ -197,7 +199,7 @@ export default function AdminPage() {
 
   function startEdit(video: Video) {
     setEditingId(video.id); setTitle(video.title); setDescription(video.description ?? "");
-    setGenre(video.genre ?? ""); setDirector(video.director ?? "");
+    setGenre(video.genre ?? ""); setContentType(video.content_type ?? "映画"); setDirector(video.director ?? "");
     setDurationMinutes(video.duration_seconds ? String(Math.round(video.duration_seconds / 60)) : "");
     setPosterUrl(video.poster_url ?? ""); setVideoUrl(video.video_url ?? "");
     setHeroUrl(video.hero_url ?? "");
@@ -300,6 +302,7 @@ export default function AdminPage() {
         <h2>{editingId ? "作品情報を編集" : "新しい作品を登録"}</h2>
         <form onSubmit={saveVideo} style={{ display: "grid", gap: 18 }}>
           <label>作品名<input style={inputStyle} value={title} onChange={e => setTitle(e.target.value)} required /></label>
+          <label>作品種別<select style={inputStyle} value={contentType} onChange={e => setContentType(e.target.value)}><option value="映画">映画</option><option value="MV">MV</option><option value="予告編">予告編</option><option value="ドラマ">ドラマ</option><option value="ドキュメンタリー">ドキュメンタリー</option><option value="その他">その他</option></select></label>
           <label>ジャンル<input style={inputStyle} value={genre} onChange={e => setGenre(e.target.value)} required /></label>
           <label>監督名<input style={inputStyle} value={director} onChange={e => setDirector(e.target.value)} placeholder="例：山田太郎" /></label>
           <label>作品の尺（分）<input type="number" min="1" step="1" style={inputStyle} value={durationMinutes} onChange={e => setDurationMinutes(e.target.value)} placeholder="例：120" /></label>
