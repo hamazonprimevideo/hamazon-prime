@@ -307,9 +307,9 @@ export default function Home() {
   }
 
   function formatReleaseDate(date: string | null) {
-    if (!date) return "配信日未定";
+    if (!date) return "まもなく配信開始";
     const parts = date.split("-");
-    return `${Number(parts[1])}月${Number(parts[2])}日配信開始`;
+    return Number(parts[1]) + "月" + Number(parts[2]) + "日配信開始";
   }
 
   function formatReleaseYear(year: number | null) {
