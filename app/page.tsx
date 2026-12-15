@@ -695,6 +695,7 @@ export default function Home() {
       {featured ? (
         <section
           className="featured-hero"
+          onClick={() => openVideo(featured.id)}
           onTouchStart={handleHeroTouchStart}
           onTouchEnd={handleHeroTouchEnd}
           style={{
@@ -832,7 +833,7 @@ export default function Home() {
                     type="button"
                     aria-label={`${index + 1}番目のメインビジュアルを表示`}
                     aria-current={index === activeFeaturedIndex ? "true" : undefined}
-                    onClick={() => selectFeatured(index)}
+                    onClick={(event) => { event.stopPropagation(); selectFeatured(index); }}
                     style={{
                       width: index === activeFeaturedIndex ? 24 : 9,
                       height: 9,
