@@ -52,6 +52,7 @@ export default function Home() {
   const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming" | "mylist">("published");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
+  const [weeklyRanking, setWeeklyRanking] = useState<{ video: Video; views: number }[]>([]);
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
 
@@ -79,7 +80,24 @@ export default function Home() {
       }
 
       const allVideos = (videoData || []) as Video[];
-      setVideos(allVideos.filter((video) => video.published));
+      const publishedItems = allVideos.filter((video) => video.published);
+      setVideos(publishedItems);
+
+      const weekStart = new Date();
+      weekStart.setDate(weekStart.getDate() - 7);
+      const { data: weeklyEvents, error: weeklyEventsError } = await supabase
+        .from("watch_events")
+        .select("video_id")
+        .gte("created_at", weekStart.toISOString());
+      if (weeklyEventsError) {
+        console.error("週間ランキングの取得に失敗しました:", weeklyEventsError);
+      } else {
+        const counts = new Map<string, number>();
+        (weeklyEvents || []).forEach((event) => {
+          counts.set(event.video_id, (counts.get(event.video_id) || 0) + 1);
+        });
+        setWeeklyRanking(publishedItems.map((video) => ({ video, views: counts.get(video.id) || 0 })).filter((item) => item.views > 0).sort((a, b) => b.views - a.views).slice(0, 10));
+      }
       setUpcomingVideos(allVideos.filter((video) => !video.published));
       const featuredItems = allVideos.filter((video) => video.is_featured);
       setFeaturedVideos(featuredItems);
@@ -1028,6 +1046,26 @@ export default function Home() {
             </section>
           )}
         </>
+      )}
+
+      {weeklyRanking.length > 0 && (
+        <section style={{ padding: "38px 5% 10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 18px" }}>
+            <span style={{ display: "block", width: 4, height: 25, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} />
+            <h2 style={{ fontSize: 23, margin: 0, color: "#f5f1e8", fontWeight: 800 }}>今週のランキング</h2>
+            <span style={{ height: 3, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
+          </div>
+          <p style={{ color: "#999", fontSize: 12, margin: "0 0 18px" }}>過去7日間の視聴回数が多い作品 TOP10</p>
+          <div style={horizontalRow}>
+            {weeklyRanking.map((item, index) => (
+              <div key={item.video.id} style={{ ...horizontalCard, position: "relative" }}>
+                <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, minWidth: 32, height: 32, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", background: index < 3 ? gold : "rgba(0,0,0,0.78)", color: index < 3 ? "#080808" : "#fff", borderRadius: 5, fontSize: 15, fontWeight: 900 }}>{index + 1}</div>
+                {renderVideoCard(item.video)}
+                <p style={{ color: gold, fontSize: 12, fontWeight: 700, margin: "8px 0 0" }}>視聴 {item.views} 回</p>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
       <section style={{ padding: "45px 5% 70px" }}>
