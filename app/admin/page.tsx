@@ -331,7 +331,8 @@ export default function AdminPage() {
         </section>
       )}
 
-      {activePage === "post" && (<>\n      <section style={{ maxWidth: 700, marginTop: 35, padding: 25, background: "#111", borderRadius: 10, border: "1px solid #393328" }}>
+      {activePage === "post" && (<>
+      <section style={{ maxWidth: 700, marginTop: 35, padding: 25, background: "#111", borderRadius: 10, border: "1px solid #393328" }}>
         <h2>{editingId ? "作品情報を編集" : "新しい作品を登録"}</h2>
         <form onSubmit={saveVideo} style={{ display: "grid", gap: 18 }}>
           <label>作品名<input style={inputStyle} value={title} onChange={e => setTitle(e.target.value)} required /></label>
@@ -403,7 +404,10 @@ export default function AdminPage() {
         </form>
       </section>
 
-      </>)}\n\n      {activePage === "featured" && (<>\n      <section style={sectionStyle}>
+      </>)}
+
+      {activePage === "featured" && (<>
+      <section style={sectionStyle}>
         <h2 style={{ color: GOLD }}>メインビジュアル設定</h2>
         <p style={{ color: "#aaa" }}>現在、{currentFeatured.length}作品をメインビジュアルに設定しています。複数設定した作品は、トップページで手動スワイプして切り替えられます。</p>
         {currentFeatured.length > 0 ? currentFeatured.map(video => (
@@ -434,7 +438,10 @@ export default function AdminPage() {
         {videos.length === 0 && <p style={{ color: "#aaa" }}>登録作品がありません。</p>}
       </section>
 
-      </>)}\n\n      {activePage === "analytics" && (<>\n      <section style={{ ...sectionStyle, marginTop: 55 }}>
+      </>)}
+
+      {activePage === "analytics" && (<>
+      <section style={{ ...sectionStyle, marginTop: 55 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <div><h2 style={{ marginTop: 0 }}>視聴分析</h2><p style={{ color: "#aaa", fontSize: 13 }}>hamazon prime の視聴状況</p></div>
           <button onClick={refreshAll} style={{ padding: "10px 16px", background: GOLD, color: "#111", border: "none", borderRadius: 5, cursor: "pointer", fontWeight: "bold" }}>データを更新</button>
@@ -467,7 +474,10 @@ export default function AdminPage() {
         {filteredEvents.length === 0 && <p style={{ color: "#aaa", marginTop: 20 }}>選択した期間の視聴データはありません。</p>}
       </section>
 
-      </>)}\n\n      {activePage === "videos" && (<>\n      <section style={{ marginTop: 55 }}>
+      </>)}
+
+      {activePage === "videos" && (<>
+      <section style={{ marginTop: 55 }}>
         <h2>登録済み作品（{videos.length}作品）</h2>
         <div style={{ display: "grid", gap: 15, marginTop: 20 }}>
           {videos.map(video => (
@@ -489,6 +499,8 @@ export default function AdminPage() {
           {videos.length === 0 && <p style={{ color: "#aaa" }}>登録された作品はありません。</p>}
         </div>
       </section>
-      </>)}\n\n    </main>
+      </>)}
+
+    </main>
   );
 }
