@@ -176,12 +176,6 @@ function WatchPageContent() {
         return;
       }
 
-      if (!data.published) {
-        setErrorMessage("この作品は現在配信されていません。");
-        setLoading(false);
-        return;
-      }
-
       setVideo(data as Video);
       setLoading(false);
 
@@ -440,7 +434,13 @@ function WatchPageContent() {
                 <div style={{ minWidth: 0 }}>
                   <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{[video.content_type, video.genre].filter(Boolean).join(" ｜ ") || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
                   <h1 style={{ fontSize: "clamp(22px, 4vw, 48px)", lineHeight: 1.2, margin: "0 0 18px", overflowWrap: "anywhere" }}>{video.title}</h1>
-                  <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%)", color: "#17110A", border: "1px solid rgba(255,235,180,0.8)", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 800, letterSpacing: "0.04em", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45)" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />視聴する</button>
+                  {video.published ? (
+                    <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%)", color: "#17110A", border: "1px solid rgba(255,235,180,0.8)", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 800, letterSpacing: "0.04em", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45)" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />視聴する</button>
+                  ) : (
+                    <p style={{ display: "inline-block", margin: 0, padding: "10px 15px", borderRadius: 6, background: "rgba(0,0,0,0.68)", border: "1px solid rgba(214,173,85,0.55)", color: "#D6AD55", fontSize: 13, fontWeight: 700 }}>
+                      {video.release_date ? `配信開始：${new Date(video.release_date).toLocaleDateString("ja-JP")}` : "まもなく配信開始"}
+                    </p>
+                  )}
                 </div>
                 {video.description && <p style={{ minWidth: 0, maxHeight: "100%", overflowY: "auto", color: "#fff", fontSize: "clamp(10px, 1.35vw, 15px)", lineHeight: 1.65, whiteSpace: "pre-wrap", overflowWrap: "anywhere", margin: 0 }}>{video.description}</p>}
               </div>
