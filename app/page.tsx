@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 7950);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.65s ease 7.85s forwards;
+          animation: launch-splash-exit 0.45s ease 7.5s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -682,7 +682,7 @@ export default function Home() {
           transform-origin: 45% 50%;
           text-shadow: 0 0 18px rgba(255,255,255,.22), 0 0 34px rgba(242,189,85,.18);
           will-change: transform, opacity, filter;
-          animation: launch-logo-cinematic 5.4s cubic-bezier(.65,0,.35,1) 2s both;
+          animation: launch-logo-cinematic 5.4s cubic-bezier(.65,0,.35,1) 1s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
@@ -694,28 +694,31 @@ export default function Home() {
           width: 260%; height: 520%;
           background: radial-gradient(ellipse, rgba(255,255,255,1) 0%, rgba(255,239,197,.9) 10%, rgba(242,189,85,.62) 27%, rgba(242,189,85,.22) 48%, rgba(242,189,85,0) 72%);
           filter: blur(22px);
-          animation: launch-light-bloom 3.8s cubic-bezier(.22,.61,.36,1) 4.0s both;
+          animation: launch-light-bloom 3.8s cubic-bezier(.22,.61,.36,1) 3.8s both;
         }
         .launch-logo::after {
           width: 340%; height: 680%;
           background: radial-gradient(ellipse, rgba(255,255,255,.88) 0%, rgba(242,189,85,.55) 20%, rgba(242,189,85,.2) 42%, rgba(242,189,85,0) 70%);
           filter: blur(38px);
-          animation: launch-light-halo 3.8s cubic-bezier(.22,.61,.36,1) 4.0s both;
+          animation: launch-light-halo 3.8s cubic-bezier(.22,.61,.36,1) 3.8s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
           display: inline-block; position: relative;
           color: #fff;
-          text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 28px rgba(255,224,153,.9), 0 0 55px rgba(242,189,85,.75);
+          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);\n          animation: launch-o-glow 1.15s ease 3s forwards;
         }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
           0% { opacity:0; transform:translate3d(0,0,0) scale(.96); filter:brightness(1); }
-          18% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
-          40% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
+          20% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
+          43% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
           88% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
           100% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+        }
+        @keyframes launch-o-glow {
+          to { text-shadow: 0 0 12px rgba(255,255,255,.98), 0 0 28px rgba(255,224,153,.95), 0 0 58px rgba(242,189,85,.85); }
         }
         @keyframes launch-light-bloom {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.15); }
