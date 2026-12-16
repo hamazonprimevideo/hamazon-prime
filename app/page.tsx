@@ -56,6 +56,7 @@ export default function Home() {
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [showLaunchSplash, setShowLaunchSplash] = useState(true);
+  const [showLaunchSplashText, setShowLaunchSplashText] = useState(true);
 
   useEffect(() => {
     const splashKey = "hamazon-prime-launch-splash-shown-v2";
@@ -68,8 +69,12 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
+    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 5650);
     const timer = window.setTimeout(() => setShowLaunchSplash(false), 6650);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(textTimer);
+      window.clearTimeout(timer);
+    };
   }, []);
 
   const gold = "#D6AD55";
@@ -834,8 +839,10 @@ export default function Home() {
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
           <div className="launch-logo">
-            <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
-            <span className="launch-logo-prime"> prime</span></span>
+            {showLaunchSplashText && (
+              <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
+              <span className="launch-logo-prime"> prime</span></span>
+            )}
           </div>
         </div>
       )}
