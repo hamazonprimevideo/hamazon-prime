@@ -1154,7 +1154,7 @@ export default function Home() {
          ) : selectedAvailability === "ranking" ? (
           <div style={{ position: "relative", overflow: "hidden", padding: "clamp(22px, 4vw, 48px)", borderRadius: 18, border: "1px solid rgba(214,173,85,0.42)", background: "radial-gradient(ellipse at 50% 0%, rgba(214,173,85,0.20), transparent 58%), linear-gradient(145deg, #1b1811 0%, #0d0d0d 48%, #17130b 100%)", boxShadow: "0 18px 55px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.07)" }}>
             <div style={{ textAlign: "center", marginBottom: 34 }}>
-              <p style={{ color: gold, fontSize: 11, letterSpacing: "0.42em", fontWeight: 800, margin: "0 0 12px" }}>HAMAZON PRIME / WEEKLY TOP 10</p>
+              <p style={{ color: gold, fontSize: 11, letterSpacing: "0.42em", fontWeight: 800, margin: "0 0 12px" }}>hamazon prime / WEEKLY TOP 10</p>
               <h2 style={{ color: "#f7e7bd", fontSize: "clamp(29px, 5vw, 48px)", letterSpacing: "0.12em", fontWeight: 900, margin: 0, textShadow: "0 3px 22px rgba(214,173,85,0.28)" }}>今週のランキング</h2>
               <div style={{ width: 110, height: 2, margin: "18px auto 14px", background: "linear-gradient(90deg, transparent, #D6AD55, transparent)" }} />
               <p style={{ color: "#c4b99f", fontSize: 13, margin: 0 }}>過去7日間に多く視聴された人気作品 TOP10</p>
