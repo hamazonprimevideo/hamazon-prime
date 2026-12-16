@@ -735,6 +735,12 @@ export default function Home() {
               hamazon prime ORIGINAL
             </div>
 
+            {featuredIsNew && (
+              <div style={{ display: "inline-block", marginBottom: 10, padding: "5px 13px", background: "rgba(0,0,0,0.62)", color: gold, border: "1px solid " + gold, borderRadius: 3, fontSize: 13, fontWeight: 800, letterSpacing: 2 }}>
+                新着
+              </div>
+            )}
+
             <h1 style={{
               fontSize: "clamp(32px, 5vw, 58px)",
               lineHeight: 1.2,
@@ -787,11 +793,6 @@ export default function Home() {
 
             {featured.published ? (
               <>
-                {featuredIsNew && (
-                  <div style={{ display: "inline-block", marginBottom: 10, padding: "5px 13px", background: "rgba(0,0,0,0.62)", color: gold, border: "1px solid " + gold, borderRadius: 3, fontSize: 13, fontWeight: 800, letterSpacing: 2 }}>
-                    新着
-                  </div>
-                )}
               <button
                 onClick={() => openVideo(featured.id)}
                 className="featured-watch-button"
