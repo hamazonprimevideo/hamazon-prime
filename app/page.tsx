@@ -1048,24 +1048,6 @@ export default function Home() {
         </>
       )}
 
-      {weeklyRanking.length > 0 && (
-        <section style={{ padding: "38px 5% 10px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 18px" }}>
-            <span style={{ display: "block", width: 4, height: 25, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} />
-            <h2 style={{ fontSize: 23, margin: 0, color: "#f5f1e8", fontWeight: 800 }}>今週のランキング</h2>
-            <span style={{ height: 3, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
-          </div>
-          <p style={{ color: "#999", fontSize: 12, margin: "0 0 18px" }}>過去7日間の視聴回数が多い作品 TOP10</p>
-          <div style={horizontalRow}>
-            {weeklyRanking.map((item, index) => (
-              <div key={item.video.id} style={{ ...horizontalCard, position: "relative" }}>
-                <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, minWidth: 32, height: 32, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", background: index < 3 ? gold : "rgba(0,0,0,0.78)", color: index < 3 ? "#080808" : "#fff", borderRadius: 5, fontSize: 15, fontWeight: 900 }}>{index + 1}</div>
-                {renderVideoCard(item.video)}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
 
       <section style={{ padding: "45px 5% 70px" }}>
         <div style={{
@@ -1201,6 +1183,24 @@ export default function Home() {
         )}
       </section>
 
+      {weeklyRanking.length > 0 && (
+        <section style={{ padding: "38px 5% 10px" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 18px" }}>
+            <span style={{ display: "block", width: 4, height: 25, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} />
+            <h2 style={{ fontSize: 23, margin: 0, color: "#f5f1e8", fontWeight: 800 }}>今週のランキング</h2>
+            <span style={{ height: 3, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
+          </div>
+          <p style={{ color: "#999", fontSize: 12, margin: "0 0 18px" }}>過去7日間の視聴回数が多い作品 TOP10</p>
+          <div style={horizontalRow}>
+            {weeklyRanking.map((item, index) => (
+              <div key={item.video.id} style={{ ...horizontalCard, position: "relative" }}>
+                <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, minWidth: 32, height: 32, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", background: index < 3 ? gold : "rgba(0,0,0,0.78)", color: index < 3 ? "#080808" : "#fff", borderRadius: 5, fontSize: 15, fontWeight: 900 }}>{index + 1}</div>
+                {renderVideoCard(item.video)}
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
       <footer style={{
         borderTop: "1px solid #292929",
         padding: "28px 5%",
