@@ -695,20 +695,26 @@ export default function Home() {
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         .launch-lightning-svg {
-          position:absolute; z-index:2; left:50%; top:50%; width:min(58vw,560px);
-          height:112vh; max-height:1050px; overflow:visible; opacity:0;
+          position:absolute; z-index:2; left:50%; top:50%; width:min(76vw,680px);
+          height:132vh; max-height:none; overflow:visible; opacity:0;
           transform:translate(-50%,-50%);
-          filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #ffd45b) drop-shadow(0 0 25px #ff9d16);
-          animation:launch-bolt-strike 2.35s cubic-bezier(.12,.7,.2,1) .32s both;
+          filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #fff0a6) drop-shadow(0 0 18px #ffc12e) drop-shadow(0 0 42px #ff8c00);
+          animation:launch-bolt-strike 2.65s cubic-bezier(.12,.7,.2,1) .22s both;
         }
-        .launch-lightning-svg .bolt-core {
-          fill:none; stroke:#fffef0; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round;
+        .launch-lightning-svg .bolt-halo {
+          fill:none; stroke:#ff9d16; stroke-width:24; stroke-linecap:round; stroke-linejoin:round; opacity:.24;
         }
         .launch-lightning-svg .bolt-glow {
-          fill:none; stroke:#ffc64a; stroke-width:8; stroke-linecap:round; stroke-linejoin:round; opacity:.72;
+          fill:none; stroke:#ffc64a; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.88;
+        }
+        .launch-lightning-svg .bolt-core {
+          fill:none; stroke:#fffef0; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
         }
         .launch-lightning-svg .bolt-branch {
-          fill:none; stroke:#fff0a8; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round;
+          fill:none; stroke:#fff0a8; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+        }
+        .launch-lightning-svg .bolt-branch-glow {
+          fill:none; stroke:#ffbd35; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:.58;
         }
         .launch-flash {
           position: absolute; inset: 0; z-index: 3;
@@ -716,7 +722,7 @@ export default function Home() {
           opacity: 0; animation: launch-screen-flash .82s ease-out .4s both;
         }
         @keyframes launch-bolt-strike {
-          0% { opacity:0; transform:translateX(-50%) translateY(-14%) scaleY(.8); }
+          0% { opacity:0; transform:translateX(-50%) translateY(-5%) scaleY(.94); }
           7% { opacity:1; }
           15% { opacity:.22; }
           23% { opacity:1; }
@@ -726,7 +732,7 @@ export default function Home() {
           59% { opacity:1; }
           76% { opacity:.9; }
           88% { opacity:.72; }
-          100% { opacity:0; transform:translateX(-50%) translateY(9%) scaleY(1.04); }
+          100% { opacity:0; transform:translateX(-50%) translateY(2%) scaleY(1.02); }
         }
         @keyframes launch-screen-flash {
           0%,100% { opacity:0; } 10% { opacity:.92; } 21% { opacity:.12; }
@@ -820,11 +826,13 @@ export default function Home() {
 
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
-          <svg className="launch-lightning-svg" viewBox="0 0 560 1000" aria-hidden="true">
-            <path className="bolt-glow" d="M330 -30 L292 108 L327 146 L251 260 L286 294 L198 420 L231 452 L112 625 L169 578 L205 502 L246 474 L276 382 L315 348 L300 280 L365 184 L329 153 L373 45" />
-            <path className="bolt-core" d="M330 -30 L292 108 L327 146 L251 260 L286 294 L198 420 L231 452 L112 625 L169 578 L205 502 L246 474 L276 382 L315 348 L300 280 L365 184 L329 153 L373 45" />
-            <path className="bolt-branch" d="M292 108 L238 151 L211 212 L164 248 M327 146 L381 177 L404 221 L448 248 M251 260 L190 285 L151 333 L108 352 M286 294 L345 321 L381 363 L425 389 M198 420 L144 451 L106 505 L67 526 M231 452 L287 479 L320 525 L361 551 M276 382 L254 333 L266 300" />
-            <path className="bolt-branch" d="M205 502 L178 548 L145 575 M315 348 L357 371 L392 414 M365 184 L421 145 L453 102" />
+          <svg className="launch-lightning-svg" viewBox="0 0 560 1200" preserveAspectRatio="none" aria-hidden="true">
+            <path className="bolt-halo" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
+            <path className="bolt-glow" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
+            <path className="bolt-core" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
+            <path className="bolt-branch-glow" d="M300 70 L225 112 L188 180 L130 214 M258 148 L350 178 L390 242 L458 270 M314 224 L390 258 L430 320 M250 316 L164 346 L118 410 L54 444 M294 390 L374 420 L418 486 L500 520 M214 492 L126 530 L82 594 L28 624 M258 568 L340 602 L390 668 L470 704 M190 672 L112 716 L72 784 L18 820 M242 748 L322 786 L372 852 L448 888 M174 858 L104 906 L66 978 M224 944 L302 984 L354 1052 L430 1090 M178 1080 L112 1128 L76 1190" />
+            <path className="bolt-branch" d="M300 70 L225 112 L188 180 L130 214 M258 148 L350 178 L390 242 L458 270 M314 224 L390 258 L430 320 M250 316 L164 346 L118 410 L54 444 M294 390 L374 420 L418 486 L500 520 M214 492 L126 530 L82 594 L28 624 M258 568 L340 602 L390 668 L470 704 M190 672 L112 716 L72 784 L18 820 M242 748 L322 786 L372 852 L448 888 M174 858 L104 906 L66 978 M224 944 L302 984 L354 1052 L430 1090 M178 1080 L112 1128 L76 1190" />
+            <path className="bolt-branch" d="M188 180 L154 146 L142 100 M390 242 L440 210 L482 164 M118 410 L78 382 L42 344 M418 486 L466 454 L520 430 M82 594 L42 568 L12 530 M390 668 L444 640 L500 604 M72 784 L32 760 L4 724 M372 852 L422 824 L482 790 M66 978 L28 954 L2 920 M354 1052 L410 1028 L468 990" />
           </svg>
           <div className="launch-flash" />
           <div className="launch-logo">
