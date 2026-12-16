@@ -201,25 +201,25 @@ export default function Home() {
     });
   }, [upcomingVideos, search]);
 
-  const groupVideosByGenre = (items: Video[]) => {
+  const publishedGenreGroups = useMemo(() => {
     const groups = new Map<string, Video[]>();
-    items.forEach((video) => {
+    sortedFilteredVideos.forEach((video) => {
       const genre = video.genre?.trim() || "その他";
       if (!groups.has(genre)) groups.set(genre, []);
       groups.get(genre)!.push(video);
     });
     return Array.from(groups.entries());
-  };
+  }, [sortedFilteredVideos]);
 
-  const publishedGenreGroups = useMemo(
-    () => groupVideosByGenre(sortedFilteredVideos),
-    [sortedFilteredVideos]
-  );
-
-  const upcomingGenreGroups = useMemo(
-    () => groupVideosByGenre(filteredUpcomingVideos),
-    [filteredUpcomingVideos]
-  );
+  const upcomingGenreGroups = useMemo(() => {
+    const groups = new Map<string, Video[]>();
+    filteredUpcomingVideos.forEach((video) => {
+      const genre = video.genre?.trim() || "その他";
+      if (!groups.has(genre)) groups.set(genre, []);
+      groups.get(genre)!.push(video);
+    });
+    return Array.from(groups.entries());
+  }, [filteredUpcomingVideos]);
 
   const myListVideos = videos.filter((video) => myList.includes(video.id));
 
