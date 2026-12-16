@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 7400);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 7450);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.35s ease 7s forwards;
+          animation: launch-splash-exit 0.22s ease 7.2s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
