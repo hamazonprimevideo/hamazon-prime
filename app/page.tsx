@@ -47,7 +47,6 @@ export default function Home() {
   const [progress, setProgress] = useState<Progress[]>([]);
   const [userId, setUserId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
-  const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [selectedSort, setSelectedSort] = useState("newest");
   const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming">("published");
   const [loading, setLoading] = useState(true);
@@ -155,27 +154,15 @@ export default function Home() {
     }
   }, [featuredVideos.length, activeFeaturedIndex]);
 
-  const genres = useMemo(() => {
-    const sourceVideos = selectedAvailability === "upcoming" ? upcomingVideos : videos;
-    const values = sourceVideos
-      .map((video) => video.genre?.trim())
-      .filter((genre): genre is string => Boolean(genre));
-
-    return ["すべて", ...Array.from(new Set(values))];
-  }, [videos, upcomingVideos, selectedAvailability]);
-
   const filteredVideos = useMemo(() => {
     return videos.filter((video) => {
       const matchesSearch =
         video.title.toLowerCase().includes(search.toLowerCase()) ||
         (video.description || "").toLowerCase().includes(search.toLowerCase());
 
-      const matchesGenre =
-        selectedGenre === "すべて" || video.genre === selectedGenre;
-
-      return matchesSearch && matchesGenre;
+      return matchesSearch;
     });
-  }, [videos, search, selectedGenre]);
+  }, [videos, search]);
 
   const sortedFilteredVideos = useMemo(() => {
     const sorted = [...filteredVideos];
@@ -210,11 +197,29 @@ export default function Home() {
       const matchesSearch =
         video.title.toLowerCase().includes(search.toLowerCase()) ||
         (video.description || "").toLowerCase().includes(search.toLowerCase());
-      const matchesGenre =
-        selectedGenre === "すべて" || video.genre === selectedGenre;
-      return matchesSearch && matchesGenre;
+      return matchesSearch;
     });
-  }, [upcomingVideos, search, selectedGenre]);
+  }, [upcomingVideos, search]);
+
+  const groupVideosByGenre = (items: Video[]) => {
+    const groups = new Map<string, Video[]>();
+    items.forEach((video) => {
+      const genre = video.genre?.trim() || "その他";
+      if (!groups.has(genre)) groups.set(genre, []);
+      groups.get(genre)!.push(video);
+    });
+    return Array.from(groups.entries());
+  };
+
+  const publishedGenreGroups = useMemo(
+    () => groupVideosByGenre(sortedFilteredVideos),
+    [sortedFilteredVideos]
+  );
+
+  const upcomingGenreGroups = useMemo(
+    () => groupVideosByGenre(filteredUpcomingVideos),
+    [filteredUpcomingVideos]
+  );
 
   const myListVideos = videos.filter((video) => myList.includes(video.id));
 
@@ -1051,34 +1056,9 @@ export default function Home() {
             { value: "published", label: "配信中" },
             { value: "upcoming", label: "まもなく配信開始" },
           ] as const).map((tab) => (
-            <button key={tab.value} type="button" onClick={() => { setSelectedAvailability(tab.value); setSelectedGenre("すべて"); }} aria-pressed={selectedAvailability === tab.value}
+            <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
               style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
               {tab.label}
-            </button>
-          ))}
-        </div>
-
-        <div style={{
-          display: "flex",
-          gap: 10,
-          flexWrap: "wrap",
-          marginBottom: 20,
-        }}>
-          {genres.map((genre) => (
-            <button
-              key={genre}
-              onClick={() => setSelectedGenre(genre)}
-              style={{
-                padding: "8px 18px",
-                borderRadius: 20,
-                border: selectedGenre === genre ? `1px solid ${gold}` : "1px solid #444444",
-                background: selectedGenre === genre ? gold : "#151515",
-                color: selectedGenre === genre ? "#080808" : "#cccccc",
-                cursor: "pointer",
-                fontSize: 13,
-              }}
-            >
-              {genre}
             </button>
           ))}
         </div>
@@ -1112,13 +1092,31 @@ export default function Home() {
           filteredVideos.length === 0 ? (
             <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信中の作品はまだありません。</p>
           ) : (
-            <div style={worksGrid}>{sortedFilteredVideos.map((video) => renderVideoCard(video))}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+              {publishedGenreGroups.map(([genre, genreVideos]) => (
+                <div key={genre}>
+                  <h3 style={{ fontSize: 19, margin: "0 0 16px", color: "#eeeeee" }}>{genre}</h3>
+                  <div style={horizontalRow}>
+                    {genreVideos.map((video) => renderVideoCard(video))}
+                  </div>
+                </div>
+              ))}
+            </div>
           )
         ) : (
           filteredUpcomingVideos.length === 0 ? (
             <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信予定の作品はまだありません。</p>
           ) : (
-            <div style={worksGrid}>{filteredUpcomingVideos.map((video) => renderUpcomingVideoCard(video))}</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+              {upcomingGenreGroups.map(([genre, genreVideos]) => (
+                <div key={genre}>
+                  <h3 style={{ fontSize: 19, margin: "0 0 16px", color: "#eeeeee" }}>{genre}</h3>
+                  <div style={horizontalRow}>
+                    {genreVideos.map((video) => renderUpcomingVideoCard(video))}
+                  </div>
+                </div>
+              ))}
+            </div>
           )
         )}
       </section>
