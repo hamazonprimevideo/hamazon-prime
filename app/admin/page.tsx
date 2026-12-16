@@ -480,7 +480,7 @@ export default function AdminPage() {
               {video.release_date && <p style={{ color: GOLD, fontSize: 13 }}>{Number(video.release_date.split("-")[1])}月{Number(video.release_date.split("-")[2])}日 配信開始</p>}
               <p style={{ color: GOLD, fontSize: 12 }}>{video.is_featured ? "★ メインビジュアル設定中" : ""}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                <button onClick={() => startEdit(video)} style={inputStyle}>編集</button>
+                <button onClick={() => { window.location.href = "/admin/post?edit=" + video.id; }} style={inputStyle}>編集</button>
                 <button onClick={() => togglePublished(video)} style={inputStyle}>{video.published ? "非公開にする" : "公開する"}</button>
                 <button onClick={() => deleteVideo(video.id)} style={{ ...inputStyle, color: "#ff7777" }}>削除</button>
               </div>
