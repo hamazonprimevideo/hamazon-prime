@@ -344,7 +344,6 @@ export default function Home() {
 
   function getGenreAndDuration(video: Video) {
     const parts = [];
-    if (video.content_type) parts.push(video.content_type);
     if (video.genre) parts.push(video.genre);
 
     const duration = formatDuration(video.duration_seconds);
@@ -514,13 +513,11 @@ export default function Home() {
 
         {renderReviewStars(video.id)}
 
-        {video.release_year && (
-          <p style={{
-            color: "#999999",
-            fontSize: 12,
-            margin: "0 0 8px",
-          }}>
-            {formatReleaseYear(video.release_year)}
+        {(video.release_year || video.content_type) && (
+          <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>
+            {video.release_year ? formatReleaseYear(video.release_year) : ""}
+            {video.release_year && video.content_type ? " ｜ " : ""}
+            {video.content_type || ""}
           </p>
         )}
 
@@ -595,7 +592,7 @@ export default function Home() {
           <h3 style={{ fontSize: 15, margin: "12px 0 6px", fontWeight: 700 }}>{video.title}</h3>
         </div>
         <p style={{ color: gold, fontSize: 13, margin: "0 0 8px" }}>{formatReleaseDate(video.release_date)}</p>
-        {video.release_year && <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>{formatReleaseYear(video.release_year)}</p>}
+        {(video.release_year || video.content_type) && <p style={{ color: "#999999", fontSize: 12, margin: "0 0 8px" }}>{video.release_year ? formatReleaseYear(video.release_year) : ""}{video.release_year && video.content_type ? " ｜ " : ""}{video.content_type || ""}</p>}
         {getGenreAndDuration(video) && <p style={{ color: gold, fontSize: 12, margin: "0 0 8px" }}>{getGenreAndDuration(video)}</p>}
         {video.director && <p style={{ color: "#cccccc", fontSize: 12, margin: "0 0 8px" }}>監督：{video.director}</p>}
         {video.description && <p style={{ color: "#aaaaaa", fontSize: 12, lineHeight: 1.7, margin: 0, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>{video.description}</p>}
@@ -749,14 +746,16 @@ export default function Home() {
 
             {renderReviewStars(featured.id)}
 
-            {featured.release_year && (
+            {(featured.release_year || featured.content_type) && (
               <div style={{
                 color: "#cccccc",
                 fontSize: 13,
                 marginTop: 8,
                 marginBottom: 12,
               }}>
-                {formatReleaseYear(featured.release_year)}
+                {featured.release_year ? formatReleaseYear(featured.release_year) : ""}
+                {featured.release_year && featured.content_type ? " ｜ " : ""}
+                {featured.content_type || ""}
               </div>
             )}
 
@@ -953,9 +952,11 @@ export default function Home() {
 
                     {renderReviewStars(video.id)}
 
-                    {video.release_year && (
+                    {(video.release_year || video.content_type) && (
                       <p style={{ color: "#999999", fontSize: 12, margin: "0 0 5px" }}>
-                        {formatReleaseYear(video.release_year)}
+                        {video.release_year ? formatReleaseYear(video.release_year) : ""}
+                        {video.release_year && video.content_type ? " ｜ " : ""}
+                        {video.content_type || ""}
                       </p>
                     )}
 
