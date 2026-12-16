@@ -393,24 +393,30 @@ export default function Home() {
     const stat = reviewStats[videoId];
     if (!stat || stat.count === 0) return null;
 
-    const roundedRating = Math.round(stat.average);
-
     return (
       <div
         aria-label={`平均評価 ${stat.average.toFixed(1)} 点`}
         title={`平均評価 ${stat.average.toFixed(1)} 点`}
         style={{
-          color: gold,
+          display: "flex",
+          color: "#555555",
           fontSize: 16,
           letterSpacing: 2,
           margin: "0 0 8px",
           lineHeight: 1.3,
         }}
       >
-        {"★".repeat(roundedRating)}
-        <span style={{ color: "#555555" }}>
-          {"☆".repeat(5 - roundedRating)}
-        </span>
+        {[1, 2, 3, 4, 5].map((star) => {
+          const fill = Math.max(0, Math.min(1, stat.average - star + 1)) * 100;
+          return (
+            <span key={star} style={{
+              background: `linear-gradient(90deg, ${gold} ${fill}%, #555555 ${fill}%)`,
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+            }}>★</span>
+          );
+        })}
       </div>
     );
   }
