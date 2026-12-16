@@ -699,7 +699,7 @@ export default function Home() {
           height:112vh; max-height:1050px; overflow:visible; opacity:0;
           transform:translate(-50%,-50%);
           filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #ffd45b) drop-shadow(0 0 25px #ff9d16);
-          animation:launch-bolt-strike 1.05s cubic-bezier(.12,.7,.2,1) .32s both;
+          animation:launch-bolt-strike 2.35s cubic-bezier(.12,.7,.2,1) .32s both;
         }
         .launch-lightning-svg .bolt-core {
           fill:none; stroke:#fffef0; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round;
@@ -717,8 +717,16 @@ export default function Home() {
         }
         @keyframes launch-bolt-strike {
           0% { opacity:0; transform:translateX(-50%) translateY(-14%) scaleY(.8); }
-          10% { opacity:1; } 19% { opacity:.18; } 29% { opacity:1; }
-          42% { opacity:.72; } 100% { opacity:0; transform:translateX(-50%) translateY(9%) scaleY(1.04); }
+          7% { opacity:1; }
+          15% { opacity:.22; }
+          23% { opacity:1; }
+          34% { opacity:.72; }
+          43% { opacity:1; }
+          51% { opacity:.38; }
+          59% { opacity:1; }
+          76% { opacity:.9; }
+          88% { opacity:.72; }
+          100% { opacity:0; transform:translateX(-50%) translateY(9%) scaleY(1.04); }
         }
         @keyframes launch-screen-flash {
           0%,100% { opacity:0; } 10% { opacity:.92; } 21% { opacity:.12; }
