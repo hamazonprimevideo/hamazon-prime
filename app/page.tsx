@@ -669,63 +669,86 @@ export default function Home() {
       <style jsx global>{`
 
         .launch-splash {
-          position: fixed; inset: 0; z-index: 99999;
-          display: flex; align-items: center; justify-content: center;
-          overflow: hidden; background: #000;
-          animation: launch-splash-exit 0.65s ease 2.55s forwards;
+          position: fixed; inset: 0; z-index: 99999; display: flex;
+          align-items: center; justify-content: center; overflow: hidden;
+          isolation: isolate; background: #000;
+          animation: launch-splash-exit 0.72s ease 2.75s forwards;
+        }
+        .launch-splash::before {
+          content: ""; position: absolute; inset: -20%; z-index: 0;
+          background: radial-gradient(ellipse at 50% 48%, rgba(255,177,35,.22), rgba(178,102,10,.08) 24%, transparent 58%);
+          opacity: 0; animation: launch-amber-aura 1.8s ease .65s forwards;
+        }
+        .launch-splash::after {
+          content: ""; position: absolute; z-index: 1; width: min(78vw,760px);
+          aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent;
+          animation: launch-energy-ring 1.1s ease-out .78s both;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
-          font-family: Arial, sans-serif; font-size: clamp(38px, 8vw, 76px);
+          font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
-          opacity: 0; transform: scale(0.94);
-          text-shadow: 0 0 12px rgba(255,255,255,0.65), 0 0 34px rgba(94,174,255,0.75);
-          animation: launch-logo-reveal 1.05s ease 1.05s forwards, launch-logo-flicker 0.72s steps(2, end) 1.45s 2;
+          opacity: 0; transform: scale(.88);
+          text-shadow: 0 0 7px rgba(255,255,255,.95), 0 0 20px rgba(255,190,65,.95), 0 0 48px rgba(255,145,0,.65);
+          animation: launch-logo-reveal 1.05s cubic-bezier(.16,.84,.26,1) 1.05s forwards, launch-logo-flicker .72s steps(2,end) 1.45s 2;
         }
         .launch-logo-main { color: #fff; }
-        .launch-logo-prime { color: #D6AD55; }
+        .launch-logo-prime { color: #F2BD55; }
         .launch-lightning {
-          position: absolute; z-index: 2; top: -18%; left: 50%;
-          width: min(34vw, 270px); height: 82%; opacity: 0;
-          transform: translateX(-50%);
-          clip-path: polygon(48% 0, 64% 0, 53% 34%, 76% 34%, 31% 100%, 43% 48%, 22% 48%);
-          background: linear-gradient(180deg, #fff 0%, #c9e9ff 35%, #4b9fff 72%, rgba(60,130,255,0) 100%);
-          filter: drop-shadow(0 0 12px #70baff) drop-shadow(0 0 28px #287dff);
-          animation: launch-bolt-strike 0.8s ease-out 0.38s both;
+          position: absolute; z-index: 2; top: -20%; left: 50%;
+          width: min(35vw,290px); height: 88%; opacity: 0; transform: translateX(-50%);
+          clip-path: polygon(46% 0,60% 0,53% 19%,70% 19%,49% 39%,67% 39%,28% 100%,41% 52%,22% 52%,43% 30%,30% 30%);
+          background: linear-gradient(180deg,#fffef0 0%,#fff2a6 20%,#ffc533 52%,#ff8a00 78%,rgba(255,119,0,0) 100%);
+          filter: drop-shadow(0 0 5px #fff2a6) drop-shadow(0 0 14px #ffc533) drop-shadow(0 0 34px #ff8a00);
+          animation: launch-bolt-strike .9s cubic-bezier(.12,.7,.2,1) .32s both;
         }
+        .launch-lightning::before,.launch-lightning::after {
+          content: ""; position: absolute; inset: 0;
+          background: linear-gradient(180deg,#fffbdc,#ffd34e 55%,#ff8b00);
+          filter: drop-shadow(0 0 12px #ffc533);
+        }
+        .launch-lightning::before { clip-path: polygon(49% 24%,64% 25%,30% 54%,43% 39%,25% 40%); }
+        .launch-lightning::after { clip-path: polygon(52% 40%,78% 41%,58% 57%,71% 57%,37% 82%,51% 60%,39% 60%); }
         .launch-lightning-two {
-          z-index: 1; width: min(54vw, 420px); height: 76%;
-          transform: translateX(-50%) rotate(12deg) scaleX(-1);
-          opacity: 0; filter: blur(2px) drop-shadow(0 0 18px #4b9fff);
-          animation-delay: 0.55s;
+          z-index: 1; width: min(58vw,470px); height: 82%;
+          transform: translateX(-50%) rotate(13deg) scaleX(-1); opacity: 0;
+          filter: blur(1px) drop-shadow(0 0 10px #ffd34e) drop-shadow(0 0 26px #ff8a00);
+          animation-delay: .52s;
         }
         .launch-flash {
-          position: absolute; inset: 0; z-index: 3; background: #d9efff; opacity: 0;
-          animation: launch-screen-flash 0.75s ease-out 0.45s both;
+          position: absolute; inset: 0; z-index: 3;
+          background: radial-gradient(ellipse at center,rgba(255,238,173,.95),rgba(255,180,45,.48) 28%,rgba(255,142,0,.10) 62%,transparent 82%);
+          opacity: 0; animation: launch-screen-flash .82s ease-out .4s both;
         }
         @keyframes launch-bolt-strike {
-          0% { opacity: 0; transform: translateX(-50%) translateY(-12%); }
-          12% { opacity: 1; } 24% { opacity: 0.12; } 34% { opacity: 1; }
-          100% { opacity: 0; transform: translateX(-50%) translateY(8%); }
+          0% { opacity:0; transform:translateX(-50%) translateY(-14%) scaleY(.8); }
+          10% { opacity:1; } 19% { opacity:.18; } 29% { opacity:1; }
+          42% { opacity:.72; } 100% { opacity:0; transform:translateX(-50%) translateY(9%) scaleY(1.04); }
         }
         @keyframes launch-screen-flash {
-          0%, 100% { opacity: 0; } 12% { opacity: 0.72; }
-          25% { opacity: 0.08; } 38% { opacity: 0.42; } 58% { opacity: 0; }
+          0%,100% { opacity:0; } 10% { opacity:.92; } 21% { opacity:.12; }
+          32% { opacity:.68; } 52% { opacity:0; }
+        }
+        @keyframes launch-amber-aura {
+          0% { opacity:0; transform:scale(.72); } 35% { opacity:1; }
+          100% { opacity:.72; transform:scale(1.08); }
+        }
+        @keyframes launch-energy-ring {
+          0% { opacity:0; transform:scale(.45); border-color:transparent; box-shadow:0 0 70px transparent,inset 0 0 70px transparent; }
+          35% { opacity:.9; border-color:rgba(255,205,105,.8); box-shadow:0 0 70px rgba(255,174,36,.24),inset 0 0 70px rgba(255,174,36,.12); }
+          100% { opacity:0; transform:scale(1.12); border-color:transparent; box-shadow:0 0 70px transparent,inset 0 0 70px transparent; }
         }
         @keyframes launch-logo-reveal {
-          0% { opacity: 0; transform: scale(0.9); filter: blur(8px); }
-          28% { opacity: 1; transform: scale(1.04); filter: blur(0); }
-          43% { opacity: 0.28; } 58% { opacity: 1; }
-          72% { opacity: 0.72; }
-          100% { opacity: 1; transform: scale(1); filter: blur(0); }
+          0% { opacity:0; transform:scale(.86); filter:blur(10px) brightness(2); }
+          28% { opacity:1; transform:scale(1.06); filter:blur(0) brightness(1.8); }
+          43% { opacity:.22; } 58% { opacity:1; } 72% { opacity:.76; }
+          100% { opacity:1; transform:scale(1); filter:blur(0) brightness(1); }
         }
         @keyframes launch-logo-flicker {
-          0%, 100% { filter: brightness(1); } 25% { filter: brightness(1.8); }
-          50% { filter: brightness(0.62); } 75% { filter: brightness(1.45); }
+          0%,100% { filter:brightness(1); } 25% { filter:brightness(1.9); }
+          50% { filter:brightness(.58); } 75% { filter:brightness(1.55); }
         }
-        @keyframes launch-splash-exit {
-          to { opacity: 0; visibility: hidden; pointer-events: none; }
-        }
+        @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
           .launch-splash, .launch-lightning, .launch-flash, .launch-logo {
             animation-duration: 0.01ms !important; animation-delay: 0ms !important;
