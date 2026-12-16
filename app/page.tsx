@@ -58,7 +58,7 @@ export default function Home() {
   const [showLaunchSplash, setShowLaunchSplash] = useState(true);
 
   useEffect(() => {
-    const splashKey = "hamazon-prime-launch-splash-shown";
+    const splashKey = "hamazon-prime-launch-splash-shown-v2";
     try {
       if (sessionStorage.getItem(splashKey)) {
         setShowLaunchSplash(false);
@@ -753,6 +753,22 @@ export default function Home() {
         }
 
         @media (max-width: 600px) {
+          .launch-logo {
+            font-size: clamp(30px, 9vw, 46px);
+            letter-spacing: -1.5px;
+            padding: 16px 12px;
+            transform-origin: 45% 50%;
+          }
+          .launch-logo::before {
+            width: 340%;
+            height: 760%;
+            filter: blur(16px);
+          }
+          .launch-logo::after {
+            width: 440%;
+            height: 900%;
+            filter: blur(28px);
+          }
           .featured-hero {
             min-height: 420px !important;
             height: 112vw !important;
