@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 6700);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 6650);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.4s ease 6.25s forwards;
+          animation: launch-splash-exit 0.6s cubic-bezier(.4,0,.2,1) 6s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -694,13 +694,13 @@ export default function Home() {
           width: 260%; height: 520%;
           background: radial-gradient(ellipse, rgba(255,255,255,1) 0%, rgba(255,239,197,.9) 10%, rgba(242,189,85,.62) 27%, rgba(242,189,85,.22) 48%, rgba(242,189,85,0) 72%);
           filter: blur(22px);
-          animation: launch-light-bloom 2.4s cubic-bezier(.22,.61,.36,1) 4.2s both;
+          animation: launch-light-bloom 2.4s cubic-bezier(.4,0,.2,1) 4.2s both;
         }
         .launch-logo::after {
           width: 340%; height: 680%;
           background: radial-gradient(ellipse, rgba(255,255,255,.88) 0%, rgba(242,189,85,.55) 20%, rgba(242,189,85,.2) 42%, rgba(242,189,85,0) 70%);
           filter: blur(38px);
-          animation: launch-light-halo 2.4s cubic-bezier(.22,.61,.36,1) 4.2s both;
+          animation: launch-light-halo 2.4s cubic-bezier(.4,0,.2,1) 4.2s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
@@ -729,15 +729,15 @@ export default function Home() {
         }
         @keyframes launch-light-bloom {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.15); }
-          22% { opacity:1; transform:translate(-50%,-50%) scale(.75); }
-          68% { opacity:.95; transform:translate(-50%,-50%) scale(2.5); }
-          82% { opacity:.95; transform:translate(-50%,-50%) scale(6.2); }
+          30% { opacity:1; transform:translate(-50%,-50%) scale(.85); }
+          72% { opacity:.98; transform:translate(-50%,-50%) scale(4.2); }
+          90% { opacity:.62; transform:translate(-50%,-50%) scale(7.2); }
           100% { opacity:0; transform:translate(-50%,-50%) scale(8.5); }
         }
         @keyframes launch-light-halo {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
-          28% { opacity:.9; transform:translate(-50%,-50%) scale(.8); }
-          76% { opacity:.85; transform:translate(-50%,-50%) scale(3.4); }
+          32% { opacity:.9; transform:translate(-50%,-50%) scale(.9); }
+          78% { opacity:.82; transform:translate(-50%,-50%) scale(4.2); }
           100% { opacity:0; transform:translate(-50%,-50%) scale(9); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
