@@ -677,12 +677,12 @@ export default function Home() {
         .launch-splash::before {
           content: ""; position: absolute; inset: -20%; z-index: 0;
           background: radial-gradient(ellipse at 50% 48%, rgba(255,177,35,.22), rgba(178,102,10,.08) 24%, transparent 58%);
-          opacity: 0; animation: launch-amber-aura 1.8s ease .65s forwards;
+          opacity: 0; animation: launch-amber-aura 1.8s ease 1.05s forwards;
         }
         .launch-splash::after {
           content: ""; position: absolute; z-index: 1; width: min(78vw,760px);
           aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent;
-          animation: launch-energy-ring 1.1s ease-out .78s both;
+          animation: launch-energy-ring 1.1s ease-out 1.1s both;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -695,11 +695,10 @@ export default function Home() {
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         .launch-lightning-svg {
-          position:absolute; z-index:2; left:50%; top:50%; width:min(76vw,680px);
-          height:132vh; max-height:none; overflow:visible; opacity:0;
-          transform:translate(-50%,-50%);
-          filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 7px #fff0a6) drop-shadow(0 0 18px #ffc12e) drop-shadow(0 0 42px #ff8c00);
-          animation:launch-bolt-strike 2.65s cubic-bezier(.12,.7,.2,1) .22s both;
+          position:absolute; z-index:2; inset:0; width:100%; height:100%;
+          overflow:visible; opacity:0; transform:none;
+          filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #fff0a6) drop-shadow(0 0 20px #ffc12e) drop-shadow(0 0 46px #ff8c00);
+          animation:launch-bolt-strike 2.65s cubic-bezier(.12,.7,.2,1) .72s both;
         }
         .launch-lightning-svg .bolt-halo {
           fill:none; stroke:#ff9d16; stroke-width:24; stroke-linecap:round; stroke-linejoin:round; opacity:.24;
@@ -719,10 +718,10 @@ export default function Home() {
         .launch-flash {
           position: absolute; inset: 0; z-index: 3;
           background: radial-gradient(ellipse at center,rgba(255,238,173,.95),rgba(255,180,45,.48) 28%,rgba(255,142,0,.10) 62%,transparent 82%);
-          opacity: 0; animation: launch-screen-flash .82s ease-out .4s both;
+          opacity: 0; animation: launch-screen-flash .82s ease-out .82s both;
         }
         @keyframes launch-bolt-strike {
-          0% { opacity:0; transform:translateX(-50%) translateY(-5%) scaleY(.94); }
+          0% { opacity:0; transform:scaleY(.98); }
           7% { opacity:1; }
           15% { opacity:.22; }
           23% { opacity:1; }
@@ -732,7 +731,7 @@ export default function Home() {
           59% { opacity:1; }
           76% { opacity:.9; }
           88% { opacity:.72; }
-          100% { opacity:0; transform:translateX(-50%) translateY(2%) scaleY(1.02); }
+          100% { opacity:0; transform:scaleY(1); }
         }
         @keyframes launch-screen-flash {
           0%,100% { opacity:0; } 10% { opacity:.92; } 21% { opacity:.12; }
@@ -826,13 +825,13 @@ export default function Home() {
 
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
-          <svg className="launch-lightning-svg" viewBox="0 0 560 1200" preserveAspectRatio="none" aria-hidden="true">
-            <path className="bolt-halo" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
-            <path className="bolt-glow" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
-            <path className="bolt-core" d="M278 -70 L300 70 L258 148 L314 224 L250 316 L294 390 L214 492 L258 568 L190 672 L242 748 L174 858 L224 944 L178 1080 L205 1270" />
-            <path className="bolt-branch-glow" d="M300 70 L225 112 L188 180 L130 214 M258 148 L350 178 L390 242 L458 270 M314 224 L390 258 L430 320 M250 316 L164 346 L118 410 L54 444 M294 390 L374 420 L418 486 L500 520 M214 492 L126 530 L82 594 L28 624 M258 568 L340 602 L390 668 L470 704 M190 672 L112 716 L72 784 L18 820 M242 748 L322 786 L372 852 L448 888 M174 858 L104 906 L66 978 M224 944 L302 984 L354 1052 L430 1090 M178 1080 L112 1128 L76 1190" />
-            <path className="bolt-branch" d="M300 70 L225 112 L188 180 L130 214 M258 148 L350 178 L390 242 L458 270 M314 224 L390 258 L430 320 M250 316 L164 346 L118 410 L54 444 M294 390 L374 420 L418 486 L500 520 M214 492 L126 530 L82 594 L28 624 M258 568 L340 602 L390 668 L470 704 M190 672 L112 716 L72 784 L18 820 M242 748 L322 786 L372 852 L448 888 M174 858 L104 906 L66 978 M224 944 L302 984 L354 1052 L430 1090 M178 1080 L112 1128 L76 1190" />
-            <path className="bolt-branch" d="M188 180 L154 146 L142 100 M390 242 L440 210 L482 164 M118 410 L78 382 L42 344 M418 486 L466 454 L520 430 M82 594 L42 568 L12 530 M390 668 L444 640 L500 604 M72 784 L32 760 L4 724 M372 852 L422 824 L482 790 M66 978 L28 954 L2 920 M354 1052 L410 1028 L468 990" />
+          <svg className="launch-lightning-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path className="bolt-halo" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
+            <path className="bolt-glow" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
+            <path className="bolt-core" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
+            <path className="bolt-branch-glow" d="M470 92 L382 132 L335 190 L260 220 M535 158 L625 190 L680 252 L760 286 M448 238 L355 270 L300 330 L220 365 M505 315 L600 350 L660 420 L750 455 M405 402 L305 445 L250 505 L165 545 M468 478 L565 515 L625 582 L720 620 M365 568 L270 610 L215 672 L125 710 M430 642 L525 682 L585 748 L680 790 M335 730 L245 770 L190 830 L105 870 M405 808 L500 850 L560 915 L650 955" />
+            <path className="bolt-branch" d="M470 92 L382 132 L335 190 L260 220 M535 158 L625 190 L680 252 L760 286 M448 238 L355 270 L300 330 L220 365 M505 315 L600 350 L660 420 L750 455 M405 402 L305 445 L250 505 L165 545 M468 478 L565 515 L625 582 L720 620 M365 568 L270 610 L215 672 L125 710 M430 642 L525 682 L585 748 L680 790 M335 730 L245 770 L190 830 L105 870 M405 808 L500 850 L560 915 L650 955" />
+            <path className="bolt-branch" d="M335 190 L285 150 L245 92 M680 252 L755 220 L820 170 M300 330 L235 300 L175 250 M660 420 L735 390 L805 345 M250 505 L185 475 L125 430 M625 582 L705 552 L780 510 M215 672 L150 645 L85 600 M585 748 L665 720 L740 680 M190 830 L125 805 L65 760 M560 915 L635 890 L710 850" />
           </svg>
           <div className="launch-flash" />
           <div className="launch-logo">
