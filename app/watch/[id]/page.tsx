@@ -80,14 +80,21 @@ function formatDate(date: string) {
 }
 
 function StarDisplay({ rating }: { rating: number }) {
-  const safeRating = Math.max(0, Math.min(5, Math.round(rating)));
+  const safeRating = Math.max(0, Math.min(5, rating));
 
   return (
-    <span style={{ color: "#D6AD55", letterSpacing: 2 }}>
-      {"★".repeat(safeRating)}
-      <span style={{ color: "#555" }}>
-        {"☆".repeat(5 - safeRating)}
-      </span>
+    <span style={{ display: "inline-flex", color: "#555", letterSpacing: 2 }}>
+      {[1, 2, 3, 4, 5].map((star) => {
+        const fill = Math.max(0, Math.min(1, safeRating - star + 1)) * 100;
+        return (
+          <span key={star} style={{
+            background: `linear-gradient(90deg, #D6AD55 ${fill}%, #555 ${fill}%)`,
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+          }}>★</span>
+        );
+      })}
     </span>
   );
 }
@@ -301,7 +308,7 @@ function WatchPageContent() {
     }
 
     setNickname("");
-    setRating(5);
+    setRating(0);
     setComment("");
     setGender("男性");
     setEditing(false);
@@ -623,40 +630,29 @@ function WatchPageContent() {
               作品の評価
             </label>
 
-            <div
-              style={{
-                display: "flex",
-                gap: 7,
-                marginBottom: 22,
-              }}
-            >
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setRating(star)}
-                  aria-label={`${star}つ星`}
-                  style={{
-                    background: "none",
-                    border: "none",
-                    color: star <= rating ? "#D6AD55" : "#555",
-                    fontSize: 36,
-                    cursor: "pointer",
-                    padding: 0,
-                  }}
-                >
-                  ★
-                </button>
-              ))}
-              <span
-                style={{
-                  color: "#D6AD55",
-                  alignSelf: "center",
-                  marginLeft: 8,
-                }}
-              >
-                {rating} / 5
-              </span>
+            <div style={{ marginBottom: 22 }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 12 }}>
+                <span style={{ fontSize: 34, lineHeight: 1 }}>
+                  <StarDisplay rating={rating} />
+                </span>
+                <strong style={{ color: "#D6AD55", fontSize: 19 }}>
+                  {rating > 0 ? rating.toFixed(1) : "未選択"} <span style={{ color: "#888", fontSize: 13 }}>/ 5.0</span>
+                </strong>
+              </div>
+              <input
+                type="range"
+                min="0"
+                max="5"
+                step="0.1"
+                value={rating}
+                onChange={(e) => setRating(Number(e.target.value))}
+                aria-label="作品の評価（0.1刻み）"
+                style={{ width: "min(100%, 420px)", accentColor: "#D6AD55", cursor: "pointer" }}
+              />
+              <div style={{ display: "flex", justifyContent: "space-between", width: "min(100%, 420px)", color: "#888", fontSize: 12 }}>
+                <span>未選択</span><span>5.0</span>
+              </div>
+              <p style={{ color: "#888", fontSize: 12, margin: "8px 0 0" }}>スライダーで0.1刻みの評価を選べます。</p>
             </div>
 
             <label
