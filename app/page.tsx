@@ -1061,7 +1061,6 @@ export default function Home() {
               <div key={item.video.id} style={{ ...horizontalCard, position: "relative" }}>
                 <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, minWidth: 32, height: 32, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", background: index < 3 ? gold : "rgba(0,0,0,0.78)", color: index < 3 ? "#080808" : "#fff", borderRadius: 5, fontSize: 15, fontWeight: 900 }}>{index + 1}</div>
                 {renderVideoCard(item.video)}
-                <p style={{ color: gold, fontSize: 12, fontWeight: 700, margin: "8px 0 0" }}>視聴 {item.views} 回</p>
               </div>
             ))}
           </div>
