@@ -49,7 +49,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedSort, setSelectedSort] = useState("newest");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
-  const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming" | "mylist">("published");
+  const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming" | "mylist" | "ranking">("published");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
   const [weeklyRanking, setWeeklyRanking] = useState<{ video: Video; views: number }[]>([]);
@@ -1089,6 +1089,7 @@ export default function Home() {
             { value: "published", label: "配信中" },
             { value: "upcoming", label: "まもなく配信開始" },
             { value: "mylist", label: "マイリスト" },
+            { value: "ranking", label: "今週のランキング" },
           ] as const).map((tab) => (
             <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
               style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
@@ -1150,6 +1151,49 @@ export default function Home() {
               ))}
             </div>
           )
+         ) : selectedAvailability === "ranking" ? (
+          <div style={{ position: "relative", overflow: "hidden", padding: "clamp(22px, 4vw, 48px)", borderRadius: 18, border: "1px solid rgba(214,173,85,0.42)", background: "radial-gradient(ellipse at 50% 0%, rgba(214,173,85,0.20), transparent 58%), linear-gradient(145deg, #1b1811 0%, #0d0d0d 48%, #17130b 100%)", boxShadow: "0 18px 55px rgba(0,0,0,0.42), inset 0 1px 0 rgba(255,255,255,0.07)" }}>
+            <div style={{ textAlign: "center", marginBottom: 34 }}>
+              <p style={{ color: gold, fontSize: 11, letterSpacing: "0.42em", fontWeight: 800, margin: "0 0 12px" }}>HAMAZON PRIME / WEEKLY TOP 10</p>
+              <h2 style={{ color: "#f7e7bd", fontSize: "clamp(29px, 5vw, 48px)", letterSpacing: "0.12em", fontWeight: 900, margin: 0, textShadow: "0 3px 22px rgba(214,173,85,0.28)" }}>今週のランキング</h2>
+              <div style={{ width: 110, height: 2, margin: "18px auto 14px", background: "linear-gradient(90deg, transparent, #D6AD55, transparent)" }} />
+              <p style={{ color: "#c4b99f", fontSize: 13, margin: 0 }}>過去7日間に多く視聴された人気作品 TOP10</p>
+            </div>
+            {weeklyRanking.length === 0 ? (
+              <p style={{ color: "#aaa", textAlign: "center", padding: "35px 0" }}>今週のランキングはまだありません。</p>
+            ) : (
+              <>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 18, alignItems: "end", marginBottom: 30 }}>
+                  {weeklyRanking.slice(0, 3).map((item, index) => {
+                    const rank = index + 1;
+                    const medal = rank === 1 ? "#f4d27c" : rank === 2 ? "#c9d0d8" : "#c88b59";
+                    return (
+                      <div key={item.video.id} style={{ order: rank === 1 ? -1 : rank === 2 ? 0 : 1, position: "relative", padding: 13, borderRadius: 13, border: "1px solid " + medal + "88", background: rank === 1 ? "linear-gradient(160deg, rgba(214,173,85,0.22), rgba(25,21,13,0.96))" : "linear-gradient(160deg, rgba(255,255,255,0.07), rgba(12,12,12,0.96))", boxShadow: rank === 1 ? "0 0 34px rgba(214,173,85,0.16)" : "0 10px 25px rgba(0,0,0,0.25)" }}>
+                        <div style={{ textAlign: "center", color: medal, fontWeight: 900, letterSpacing: "0.16em", fontSize: 13, marginBottom: 10 }}>{rank === 1 ? "♛ NO.1 ♛" : rank === 2 ? "NO.2" : "NO.3"}</div>
+                        <div style={{ position: "relative" }}>
+                          <div style={{ position: "absolute", zIndex: 2, top: 9, left: 9, width: 39, height: 39, display: "grid", placeItems: "center", borderRadius: "50%", background: medal, color: "#17120a", fontSize: 19, fontWeight: 900, boxShadow: "0 3px 14px rgba(0,0,0,0.4)" }}>{rank}</div>
+                          {renderVideoCard(item.video)}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {weeklyRanking.length > 3 && (
+                  <div style={{ borderTop: "1px solid rgba(214,173,85,0.28)", paddingTop: 24 }}>
+                    <h3 style={{ color: "#e8d6ad", fontSize: 17, letterSpacing: "0.12em", margin: "0 0 18px" }}>RANKING 04 — 10</h3>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))", gap: 18 }}>
+                      {weeklyRanking.slice(3).map((item, index) => (
+                        <div key={item.video.id} style={{ position: "relative", padding: 9, borderRadius: 10, border: "1px solid #393126", background: "rgba(255,255,255,0.035)" }}>
+                          <div style={{ position: "absolute", zIndex: 2, top: 15, left: 15, minWidth: 31, height: 31, display: "grid", placeItems: "center", borderRadius: 6, background: "rgba(12,12,12,0.92)", border: "1px solid rgba(214,173,85,0.7)", color: "#e5c77f", fontSize: 14, fontWeight: 900 }}>{index + 4}</div>
+                          {renderVideoCard(item.video)}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         ) : selectedAvailability === "published" ? (
           filteredVideos.length === 0 ? (
             <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信中の作品はまだありません。</p>
@@ -1183,24 +1227,6 @@ export default function Home() {
         )}
 
 
-      {weeklyRanking.length > 0 && (
-        <section style={{ padding: "38px 5% 10px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 18px" }}>
-            <span style={{ display: "block", width: 4, height: 25, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} />
-            <h2 style={{ fontSize: 23, margin: 0, color: "#f5f1e8", fontWeight: 800 }}>今週のランキング</h2>
-            <span style={{ height: 3, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
-          </div>
-          <p style={{ color: "#999", fontSize: 12, margin: "0 0 18px" }}>過去7日間の視聴回数が多い作品 TOP10</p>
-          <div style={horizontalRow}>
-            {weeklyRanking.map((item, index) => (
-              <div key={item.video.id} style={{ ...horizontalCard, position: "relative" }}>
-                <div style={{ position: "absolute", zIndex: 2, top: 8, left: 8, minWidth: 32, height: 32, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", background: index < 3 ? gold : "rgba(0,0,0,0.78)", color: index < 3 ? "#080808" : "#fff", borderRadius: 5, fontSize: 15, fontWeight: 900 }}>{index + 1}</div>
-                {renderVideoCard(item.video)}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
       </section>
 
       <footer style={{
