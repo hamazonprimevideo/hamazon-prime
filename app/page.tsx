@@ -748,11 +748,8 @@ export default function Home() {
           100% { opacity:0; transform:translate(-50%,-50%) scale(9); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
-        @media (prefers-reduced-motion: reduce) {
-          .launch-splash, .launch-logo {
-            animation-duration: 0.01ms !important; animation-delay: 0ms !important;
-          }
-        }
+        /* スプラッシュ演出は端末の動き軽減設定に左右されず、全端末で同じ尺に統一 */
+
         @keyframes featuredDissolve {
           0% { opacity: 0; filter: blur(4px); }
           18% { opacity: 0.18; filter: blur(3px); }
@@ -760,6 +757,26 @@ export default function Home() {
         }
 
         @media (max-width: 600px) {
+          .launch-splash {
+            -webkit-animation: launch-splash-exit 0.6s cubic-bezier(.4,0,.2,1) 6s forwards !important;
+            animation: launch-splash-exit 0.6s cubic-bezier(.4,0,.2,1) 6s forwards !important;
+          }
+          .launch-logo {
+            -webkit-animation: launch-logo-cinematic 5.4s cubic-bezier(.65,0,.35,1) 1s both !important;
+            animation: launch-logo-cinematic 5.4s cubic-bezier(.65,0,.35,1) 1s both !important;
+          }
+          .launch-logo::before {
+            -webkit-animation: launch-light-bloom 2.4s cubic-bezier(.4,0,.2,1) 4.2s both !important;
+            animation: launch-light-bloom 2.4s cubic-bezier(.4,0,.2,1) 4.2s both !important;
+          }
+          .launch-logo::after {
+            -webkit-animation: launch-light-halo 2.4s cubic-bezier(.4,0,.2,1) 4.2s both !important;
+            animation: launch-light-halo 2.4s cubic-bezier(.4,0,.2,1) 4.2s both !important;
+          }
+          .launch-logo-letters {
+            -webkit-animation: launch-logo-text-out .4s ease 5.25s forwards !important;
+            animation: launch-logo-text-out .4s ease 5.25s forwards !important;
+          }
           .featured-hero {
             min-height: 420px !important;
             height: 112vw !important;
