@@ -74,6 +74,7 @@ export default function AdminPage() {
   const pathname = usePathname();
   const activePage = pathname === "/admin" ? "home" : pathname.split("/").filter(Boolean)[1] || "home";
   const [videos, setVideos] = useState<Video[]>([]);
+  const [videoSearch, setVideoSearch] = useState("");
   const [watchEvents, setWatchEvents] = useState<WatchEvent[]>([]);
   const [period, setPeriod] = useState("7日間");
   const [title, setTitle] = useState("");
@@ -297,6 +298,12 @@ export default function AdminPage() {
   })).sort((a, b) => b.views - a.views);
   const currentFeatured = videos.filter(video => video.is_featured);
 
+  const normalizedVideoSearch = videoSearch.trim().toLocaleLowerCase();
+  const filteredVideos = videos.filter(video => {
+    if (!normalizedVideoSearch) return true;
+    return [video.title, video.genre, video.content_type, video.director, video.description].some(value => value && value.toLocaleLowerCase().includes(normalizedVideoSearch));
+  });
+
   const sectionStyle = {
     marginTop: 45, padding: 25, background: "#111",
     border: "1px solid #393328", borderRadius: 10,
@@ -478,9 +485,13 @@ export default function AdminPage() {
 
       {activePage === "videos" && (<>
       <section style={{ marginTop: 55 }}>
-        <h2>登録済み作品（{videos.length}作品）</h2>
+        <h2>登録済み作品（{filteredVideos.length} / {videos.length}作品）</h2>
+        <div style={{ marginTop: 20, marginBottom: 20 }}>
+          <input type="search" value={videoSearch} onChange={e => setVideoSearch(e.target.value)} placeholder="作品名・ジャンル・作品種別・監督名で検索" aria-label="登録作品を検索" style={{ ...inputStyle, maxWidth: 560, padding: 15, fontSize: 15, background: "#111", border: "1px solid #78633c" }} />
+          {videoSearch && <button type="button" onClick={() => setVideoSearch("")} style={{ marginLeft: 10, padding: "12px 16px", background: "#292929", color: "#ddd", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>検索をクリア</button>}
+        </div>
         <div style={{ display: "grid", gap: 15, marginTop: 20 }}>
-          {videos.map(video => (
+          {filteredVideos.map(video => (
             <div key={video.id} style={{ padding: 20, background: "#191b22", border: "1px solid #333", borderRadius: 8 }}>
               <strong style={{ fontSize: 17 }}>{video.title}</strong>
               <p style={{ color: "#aaa", fontSize: 13 }}>{video.genre ?? "ジャンル未設定"}{video.duration_seconds ? ` ｜ ${formatDuration(video.duration_seconds)}` : ""}</p>
@@ -497,6 +508,7 @@ export default function AdminPage() {
             </div>
           ))}
           {videos.length === 0 && <p style={{ color: "#aaa" }}>登録された作品はありません。</p>}
+          {videos.length > 0 && filteredVideos.length === 0 && <p style={{ color: "#aaa", padding: 20, background: "#111", borderRadius: 8 }}>該当する作品が見つかりません。別のキーワードで検索してください。</p>}
         </div>
       </section>
       </>)}
