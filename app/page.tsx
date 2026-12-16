@@ -714,21 +714,21 @@ export default function Home() {
           18% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           40% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
-          88% { opacity:.35; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
-          94% { opacity:0; transform:translate3d(0,0,0) scale(15); filter:brightness(2.4); }
-          100% { opacity:0; transform:translate3d(0,0,0) scale(18); filter:brightness(2.5); }
+          88% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+          100% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
         }
         @keyframes launch-light-bloom {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.15); }
           22% { opacity:1; transform:translate(-50%,-50%) scale(.75); }
           68% { opacity:.95; transform:translate(-50%,-50%) scale(2.5); }
-          100% { opacity:0; transform:translate(-50%,-50%) scale(6.2); }
+          88% { opacity:.98; transform:translate(-50%,-50%) scale(6.2); }
+          100% { opacity:.98; transform:translate(-50%,-50%) scale(8.5); }
         }
         @keyframes launch-light-halo {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
           28% { opacity:.9; transform:translate(-50%,-50%) scale(.8); }
-          76% { opacity:.72; transform:translate(-50%,-50%) scale(3.4); }
-          100% { opacity:0; transform:translate(-50%,-50%) scale(7.5); }
+          76% { opacity:.85; transform:translate(-50%,-50%) scale(3.4); }
+          100% { opacity:.9; transform:translate(-50%,-50%) scale(9); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
