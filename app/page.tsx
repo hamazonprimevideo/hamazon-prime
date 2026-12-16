@@ -682,7 +682,7 @@ export default function Home() {
           transform-origin: center center;
           text-shadow: none;
           will-change: transform, opacity;
-          animation: launch-logo-cinematic 5.4s linear 2s both;
+          animation: launch-logo-cinematic 5.4s cubic-bezier(.42,0,.18,1) 2s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
@@ -708,10 +708,6 @@ export default function Home() {
           0% { opacity:0; transform:translate3d(0,0,0) scale(.96); }
           18% { opacity:1; transform:translate3d(0,0,0) scale(1); }
           40% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          52% { opacity:1; transform:translate3d(0,0,0) scale(1.35); }
-          66% { opacity:1; transform:translate3d(0,0,0) scale(2.8); }
-          80% { opacity:.96; transform:translate3d(0,0,0) scale(6.5); }
-          91% { opacity:.55; transform:translate3d(0,0,0) scale(11); }
           100% { opacity:0; transform:translate3d(0,0,0) scale(16); }
         }
         @keyframes launch-light-bloom {
