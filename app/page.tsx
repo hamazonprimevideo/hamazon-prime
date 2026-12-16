@@ -694,13 +694,13 @@ export default function Home() {
           width: 260%; height: 520%;
           background: radial-gradient(ellipse, rgba(255,255,255,1) 0%, rgba(255,239,197,.9) 10%, rgba(242,189,85,.62) 27%, rgba(242,189,85,.22) 48%, rgba(242,189,85,0) 72%);
           filter: blur(22px);
-          animation: launch-light-bloom 3.8s cubic-bezier(.22,.61,.36,1) 3.8s both;
+          animation: launch-light-bloom 3.8s cubic-bezier(.22,.61,.36,1) 4.2s both;
         }
         .launch-logo::after {
           width: 340%; height: 680%;
           background: radial-gradient(ellipse, rgba(255,255,255,.88) 0%, rgba(242,189,85,.55) 20%, rgba(242,189,85,.2) 42%, rgba(242,189,85,0) 70%);
           filter: blur(38px);
-          animation: launch-light-halo 3.8s cubic-bezier(.22,.61,.36,1) 3.8s both;
+          animation: launch-light-halo 3.8s cubic-bezier(.22,.61,.36,1) 4.2s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
@@ -713,6 +713,7 @@ export default function Home() {
           0% { opacity:0; transform:translate3d(0,0,0) scale(.96); filter:brightness(1); }
           20% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
           43% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
+          60% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
           88% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
           100% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
