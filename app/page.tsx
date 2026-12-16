@@ -1226,6 +1226,32 @@ export default function Home() {
           )
         )}
 
+        <section style={{ marginTop: 58, paddingTop: 34, borderTop: "1px solid rgba(214,173,85,0.28)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22 }}>
+            <span style={{ display: "block", width: 4, height: 27, borderRadius: 3, background: gold, boxShadow: "0 0 12px rgba(214,173,85,0.35)" }} />
+            <div>
+              <p style={{ color: gold, fontSize: 10, letterSpacing: "0.28em", fontWeight: 800, margin: "0 0 4px" }}>WEEKLY TOP 10</p>
+              <h2 style={{ color: "#f5f1e8", fontSize: 23, margin: 0, letterSpacing: "0.06em" }}>今週のランキング</h2>
+            </div>
+            <span style={{ height: 2, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
+          </div>
+          {weeklyRanking.length === 0 ? (
+            <p style={{ color: "#aaaaaa", padding: "12px 0" }}>今週のランキングはまだありません。</p>
+          ) : (
+            <div style={horizontalRow}>
+              {weeklyRanking.map((item, index) => {
+                const rank = index + 1;
+                const medal = rank === 1 ? "#f4d27c" : rank === 2 ? "#c9d0d8" : rank === 3 ? "#c88b59" : "#d6ad55";
+                return (
+                  <div key={item.video.id} style={{ ...horizontalCard, position: "relative", paddingTop: 5 }}>
+                    <div style={{ position: "absolute", zIndex: 3, top: 0, left: 8, minWidth: 38, height: 38, padding: "0 7px", display: "grid", placeItems: "center", borderRadius: "50%", background: rank <= 3 ? medal : "rgba(15,15,15,0.96)", border: rank <= 3 ? "1px solid " + medal : "1px solid rgba(214,173,85,0.65)", color: rank <= 3 ? "#17120a" : "#e5c77f", fontSize: 17, fontWeight: 900, boxShadow: "0 3px 14px rgba(0,0,0,0.45)" }}>{rank}</div>
+                    {renderVideoCard(item.video)}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
 
       </section>
 
