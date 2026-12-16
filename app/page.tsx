@@ -678,25 +678,55 @@ export default function Home() {
           position: relative; z-index: 4; padding: 20px 24px;
           font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
-          opacity: 0; transform: scale(.9);
+          opacity: 0; transform: translate3d(0,0,0) scale(.9);
           transform-origin: center center;
           text-shadow: none;
           will-change: transform, opacity;
-          animation: launch-logo-cinematic 3.7s cubic-bezier(.2,.72,.22,1) .25s both;
+          animation: launch-logo-cinematic 3.7s cubic-bezier(.16,.78,.18,1) .25s both;
+        }
+        .launch-logo::before, .launch-logo::after {
+          content: ""; position: absolute; pointer-events: none; z-index: -1;
+          left: 50%; top: 50%; border-radius: 50%;
+          transform: translate(-50%,-50%) scale(.35);
+          opacity: 0; will-change: transform, opacity;
+        }
+        .launch-logo::before {
+          width: 190%; height: 360%;
+          background: radial-gradient(ellipse, rgba(255,255,255,.95) 0%, rgba(255,224,153,.58) 18%, rgba(242,189,85,.28) 38%, rgba(242,189,85,0) 72%);
+          filter: blur(18px);
+          animation: launch-light-bloom 2.15s cubic-bezier(.16,.78,.18,1) 2.35s both;
+        }
+        .launch-logo::after {
+          width: 240%; height: 460%;
+          background: radial-gradient(ellipse, rgba(255,255,255,.7) 0%, rgba(242,189,85,.32) 24%, rgba(242,189,85,0) 68%);
+          filter: blur(30px);
+          animation: launch-light-halo 2.15s cubic-bezier(.16,.78,.18,1) 2.35s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
-          0% { opacity:0; transform:scale(.9); }
-          8% { opacity:1; transform:scale(1); }
-          13% { opacity:.2; transform:scale(1); }
-          18% { opacity:1; transform:scale(1); }
-          23% { opacity:.45; transform:scale(1); }
-          28% { opacity:1; transform:scale(1); }
-          58% { opacity:1; transform:scale(1); }
-          72% { opacity:1; transform:scale(2.8); }
-          86% { opacity:.9; transform:scale(7); }
-          100% { opacity:0; transform:scale(15); }
+          0% { opacity:0; transform:translate3d(0,0,0) scale(.9); }
+          8% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+          13% { opacity:.2; transform:translate3d(0,0,0) scale(1); }
+          18% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+          23% { opacity:.45; transform:translate3d(0,0,0) scale(1); }
+          28% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+          56% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+          70% { opacity:1; transform:translate3d(0,0,0) scale(2.6); }
+          84% { opacity:.96; transform:translate3d(0,0,0) scale(6.5); }
+          100% { opacity:0; transform:translate3d(0,0,0) scale(15); }
+        }
+        @keyframes launch-light-bloom {
+          0% { opacity:0; transform:translate(-50%,-50%) scale(.35); }
+          25% { opacity:.9; transform:translate(-50%,-50%) scale(.8); }
+          70% { opacity:.72; transform:translate(-50%,-50%) scale(2.1); }
+          100% { opacity:0; transform:translate(-50%,-50%) scale(4.2); }
+        }
+        @keyframes launch-light-halo {
+          0% { opacity:0; transform:translate(-50%,-50%) scale(.25); }
+          30% { opacity:.72; transform:translate(-50%,-50%) scale(.75); }
+          75% { opacity:.42; transform:translate(-50%,-50%) scale(2.8); }
+          100% { opacity:0; transform:translate(-50%,-50%) scale(5); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
