@@ -749,7 +749,7 @@ export default function Home() {
             </div>
 
             {featuredIsNew && (
-              <div style={{ display: "inline-block", marginBottom: 10, padding: "5px 13px", background: "rgba(0,0,0,0.62)", color: gold, border: "1px solid " + gold, borderRadius: 3, fontSize: 16, fontWeight: 800, letterSpacing: 2 }}>
+              <div style={{ display: "inline-block", marginBottom: 10, padding: "5px 13px", background: "rgba(0,0,0,0.62)", color: gold, border: "1px solid " + gold, borderRadius: 3, fontSize: 14, fontWeight: 800, letterSpacing: 2 }}>
                 新着
               </div>
             )}
