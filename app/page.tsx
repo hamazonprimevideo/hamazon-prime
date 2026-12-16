@@ -1168,39 +1168,21 @@ export default function Home() {
             {weeklyRanking.length === 0 ? (
               <p style={{ color: "#aaa", textAlign: "center", padding: "35px 0" }}>今週のランキングはまだありません。</p>
             ) : (
-              <>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 18, alignItems: "end", marginBottom: 30 }}>
-                  {weeklyRanking.slice(0, 3).map((item, index) => {
-                    const rank = index + 1;
-                    const medal = rank === 1 ? "#f4d27c" : rank === 2 ? "#c9d0d8" : "#c88b59";
-                    return (
-                      <div key={item.video.id} style={{ order: rank === 1 ? -1 : rank === 2 ? 0 : 1, position: "relative", padding: 13, borderRadius: 13, border: "1px solid " + medal + "88", background: rank === 1 ? "linear-gradient(160deg, rgba(214,173,85,0.22), rgba(25,21,13,0.96))" : "linear-gradient(160deg, rgba(255,255,255,0.07), rgba(12,12,12,0.96))", boxShadow: rank === 1 ? "0 0 34px rgba(214,173,85,0.16)" : "0 10px 25px rgba(0,0,0,0.25)" }}>
-                        <div style={{ textAlign: "center", color: medal, fontWeight: 900, letterSpacing: "0.16em", fontSize: 13, marginBottom: 10 }}>{rank === 1 ? "♛ NO.1 ♛" : rank === 2 ? "NO.2" : "NO.3"}</div>
-                        <div style={{ position: "relative" }}>
-                          <div style={{ position: "absolute", zIndex: 2, top: 9, left: 9, width: 39, height: 39, display: "grid", placeItems: "center", borderRadius: "50%", background: medal, color: "#17120a", fontSize: 19, fontWeight: 900, boxShadow: "0 3px 14px rgba(0,0,0,0.4)" }}>{rank}</div>
-                          {renderVideoCard(item.video)}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-                {weeklyRanking.length > 3 && (
-                  <div style={{ borderTop: "1px solid rgba(214,173,85,0.28)", paddingTop: 24 }}>
-                    <h3 style={{ color: "#e8d6ad", fontSize: 17, letterSpacing: "0.12em", margin: "0 0 18px" }}>RANKING 04 — 10</h3>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(145px, 1fr))", gap: 18 }}>
-                      {weeklyRanking.slice(3).map((item, index) => (
-                        <div key={item.video.id} style={{ position: "relative", padding: 9, borderRadius: 10, border: "1px solid #393126", background: "rgba(255,255,255,0.035)" }}>
-                          <div style={{ position: "absolute", zIndex: 2, top: 15, left: 15, minWidth: 31, height: 31, display: "grid", placeItems: "center", borderRadius: 6, background: "rgba(12,12,12,0.92)", border: "1px solid rgba(214,173,85,0.7)", color: "#e5c77f", fontSize: 14, fontWeight: 900 }}>{index + 4}</div>
-                          {renderVideoCard(item.video)}
-                        </div>
-                      ))}
+              <div style={{ ...horizontalRow, gap: 20, padding: "8px 2px 20px" }}>
+                {weeklyRanking.map((item, index) => {
+                  const rank = index + 1;
+                  const medal = rank === 1 ? "#f4d27c" : rank === 2 ? "#c9d0d8" : rank === 3 ? "#c88b59" : "#d6ad55";
+                  return (
+                    <div key={item.video.id} style={{ flex: "0 0 175px", minWidth: 0, position: "relative", scrollSnapAlign: "start", paddingTop: 8 }}>
+                      <div style={{ position: "absolute", zIndex: 3, top: 0, left: 8, minWidth: 39, height: 39, padding: "0 7px", display: "grid", placeItems: "center", borderRadius: "50%", background: rank <= 3 ? medal : "rgba(15,15,15,0.97)", border: rank <= 3 ? "1px solid " + medal : "1px solid rgba(214,173,85,0.75)", color: rank <= 3 ? "#17120a" : "#e5c77f", fontSize: 18, fontWeight: 900, boxShadow: "0 3px 14px rgba(0,0,0,0.5)" }}>{rank}</div>
+                      {renderVideoCard(item.video)}
                     </div>
-                  </div>
-                )}
-              </>
+                  );
+                })}
+              </div>
             )}
           </div>
-        ) : selectedAvailability === "published" ? (
+) : selectedAvailability === "published" ? (
           filteredVideos.length === 0 ? (
             <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信中の作品はまだありません。</p>
           ) : (
