@@ -49,7 +49,7 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [selectedSort, setSelectedSort] = useState("newest");
   const [selectedGenre, setSelectedGenre] = useState("すべて");
-  const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming">("published");
+  const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming" | "mylist">("published");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
@@ -230,6 +230,12 @@ export default function Home() {
   }, [filteredUpcomingVideos]);
 
   const myListVideos = videos.filter((video) => myList.includes(video.id));
+
+  const filteredMyListVideos = myListVideos.filter((video) => {
+    const matchesSearch = video.title.toLowerCase().includes(search.toLowerCase()) || (video.description || "").toLowerCase().includes(search.toLowerCase());
+    const matchesGenre = selectedGenre === "すべて" || video.genre === selectedGenre;
+    return matchesSearch && matchesGenre;
+  });
 
   const continueVideos = progress
     .map((item) => {
@@ -1063,6 +1069,7 @@ export default function Home() {
           {([
             { value: "published", label: "配信中" },
             { value: "upcoming", label: "まもなく配信開始" },
+            { value: "mylist", label: "マイリスト" },
           ] as const).map((tab) => (
             <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
               style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
@@ -1105,7 +1112,26 @@ export default function Home() {
           </select>
         </div>
 
-        {selectedAvailability === "published" ? (
+        {selectedAvailability === "mylist" ? (
+          filteredMyListVideos.length === 0 ? (
+            <p style={{ color: "#aaaaaa", padding: "30px 0" }}>{myListVideos.length === 0 ? "マイリストに登録した作品はありません。" : "条件に一致する作品はありません。"}</p>
+          ) : (
+            <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
+              {Array.from(new Set(filteredMyListVideos.map((video) => video.content_type?.trim() || "その他"))).map((contentType) => (
+                <div key={contentType}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 16px" }}>
+                    <span style={{ display: "block", width: 4, height: 23, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} />
+                    <h3 style={{ fontSize: 20, lineHeight: 1.2, margin: 0, color: "#f5f1e8", fontWeight: 800, letterSpacing: "0.09em" }}>{contentType}</h3>
+                    <span style={{ height: 3, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.55), rgba(214,173,85,0))" }} />
+                  </div>
+                  <div style={horizontalRow}>
+                    {filteredMyListVideos.filter((video) => (video.content_type?.trim() || "その他") === contentType).map((video) => renderVideoCard(video))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        ) : selectedAvailability === "published" ? (
           filteredVideos.length === 0 ? (
             <p style={{ color: "#aaaaaa", padding: "30px 0" }}>配信中の作品はまだありません。</p>
           ) : (
