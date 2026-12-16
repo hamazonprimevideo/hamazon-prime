@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type Video = {
@@ -70,6 +71,8 @@ function formatDuration(seconds: number | null) {
 }
 
 export default function AdminPage() {
+  const pathname = usePathname();
+  const activePage = pathname === "/admin" ? "home" : pathname.split("/").filter(Boolean)[1] || "home";
   const [videos, setVideos] = useState<Video[]>([]);
   const [watchEvents, setWatchEvents] = useState<WatchEvent[]>([]);
   const [period, setPeriod] = useState("7日間");
@@ -101,7 +104,14 @@ export default function AdminPage() {
   const [featuredUpdating, setFeaturedUpdating] = useState(false);
   const youtubeId = getYouTubeId(videoUrl);
 
-  useEffect(() => { refreshAll(); }, []);
+  useEffect(() => {
+    refreshAll();
+    const editId = new URLSearchParams(window.location.search).get("edit");
+    if (editId) supabase.from("videos").select("*").eq("id", editId).single().then(({ data, error }) => {
+      if (error) setMessage("編集する作品を読み込めませんでした：" + error.message);
+      else if (data) startEdit(data as Video);
+    });
+  }, []);
 
   useEffect(() => {
     if (!selectedPosterFile) { setPosterPreviewUrl(""); return; }
@@ -294,11 +304,34 @@ export default function AdminPage() {
 
   return (
     <main style={{ minHeight: "100vh", background: "#080808", color: "white", padding: "40px 6%", fontFamily: "Arial, sans-serif" }}>
-      <h1 style={{ color: GOLD }}>hamazon prime</h1>
-      <h2>作品管理画面</h2>
-      <p style={{ color: "#aaa" }}>作品の登録・編集・公開設定・削除を行います。</p>
+      <h1 style={{ color: GOLD, marginBottom: 8 }}>hamazon prime</h1>
+      <h2 style={{ marginTop: 0 }}>管理センター</h2>
+      <p style={{ color: "#aaa", marginBottom: 28 }}>管理したい項目を選択してください。</p>
+      <nav style={{ display: "flex", flexWrap: "wrap", gap: 10, padding: 14, background: "#111", border: "1px solid #393328", borderRadius: 10, marginBottom: 28 }}>
+        {[
+          { key: "home", label: "管理ホーム", href: "/admin" },
+          { key: "post", label: "投稿設定", href: "/admin/post" },
+          { key: "featured", label: "メインビジュアル", href: "/admin/featured" },
+          { key: "analytics", label: "視聴データ管理", href: "/admin/analytics" },
+          { key: "videos", label: "登録作品管理", href: "/admin/videos" },
+        ].map(item => <a key={item.key} href={item.href} style={{ padding: "11px 16px", borderRadius: 6, border: activePage === item.key ? "1px solid " + GOLD : "1px solid #444", background: activePage === item.key ? "#302718" : "#191b22", color: activePage === item.key ? GOLD : "#ddd", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>{item.label}</a>)}
+      </nav>
+      {activePage === "home" && (
+        <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
+          {[
+            { title: "投稿設定", description: "新しい作品の登録・作品情報の編集", href: "/admin/post", symbol: "＋" },
+            { title: "メインビジュアル設定", description: "トップページに掲載する作品の管理", href: "/admin/featured", symbol: "★" },
+            { title: "視聴データ管理", description: "視聴回数・視聴時間・時間帯別データ", href: "/admin/analytics", symbol: "▥" },
+            { title: "登録作品管理", description: "作品一覧・公開状態の切り替え・削除", href: "/admin/videos", symbol: "▤" },
+          ].map(item => <a key={item.href} href={item.href} style={{ display: "block", padding: 24, minHeight: 125, background: "#111", border: "1px solid #393328", borderRadius: 10, color: "white", textDecoration: "none" }}>
+            <div style={{ color: GOLD, fontSize: 25, marginBottom: 14 }}>{item.symbol}</div>
+            <strong style={{ fontSize: 17 }}>{item.title}</strong>
+            <p style={{ color: "#999", fontSize: 13, lineHeight: 1.7, marginBottom: 0 }}>{item.description}</p>
+          </a>)}
+        </section>
+      )}
 
-      <section style={{ maxWidth: 700, marginTop: 35, padding: 25, background: "#111", borderRadius: 10, border: "1px solid #393328" }}>
+      {activePage === "post" && (<>\n      <section style={{ maxWidth: 700, marginTop: 35, padding: 25, background: "#111", borderRadius: 10, border: "1px solid #393328" }}>
         <h2>{editingId ? "作品情報を編集" : "新しい作品を登録"}</h2>
         <form onSubmit={saveVideo} style={{ display: "grid", gap: 18 }}>
           <label>作品名<input style={inputStyle} value={title} onChange={e => setTitle(e.target.value)} required /></label>
@@ -370,9 +403,7 @@ export default function AdminPage() {
         </form>
       </section>
 
-      {message && <p style={{ marginTop: 20, color: GOLD }}>{message}</p>}
-
-      <section style={sectionStyle}>
+      </>)}\n\n      {activePage === "featured" && (<>\n      <section style={sectionStyle}>
         <h2 style={{ color: GOLD }}>メインビジュアル設定</h2>
         <p style={{ color: "#aaa" }}>現在、{currentFeatured.length}作品をメインビジュアルに設定しています。複数設定した作品は、トップページで手動スワイプして切り替えられます。</p>
         {currentFeatured.length > 0 ? currentFeatured.map(video => (
@@ -403,7 +434,7 @@ export default function AdminPage() {
         {videos.length === 0 && <p style={{ color: "#aaa" }}>登録作品がありません。</p>}
       </section>
 
-      <section style={{ ...sectionStyle, marginTop: 55 }}>
+      </>)}\n\n      {activePage === "analytics" && (<>\n      <section style={{ ...sectionStyle, marginTop: 55 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 12 }}>
           <div><h2 style={{ marginTop: 0 }}>視聴分析</h2><p style={{ color: "#aaa", fontSize: 13 }}>hamazon prime の視聴状況</p></div>
           <button onClick={refreshAll} style={{ padding: "10px 16px", background: GOLD, color: "#111", border: "none", borderRadius: 5, cursor: "pointer", fontWeight: "bold" }}>データを更新</button>
@@ -436,7 +467,7 @@ export default function AdminPage() {
         {filteredEvents.length === 0 && <p style={{ color: "#aaa", marginTop: 20 }}>選択した期間の視聴データはありません。</p>}
       </section>
 
-      <section style={{ marginTop: 55 }}>
+      </>)}\n\n      {activePage === "videos" && (<>\n      <section style={{ marginTop: 55 }}>
         <h2>登録済み作品（{videos.length}作品）</h2>
         <div style={{ display: "grid", gap: 15, marginTop: 20 }}>
           {videos.map(video => (
@@ -458,6 +489,6 @@ export default function AdminPage() {
           {videos.length === 0 && <p style={{ color: "#aaa" }}>登録された作品はありません。</p>}
         </div>
       </section>
-    </main>
+      </>)}\n\n    </main>
   );
 }
