@@ -1169,17 +1169,6 @@ export default function Home() {
             </section>
           )}
 
-          {myListVideos.length > 0 && (
-            <section style={{ padding: "38px 5% 10px" }}>
-              <h2 style={{ fontSize: 23, margin: "0 0 22px" }}>
-                マイリスト
-              </h2>
-
-              <div style={horizontalRow}>
-                {myListVideos.map((video) => renderVideoCard(video))}
-              </div>
-            </section>
-          )}
         </>
       )}
 
