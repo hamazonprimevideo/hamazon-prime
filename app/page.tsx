@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 5970);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 4920);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,93 +672,34 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.72s ease 5.25s forwards;
-        }
-        .launch-splash::before {
-          content: ""; position: absolute; inset: -20%; z-index: 0;
-          background: radial-gradient(ellipse at 50% 48%, rgba(255,177,35,.22), rgba(178,102,10,.08) 24%, transparent 58%);
-          opacity: 0; animation: launch-amber-aura 1.8s ease 1.05s forwards;
-        }
-        .launch-splash::after {
-          content: ""; position: absolute; z-index: 1; width: min(78vw,760px);
-          aspect-ratio: 1; border-radius: 50%; border: 1px solid transparent;
-          animation: launch-energy-ring 1.1s ease-out 1.1s both;
+          animation: launch-splash-exit 0.72s ease 4.2s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
           font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
-          opacity: 0; transform: scale(.88);
-          text-shadow: 0 0 7px rgba(255,255,255,.95), 0 0 20px rgba(255,190,65,.95), 0 0 48px rgba(255,145,0,.65);
-          animation: launch-logo-reveal 1.05s cubic-bezier(.16,.84,.26,1) 1.05s forwards, launch-logo-flicker .9s steps(2,end) 1.45s 2 forwards;
+          opacity: 0; transform: scale(.82);
+          transform-origin: center center;
+          text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 24px rgba(255,255,255,.35);
+          animation: launch-logo-cinematic 3.7s cubic-bezier(.16,.84,.26,1) .25s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
-        .launch-lightning-svg {
-          position:absolute; z-index:2; inset:0; width:100%; height:100%;
-          overflow:visible; opacity:0; transform:none;
-          filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 8px #fff0a6) drop-shadow(0 0 20px #ffc12e) drop-shadow(0 0 46px #ff8c00);
-          animation:launch-bolt-strike 2.65s cubic-bezier(.12,.7,.2,1) .72s both;
-        }
-        .launch-lightning-svg .bolt-halo {
-          fill:none; stroke:#ff9d16; stroke-width:24; stroke-linecap:round; stroke-linejoin:round; opacity:.24;
-        }
-        .launch-lightning-svg .bolt-glow {
-          fill:none; stroke:#ffc64a; stroke-width:10; stroke-linecap:round; stroke-linejoin:round; opacity:.88;
-        }
-        .launch-lightning-svg .bolt-core {
-          fill:none; stroke:#fffef0; stroke-width:3.2; stroke-linecap:round; stroke-linejoin:round;
-        }
-        .launch-lightning-svg .bolt-branch {
-          fill:none; stroke:#fff0a8; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
-        }
-        .launch-lightning-svg .bolt-branch-glow {
-          fill:none; stroke:#ffbd35; stroke-width:7; stroke-linecap:round; stroke-linejoin:round; opacity:.58;
-        }
-        .launch-flash {
-          position: absolute; inset: 0; z-index: 3;
-          background: radial-gradient(ellipse at center,rgba(255,238,173,.95),rgba(255,180,45,.48) 28%,rgba(255,142,0,.10) 62%,transparent 82%);
-          opacity: 0; animation: launch-screen-flash .82s ease-out .82s both;
-        }
-        @keyframes launch-bolt-strike {
-          0% { opacity:0; transform:scaleY(.98); }
-          7% { opacity:1; }
-          15% { opacity:.22; }
-          23% { opacity:1; }
-          34% { opacity:.72; }
-          43% { opacity:1; }
-          51% { opacity:.38; }
-          59% { opacity:1; }
-          76% { opacity:.9; }
-          88% { opacity:.72; }
-          100% { opacity:0; transform:scaleY(1); }
-        }
-        @keyframes launch-screen-flash {
-          0%,100% { opacity:0; } 10% { opacity:.92; } 21% { opacity:.12; }
-          32% { opacity:.68; } 52% { opacity:0; }
-        }
-        @keyframes launch-amber-aura {
-          0% { opacity:0; transform:scale(.72); } 35% { opacity:1; }
-          100% { opacity:.72; transform:scale(1.08); }
-        }
-        @keyframes launch-energy-ring {
-          0% { opacity:0; transform:scale(.45); border-color:transparent; box-shadow:0 0 70px transparent,inset 0 0 70px transparent; }
-          35% { opacity:.9; border-color:rgba(255,205,105,.8); box-shadow:0 0 70px rgba(255,174,36,.24),inset 0 0 70px rgba(255,174,36,.12); }
-          100% { opacity:0; transform:scale(1.12); border-color:transparent; box-shadow:0 0 70px transparent,inset 0 0 70px transparent; }
-        }
-        @keyframes launch-logo-reveal {
-          0% { opacity:0; transform:scale(.86); filter:blur(10px) brightness(2); }
-          28% { opacity:1; transform:scale(1.06); filter:blur(0) brightness(1.8); }
-          43% { opacity:.22; } 58% { opacity:1; } 72% { opacity:.76; }
-          100% { opacity:1; transform:scale(1); filter:blur(0) brightness(1); }
-        }
-        @keyframes launch-logo-flicker {
-          0%,100% { filter:brightness(1); } 25% { filter:brightness(1.9); }
-          50% { filter:brightness(.58); } 75% { filter:brightness(1.55); }
+        @keyframes launch-logo-cinematic {
+          0% { opacity:0; transform:scale(.82); filter:brightness(1.8) blur(8px); }
+          8% { opacity:1; transform:scale(1); filter:brightness(1.5) blur(0); }
+          13% { opacity:.18; filter:brightness(.5); }
+          18% { opacity:1; filter:brightness(1.8); }
+          23% { opacity:.45; filter:brightness(.7); }
+          28% { opacity:1; filter:brightness(1.25); }
+          54% { opacity:1; transform:scale(1); filter:brightness(1); }
+          70% { opacity:.92; transform:scale(3.2); filter:brightness(1.5) blur(0); }
+          86% { opacity:.48; transform:scale(8); filter:brightness(1.8) blur(2px); }
+          100% { opacity:0; transform:scale(16); filter:brightness(2.2) blur(12px); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
-          .launch-splash, .launch-lightning, .launch-flash, .launch-logo {
+          .launch-splash, .launch-logo {
             animation-duration: 0.01ms !important; animation-delay: 0ms !important;
           }
         }
@@ -825,15 +766,6 @@ export default function Home() {
 
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
-          <svg className="launch-lightning-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
-            <path className="bolt-halo" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
-            <path className="bolt-glow" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
-            <path className="bolt-core" d="M505 0 L470 92 L535 158 L448 238 L505 315 L405 402 L468 478 L365 568 L430 642 L335 730 L405 808 L315 900 L365 1000" />
-            <path className="bolt-branch-glow" d="M470 92 L382 132 L335 190 L260 220 M535 158 L625 190 L680 252 L760 286 M448 238 L355 270 L300 330 L220 365 M505 315 L600 350 L660 420 L750 455 M405 402 L305 445 L250 505 L165 545 M468 478 L565 515 L625 582 L720 620 M365 568 L270 610 L215 672 L125 710 M430 642 L525 682 L585 748 L680 790 M335 730 L245 770 L190 830 L105 870 M405 808 L500 850 L560 915 L650 955" />
-            <path className="bolt-branch" d="M470 92 L382 132 L335 190 L260 220 M535 158 L625 190 L680 252 L760 286 M448 238 L355 270 L300 330 L220 365 M505 315 L600 350 L660 420 L750 455 M405 402 L305 445 L250 505 L165 545 M468 478 L565 515 L625 582 L720 620 M365 568 L270 610 L215 672 L125 710 M430 642 L525 682 L585 748 L680 790 M335 730 L245 770 L190 830 L105 870 M405 808 L500 850 L560 915 L650 955" />
-            <path className="bolt-branch" d="M335 190 L285 150 L245 92 M680 252 L755 220 L820 170 M300 330 L235 300 L175 250 M660 420 L735 390 L805 345 M250 505 L185 475 L125 430 M625 582 L705 552 L780 510 M215 672 L150 645 L85 600 M585 748 L665 720 L740 680 M190 830 L125 805 L65 760 M560 915 L635 890 L710 850" />
-          </svg>
-          <div className="launch-flash" />
           <div className="launch-logo">
             <span className="launch-logo-main">hamazon</span>
             <span className="launch-logo-prime"> prime</span>
