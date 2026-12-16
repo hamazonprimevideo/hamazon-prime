@@ -55,6 +55,22 @@ export default function Home() {
   const [weeklyRanking, setWeeklyRanking] = useState<{ video: Video; views: number }[]>([]);
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const [showLaunchSplash, setShowLaunchSplash] = useState(true);
+
+  useEffect(() => {
+    const splashKey = "hamazon-prime-launch-splash-shown";
+    try {
+      if (sessionStorage.getItem(splashKey)) {
+        setShowLaunchSplash(false);
+        return;
+      }
+      sessionStorage.setItem(splashKey, "1");
+    } catch {
+      // sessionStorageが使えない場合も演出を表示
+    }
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 3200);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const gold = "#D6AD55";
   const featured = featuredVideos[activeFeaturedIndex] ?? null;
@@ -651,6 +667,70 @@ export default function Home() {
       fontFamily: "Arial, sans-serif",
     }}>
       <style jsx global>{`
+
+        .launch-splash {
+          position: fixed; inset: 0; z-index: 99999;
+          display: flex; align-items: center; justify-content: center;
+          overflow: hidden; background: #000;
+          animation: launch-splash-exit 0.65s ease 2.55s forwards;
+        }
+        .launch-logo {
+          position: relative; z-index: 4; padding: 20px 24px;
+          font-family: Arial, sans-serif; font-size: clamp(38px, 8vw, 76px);
+          font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
+          opacity: 0; transform: scale(0.94);
+          text-shadow: 0 0 12px rgba(255,255,255,0.65), 0 0 34px rgba(94,174,255,0.75);
+          animation: launch-logo-reveal 1.05s ease 1.05s forwards, launch-logo-flicker 0.72s steps(2, end) 1.45s 2;
+        }
+        .launch-logo-main { color: #fff; }
+        .launch-logo-prime { color: #D6AD55; }
+        .launch-lightning {
+          position: absolute; z-index: 2; top: -18%; left: 50%;
+          width: min(34vw, 270px); height: 82%; opacity: 0;
+          transform: translateX(-50%);
+          clip-path: polygon(48% 0, 64% 0, 53% 34%, 76% 34%, 31% 100%, 43% 48%, 22% 48%);
+          background: linear-gradient(180deg, #fff 0%, #c9e9ff 35%, #4b9fff 72%, rgba(60,130,255,0) 100%);
+          filter: drop-shadow(0 0 12px #70baff) drop-shadow(0 0 28px #287dff);
+          animation: launch-bolt-strike 0.8s ease-out 0.38s both;
+        }
+        .launch-lightning-two {
+          z-index: 1; width: min(54vw, 420px); height: 76%;
+          transform: translateX(-50%) rotate(12deg) scaleX(-1);
+          opacity: 0; filter: blur(2px) drop-shadow(0 0 18px #4b9fff);
+          animation-delay: 0.55s;
+        }
+        .launch-flash {
+          position: absolute; inset: 0; z-index: 3; background: #d9efff; opacity: 0;
+          animation: launch-screen-flash 0.75s ease-out 0.45s both;
+        }
+        @keyframes launch-bolt-strike {
+          0% { opacity: 0; transform: translateX(-50%) translateY(-12%); }
+          12% { opacity: 1; } 24% { opacity: 0.12; } 34% { opacity: 1; }
+          100% { opacity: 0; transform: translateX(-50%) translateY(8%); }
+        }
+        @keyframes launch-screen-flash {
+          0%, 100% { opacity: 0; } 12% { opacity: 0.72; }
+          25% { opacity: 0.08; } 38% { opacity: 0.42; } 58% { opacity: 0; }
+        }
+        @keyframes launch-logo-reveal {
+          0% { opacity: 0; transform: scale(0.9); filter: blur(8px); }
+          28% { opacity: 1; transform: scale(1.04); filter: blur(0); }
+          43% { opacity: 0.28; } 58% { opacity: 1; }
+          72% { opacity: 0.72; }
+          100% { opacity: 1; transform: scale(1); filter: blur(0); }
+        }
+        @keyframes launch-logo-flicker {
+          0%, 100% { filter: brightness(1); } 25% { filter: brightness(1.8); }
+          50% { filter: brightness(0.62); } 75% { filter: brightness(1.45); }
+        }
+        @keyframes launch-splash-exit {
+          to { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .launch-splash, .launch-lightning, .launch-flash, .launch-logo {
+            animation-duration: 0.01ms !important; animation-delay: 0ms !important;
+          }
+        }
         @keyframes featuredDissolve {
           0% { opacity: 0; filter: blur(4px); }
           18% { opacity: 0.18; filter: blur(3px); }
@@ -711,6 +791,18 @@ export default function Home() {
           }
         }
       `}</style>
+
+      {showLaunchSplash && (
+        <div className="launch-splash" aria-label="hamazon prime">
+          <div className="launch-lightning launch-lightning-one" />
+          <div className="launch-lightning launch-lightning-two" />
+          <div className="launch-flash" />
+          <div className="launch-logo">
+            <span className="launch-logo-main">hamazon</span>
+            <span className="launch-logo-prime"> prime</span>
+          </div>
+        </div>
+      )}
 
       <header style={{
         height: 76,
