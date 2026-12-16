@@ -715,8 +715,14 @@ export default function Home() {
           43% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           60% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
-          88% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
-          100% { opacity:0; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+          88% { opacity:1; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+          100% { opacity:1; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+        }
+        .launch-logo-main, .launch-logo-target, .launch-logo-prime {
+          animation: launch-logo-text-out .55s ease 5.65s forwards;
+        }
+        @keyframes launch-logo-text-out {
+          to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
           to { text-shadow: 0 0 12px rgba(255,255,255,.98), 0 0 28px rgba(255,224,153,.95), 0 0 58px rgba(242,189,85,.85); }
