@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8000);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.7s ease 7.3s forwards;
+          animation: launch-splash-exit 0.65s ease 7.85s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -714,7 +714,8 @@ export default function Home() {
           18% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           40% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
           74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
-          90% { opacity:.72; transform:translate3d(0,0,0) scale(10); filter:brightness(2.1); }
+          88% { opacity:.35; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
+          94% { opacity:0; transform:translate3d(0,0,0) scale(15); filter:brightness(2.4); }
           100% { opacity:0; transform:translate3d(0,0,0) scale(18); filter:brightness(2.5); }
         }
         @keyframes launch-light-bloom {
