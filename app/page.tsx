@@ -1112,7 +1112,7 @@ export default function Home() {
             <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
               {publishedGenreGroups.map(([genre, genreVideos]) => (
                 <div key={genre}>
-                  <h3 style={{ fontSize: 19, margin: "0 0 16px", color: "#eeeeee" }}>{genre}</h3>
+                  <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 16px" }}><span style={{ display: "block", width: 4, height: 23, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} /><h3 style={{ fontSize: 20, lineHeight: 1.2, margin: 0, color: "#f5f1e8", fontWeight: 800, letterSpacing: "0.09em", textShadow: "0 1px 8px rgba(0,0,0,0.45)" }}>{genre}</h3><span style={{ height: 1, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.42), rgba(214,173,85,0))" }} /></div>
                   <div style={horizontalRow}>
                     {genreVideos.map((video) => renderVideoCard(video))}
                   </div>
@@ -1127,7 +1127,7 @@ export default function Home() {
             <div style={{ display: "flex", flexDirection: "column", gap: 34 }}>
               {upcomingGenreGroups.map(([genre, genreVideos]) => (
                 <div key={genre}>
-                  <h3 style={{ fontSize: 19, margin: "0 0 16px", color: "#eeeeee" }}>{genre}</h3>
+                  <div style={{ display: "flex", alignItems: "center", gap: 11, margin: "0 0 16px" }}><span style={{ display: "block", width: 4, height: 23, borderRadius: 3, background: gold, boxShadow: "0 0 10px rgba(214,173,85,0.28)" }} /><h3 style={{ fontSize: 20, lineHeight: 1.2, margin: 0, color: "#f5f1e8", fontWeight: 800, letterSpacing: "0.09em", textShadow: "0 1px 8px rgba(0,0,0,0.45)" }}>{genre}</h3><span style={{ height: 1, flex: 1, background: "linear-gradient(90deg, rgba(214,173,85,0.42), rgba(214,173,85,0))" }} /></div>
                   <div style={horizontalRow}>
                     {genreVideos.map((video) => renderUpcomingVideoCard(video))}
                   </div>
