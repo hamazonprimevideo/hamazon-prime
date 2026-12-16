@@ -678,24 +678,25 @@ export default function Home() {
           position: relative; z-index: 4; padding: 20px 24px;
           font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
-          opacity: 0; transform: scale(.82);
+          opacity: 0; transform: scale(.9);
           transform-origin: center center;
-          text-shadow: 0 0 8px rgba(255,255,255,.9), 0 0 24px rgba(255,255,255,.35);
-          animation: launch-logo-cinematic 3.7s cubic-bezier(.16,.84,.26,1) .25s both;
+          text-shadow: none;
+          will-change: transform, opacity;
+          animation: launch-logo-cinematic 3.7s cubic-bezier(.2,.72,.22,1) .25s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
-          0% { opacity:0; transform:scale(.82); filter:brightness(1.8) blur(8px); }
-          8% { opacity:1; transform:scale(1); filter:brightness(1.5) blur(0); }
-          13% { opacity:.18; filter:brightness(.5); }
-          18% { opacity:1; filter:brightness(1.8); }
-          23% { opacity:.45; filter:brightness(.7); }
-          28% { opacity:1; filter:brightness(1.25); }
-          54% { opacity:1; transform:scale(1); filter:brightness(1); }
-          70% { opacity:.92; transform:scale(3.2); filter:brightness(1.5) blur(0); }
-          86% { opacity:.48; transform:scale(8); filter:brightness(1.8) blur(2px); }
-          100% { opacity:0; transform:scale(16); filter:brightness(2.2) blur(12px); }
+          0% { opacity:0; transform:scale(.9); }
+          8% { opacity:1; transform:scale(1); }
+          13% { opacity:.2; transform:scale(1); }
+          18% { opacity:1; transform:scale(1); }
+          23% { opacity:.45; transform:scale(1); }
+          28% { opacity:1; transform:scale(1); }
+          58% { opacity:1; transform:scale(1); }
+          72% { opacity:1; transform:scale(2.8); }
+          86% { opacity:.9; transform:scale(7); }
+          100% { opacity:0; transform:scale(15); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
