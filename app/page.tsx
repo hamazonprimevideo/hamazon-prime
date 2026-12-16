@@ -1214,6 +1214,7 @@ export default function Home() {
           )
         )}
 
+        {selectedAvailability !== "ranking" && (
         <section style={{ marginTop: 58, paddingTop: 34, borderTop: "1px solid rgba(214,173,85,0.28)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 22 }}>
             <span style={{ display: "block", width: 4, height: 27, borderRadius: 3, background: gold, boxShadow: "0 0 12px rgba(214,173,85,0.35)" }} />
@@ -1240,6 +1241,7 @@ export default function Home() {
             </div>
           )}
         </section>
+        )}
 
       </section>
 
