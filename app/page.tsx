@@ -719,7 +719,10 @@ export default function Home() {
           100% { opacity:1; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
         }
         .launch-logo-main, .launch-logo-target, .launch-logo-prime {
-          animation: launch-logo-text-out .55s ease 5.65s forwards;
+          -webkit-animation: launch-logo-text-out .55s ease 5.65s forwards !important;
+          animation: launch-logo-text-out .55s ease 5.65s forwards !important;
+          -webkit-animation-fill-mode: forwards;
+          animation-fill-mode: forwards;
         }
         @keyframes launch-logo-text-out {
           to { opacity:0; visibility:hidden; }
@@ -753,22 +756,6 @@ export default function Home() {
         }
 
         @media (max-width: 600px) {
-          .launch-logo {
-            font-size: clamp(30px, 9vw, 46px);
-            letter-spacing: -1.5px;
-            padding: 16px 12px;
-            transform-origin: 45% 50%;
-          }
-          .launch-logo::before {
-            width: 340%;
-            height: 760%;
-            filter: blur(16px);
-          }
-          .launch-logo::after {
-            width: 440%;
-            height: 900%;
-            filter: blur(28px);
-          }
           .featured-hero {
             min-height: 420px !important;
             height: 112vw !important;
