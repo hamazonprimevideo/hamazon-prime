@@ -706,7 +706,8 @@ export default function Home() {
         .launch-logo-target {
           display: inline-block; position: relative;
           color: #fff;
-          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);\n          animation: launch-o-glow 1.15s ease 3s forwards;
+          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
+          animation: launch-o-glow 1.15s ease 3s forwards;
         }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
@@ -718,11 +719,14 @@ export default function Home() {
           88% { opacity:1; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
           100% { opacity:1; transform:translate3d(0,0,0) scale(9); filter:brightness(2.1); }
         }
-        .launch-logo-main, .launch-logo-target, .launch-logo-prime {
-          -webkit-animation: launch-logo-text-out .55s ease 5.65s forwards !important;
-          animation: launch-logo-text-out .55s ease 5.65s forwards !important;
-          -webkit-animation-fill-mode: forwards;
-          animation-fill-mode: forwards;
+        .launch-logo-letters {
+          display: inline-block;
+          opacity: 1;
+          -webkit-animation: launch-logo-text-out .4s ease 5.25s forwards !important;
+          animation: launch-logo-text-out .4s ease 5.25s forwards !important;
+          -webkit-animation-fill-mode: both;
+          animation-fill-mode: both;
+          will-change: opacity, visibility;
         }
         @keyframes launch-logo-text-out {
           to { opacity:0; visibility:hidden; }
@@ -813,8 +817,8 @@ export default function Home() {
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
           <div className="launch-logo">
-            <span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
-            <span className="launch-logo-prime"> prime</span>
+            <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
+            <span className="launch-logo-prime"> prime</span></span>
           </div>
         </div>
       )}
