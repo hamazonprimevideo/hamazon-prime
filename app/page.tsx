@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 5620);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 5970);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.72s ease 4.9s forwards;
+          animation: launch-splash-exit 0.72s ease 5.25s forwards;
         }
         .launch-splash::before {
           content: ""; position: absolute; inset: -20%; z-index: 0;
@@ -690,14 +690,14 @@ export default function Home() {
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
           opacity: 0; transform: scale(.88);
           text-shadow: 0 0 7px rgba(255,255,255,.95), 0 0 20px rgba(255,190,65,.95), 0 0 48px rgba(255,145,0,.65);
-          animation: launch-logo-reveal 1.05s cubic-bezier(.16,.84,.26,1) 1.05s forwards, launch-logo-flicker .72s steps(2,end) 1.45s 2;
+          animation: launch-logo-reveal 1.05s cubic-bezier(.16,.84,.26,1) 1.05s forwards, launch-logo-flicker .9s steps(2,end) 1.45s 2 forwards;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         .launch-lightning {
           position: absolute; z-index: 2; top: -20%; left: 50%;
           width: min(35vw,290px); height: 88%; opacity: 0; transform: translateX(-50%);
-          clip-path: polygon(46% 0,60% 0,53% 19%,70% 19%,49% 39%,67% 39%,28% 100%,41% 52%,22% 52%,43% 30%,30% 30%);
+          clip-path: polygon(44% 0,59% 0,53% 16%,69% 16%,57% 29%,76% 29%,51% 46%,65% 46%,27% 100%,41% 55%,20% 55%,39% 36%,25% 36%,43% 21%,34% 21%);
           background: linear-gradient(180deg,#fffef0 0%,#fff2a6 20%,#ffc533 52%,#ff8a00 78%,rgba(255,119,0,0) 100%);
           filter: drop-shadow(0 0 5px #fff2a6) drop-shadow(0 0 14px #ffc533) drop-shadow(0 0 34px #ff8a00);
           animation: launch-bolt-strike .9s cubic-bezier(.12,.7,.2,1) .32s both;
@@ -707,8 +707,16 @@ export default function Home() {
           background: linear-gradient(180deg,#fffbdc,#ffd34e 55%,#ff8b00);
           filter: drop-shadow(0 0 12px #ffc533);
         }
-        .launch-lightning::before { clip-path: polygon(49% 24%,64% 25%,30% 54%,43% 39%,25% 40%); }
-        .launch-lightning::after { clip-path: polygon(52% 40%,78% 41%,58% 57%,71% 57%,37% 82%,51% 60%,39% 60%); }
+        .launch-lightning::before { clip-path: polygon(49% 19%,62% 20%,33% 47%,45% 34%,25% 35%); }
+        .launch-lightning::after { clip-path: polygon(54% 38%,82% 39%,61% 56%,75% 56%,35% 88%,52% 61%,39% 61%); }
+        .launch-lightning-three {
+          z-index: 1; top: -12%; left: 34%; width: min(27vw,220px); height: 70%;
+          transform: translateX(-50%) rotate(-19deg) scaleX(-1); opacity: 0;
+          clip-path: polygon(48% 0,59% 0,52% 24%,69% 24%,44% 52%,57% 52%,24% 100%,39% 60%,20% 60%,43% 36%,31% 36%);
+          background: linear-gradient(180deg,#fffbdc 0%,#ffd34e 48%,#ff8a00 100%);
+          filter: drop-shadow(0 0 7px #ffe58a) drop-shadow(0 0 20px #ffad18);
+          animation: launch-bolt-strike .78s cubic-bezier(.12,.7,.2,1) .48s both;
+        }
         .launch-lightning-two {
           z-index: 1; width: min(58vw,470px); height: 82%;
           transform: translateX(-50%) rotate(13deg) scaleX(-1); opacity: 0;
@@ -819,6 +827,7 @@ export default function Home() {
         <div className="launch-splash" aria-label="hamazon prime">
           <div className="launch-lightning launch-lightning-one" />
           <div className="launch-lightning launch-lightning-two" />
+          <div className="launch-lightning launch-lightning-three" />
           <div className="launch-flash" />
           <div className="launch-logo">
             <span className="launch-logo-main">hamazon</span>
