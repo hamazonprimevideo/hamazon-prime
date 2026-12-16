@@ -679,48 +679,55 @@ export default function Home() {
           font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
           font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
           opacity: 0; transform: translate3d(0,0,0) scale(.9);
-          transform-origin: center center;
-          text-shadow: none;
-          will-change: transform, opacity;
-          animation: launch-logo-cinematic 5.4s cubic-bezier(.42,0,.18,1) 2s both;
+          transform-origin: 45% 50%;
+          text-shadow: 0 0 18px rgba(255,255,255,.22), 0 0 34px rgba(242,189,85,.18);
+          will-change: transform, opacity, filter;
+          animation: launch-logo-cinematic 5.4s cubic-bezier(.65,0,.35,1) 2s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
-          left: 50%; top: 50%; border-radius: 50%;
-          transform: translate(-50%,-50%) scale(.35);
+          left: 45%; top: 50%; border-radius: 50%;
+          transform: translate(-50%,-50%) scale(.15);
           opacity: 0; will-change: transform, opacity;
         }
         .launch-logo::before {
-          width: 190%; height: 360%;
-          background: radial-gradient(ellipse, rgba(255,255,255,.95) 0%, rgba(255,224,153,.58) 18%, rgba(242,189,85,.28) 38%, rgba(242,189,85,0) 72%);
-          filter: blur(18px);
-          animation: launch-light-bloom 3.1s cubic-bezier(.22,.61,.36,1) 4.25s both;
+          width: 260%; height: 520%;
+          background: radial-gradient(ellipse, rgba(255,255,255,1) 0%, rgba(255,239,197,.9) 10%, rgba(242,189,85,.62) 27%, rgba(242,189,85,.22) 48%, rgba(242,189,85,0) 72%);
+          filter: blur(22px);
+          animation: launch-light-bloom 3.8s cubic-bezier(.22,.61,.36,1) 4.0s both;
         }
         .launch-logo::after {
-          width: 240%; height: 460%;
-          background: radial-gradient(ellipse, rgba(255,255,255,.7) 0%, rgba(242,189,85,.32) 24%, rgba(242,189,85,0) 68%);
-          filter: blur(30px);
-          animation: launch-light-halo 3.1s cubic-bezier(.22,.61,.36,1) 4.25s both;
+          width: 340%; height: 680%;
+          background: radial-gradient(ellipse, rgba(255,255,255,.88) 0%, rgba(242,189,85,.55) 20%, rgba(242,189,85,.2) 42%, rgba(242,189,85,0) 70%);
+          filter: blur(38px);
+          animation: launch-light-halo 3.8s cubic-bezier(.22,.61,.36,1) 4.0s both;
         }
         .launch-logo-main { color: #fff; }
+        .launch-logo-target {
+          display: inline-block; position: relative;
+          color: #fff;
+          text-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 28px rgba(255,224,153,.9), 0 0 55px rgba(242,189,85,.75);
+        }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
-          0% { opacity:0; transform:translate3d(0,0,0) scale(.96); }
-          18% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          40% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          100% { opacity:0; transform:translate3d(0,0,0) scale(16); }
+          0% { opacity:0; transform:translate3d(0,0,0) scale(.96); filter:brightness(1); }
+          18% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
+          40% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
+          74% { opacity:1; transform:translate3d(0,0,0) scale(4.8); filter:brightness(1.65); }
+          90% { opacity:.72; transform:translate3d(0,0,0) scale(10); filter:brightness(2.1); }
+          100% { opacity:0; transform:translate3d(0,0,0) scale(18); filter:brightness(2.5); }
         }
         @keyframes launch-light-bloom {
-          0% { opacity:0; transform:translate(-50%,-50%) scale(.35); }
-          25% { opacity:.9; transform:translate(-50%,-50%) scale(.8); }
-          70% { opacity:.72; transform:translate(-50%,-50%) scale(2.1); }
-          100% { opacity:0; transform:translate(-50%,-50%) scale(4.2); }
+          0% { opacity:0; transform:translate(-50%,-50%) scale(.15); }
+          22% { opacity:1; transform:translate(-50%,-50%) scale(.75); }
+          68% { opacity:.95; transform:translate(-50%,-50%) scale(2.5); }
+          100% { opacity:0; transform:translate(-50%,-50%) scale(6.2); }
         }
         @keyframes launch-light-halo {
-          0% { opacity:0; transform:translate(-50%,-50%) scale(.25); }
-          30% { opacity:.72; transform:translate(-50%,-50%) scale(.75); }
-          75% { opacity:.42; transform:translate(-50%,-50%) scale(2.8); }
-          100% { opacity:0; transform:translate(-50%,-50%) scale(5); }
+          0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
+          28% { opacity:.9; transform:translate(-50%,-50%) scale(.8); }
+          76% { opacity:.72; transform:translate(-50%,-50%) scale(3.4); }
+          100% { opacity:0; transform:translate(-50%,-50%) scale(7.5); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
         @media (prefers-reduced-motion: reduce) {
@@ -792,7 +799,7 @@ export default function Home() {
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
           <div className="launch-logo">
-            <span className="launch-logo-main">hamazon</span>
+            <span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
             <span className="launch-logo-prime"> prime</span>
           </div>
         </div>
