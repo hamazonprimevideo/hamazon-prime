@@ -68,7 +68,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 4920);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8000);
     return () => window.clearTimeout(timer);
   }, []);
 
@@ -672,7 +672,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.72s ease 4.2s forwards;
+          animation: launch-splash-exit 0.7s ease 7.3s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -682,7 +682,7 @@ export default function Home() {
           transform-origin: center center;
           text-shadow: none;
           will-change: transform, opacity;
-          animation: launch-logo-cinematic 3.7s cubic-bezier(.16,.78,.18,1) .25s both;
+          animation: launch-logo-cinematic 5.4s linear 2s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
@@ -694,27 +694,25 @@ export default function Home() {
           width: 190%; height: 360%;
           background: radial-gradient(ellipse, rgba(255,255,255,.95) 0%, rgba(255,224,153,.58) 18%, rgba(242,189,85,.28) 38%, rgba(242,189,85,0) 72%);
           filter: blur(18px);
-          animation: launch-light-bloom 2.15s cubic-bezier(.16,.78,.18,1) 2.35s both;
+          animation: launch-light-bloom 3.1s cubic-bezier(.22,.61,.36,1) 4.25s both;
         }
         .launch-logo::after {
           width: 240%; height: 460%;
           background: radial-gradient(ellipse, rgba(255,255,255,.7) 0%, rgba(242,189,85,.32) 24%, rgba(242,189,85,0) 68%);
           filter: blur(30px);
-          animation: launch-light-halo 2.15s cubic-bezier(.16,.78,.18,1) 2.35s both;
+          animation: launch-light-halo 3.1s cubic-bezier(.22,.61,.36,1) 4.25s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
-          0% { opacity:0; transform:translate3d(0,0,0) scale(.9); }
-          8% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          13% { opacity:.2; transform:translate3d(0,0,0) scale(1); }
+          0% { opacity:0; transform:translate3d(0,0,0) scale(.96); }
           18% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          23% { opacity:.45; transform:translate3d(0,0,0) scale(1); }
-          28% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          56% { opacity:1; transform:translate3d(0,0,0) scale(1); }
-          70% { opacity:1; transform:translate3d(0,0,0) scale(2.6); }
-          84% { opacity:.96; transform:translate3d(0,0,0) scale(6.5); }
-          100% { opacity:0; transform:translate3d(0,0,0) scale(15); }
+          40% { opacity:1; transform:translate3d(0,0,0) scale(1); }
+          52% { opacity:1; transform:translate3d(0,0,0) scale(1.35); }
+          66% { opacity:1; transform:translate3d(0,0,0) scale(2.8); }
+          80% { opacity:.96; transform:translate3d(0,0,0) scale(6.5); }
+          91% { opacity:.55; transform:translate3d(0,0,0) scale(11); }
+          100% { opacity:0; transform:translate3d(0,0,0) scale(16); }
         }
         @keyframes launch-light-bloom {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.35); }
