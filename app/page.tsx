@@ -204,9 +204,9 @@ export default function Home() {
   const publishedGenreGroups = useMemo(() => {
     const groups = new Map<string, Video[]>();
     sortedFilteredVideos.forEach((video) => {
-      const genre = video.genre?.trim() || "その他";
-      if (!groups.has(genre)) groups.set(genre, []);
-      groups.get(genre)!.push(video);
+      const type = video.content_type?.trim() || "その他";
+      if (!groups.has(type)) groups.set(type, []);
+      groups.get(type)!.push(video);
     });
     return Array.from(groups.entries());
   }, [sortedFilteredVideos]);
@@ -214,9 +214,9 @@ export default function Home() {
   const upcomingGenreGroups = useMemo(() => {
     const groups = new Map<string, Video[]>();
     filteredUpcomingVideos.forEach((video) => {
-      const genre = video.genre?.trim() || "その他";
-      if (!groups.has(genre)) groups.set(genre, []);
-      groups.get(genre)!.push(video);
+      const type = video.content_type?.trim() || "その他";
+      if (!groups.has(type)) groups.set(type, []);
+      groups.get(type)!.push(video);
     });
     return Array.from(groups.entries());
   }, [filteredUpcomingVideos]);
