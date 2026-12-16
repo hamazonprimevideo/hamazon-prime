@@ -48,6 +48,7 @@ export default function Home() {
   const [userId, setUserId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [selectedSort, setSelectedSort] = useState("newest");
+  const [selectedGenre, setSelectedGenre] = useState("すべて");
   const [selectedAvailability, setSelectedAvailability] = useState<"published" | "upcoming">("published");
   const [loading, setLoading] = useState(true);
   const [reviewStats, setReviewStats] = useState<Record<string, ReviewStat>>({});
@@ -160,9 +161,10 @@ export default function Home() {
         video.title.toLowerCase().includes(search.toLowerCase()) ||
         (video.description || "").toLowerCase().includes(search.toLowerCase());
 
-      return matchesSearch;
+      const matchesGenre = selectedGenre === "すべて" || video.genre === selectedGenre;
+      return matchesSearch && matchesGenre;
     });
-  }, [videos, search]);
+  }, [videos, search, selectedGenre]);
 
   const sortedFilteredVideos = useMemo(() => {
     const sorted = [...filteredVideos];
@@ -197,9 +199,15 @@ export default function Home() {
       const matchesSearch =
         video.title.toLowerCase().includes(search.toLowerCase()) ||
         (video.description || "").toLowerCase().includes(search.toLowerCase());
-      return matchesSearch;
+      const matchesGenre = selectedGenre === "すべて" || video.genre === selectedGenre;
+      return matchesSearch && matchesGenre;
     });
-  }, [upcomingVideos, search]);
+  }, [upcomingVideos, search, selectedGenre]);
+
+  const genreOptions = useMemo(() => {
+    const values = [...videos, ...upcomingVideos].map((video) => video.genre?.trim()).filter((genre): genre is string => Boolean(genre));
+    return ["すべて", ...Array.from(new Set(values))];
+  }, [videos, upcomingVideos]);
 
   const publishedGenreGroups = useMemo(() => {
     const groups = new Map<string, Video[]>();
@@ -1059,6 +1067,15 @@ export default function Home() {
             <button key={tab.value} type="button" onClick={() => setSelectedAvailability(tab.value)} aria-pressed={selectedAvailability === tab.value}
               style={{ padding: "11px 24px", borderRadius: 5, border: selectedAvailability === tab.value ? `1px solid ${gold}` : "1px solid #444444", background: selectedAvailability === tab.value ? gold : "#151515", color: selectedAvailability === tab.value ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 14, fontWeight: 700 }}>
               {tab.label}
+            </button>
+          ))}
+        </div>
+
+        <div style={{ display: "flex", gap: 9, overflowX: "auto", paddingBottom: 8, marginBottom: 18, WebkitOverflowScrolling: "touch" }}>
+          {genreOptions.map((genre) => (
+            <button key={genre} type="button" onClick={() => setSelectedGenre(genre)} aria-pressed={selectedGenre === genre}
+              style={{ flex: "0 0 auto", padding: "9px 17px", borderRadius: 22, border: selectedGenre === genre ? `1px solid ${gold}` : "1px solid #444444", background: selectedGenre === genre ? gold : "#171717", color: selectedGenre === genre ? "#080808" : "#cccccc", cursor: "pointer", fontSize: 13, fontWeight: selectedGenre === genre ? 700 : 500, whiteSpace: "nowrap" }}>
+              {genre}
             </button>
           ))}
         </div>
