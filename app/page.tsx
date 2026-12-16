@@ -483,17 +483,19 @@ export default function Home() {
             {isNew && (
               <div style={{
                 position: "absolute",
-                left: 0,
-                right: 0,
+                left: "50%",
+                transform: "translateX(-50%)",
                 bottom: 10,
-                padding: "8px 5px",
-                background: "transparent",
+                display: "inline-block",
+                padding: "6px 14px",
+                background: "rgba(0,0,0,0.78)",
                 color: "#D6AD55",
                 fontSize: 13,
                 fontWeight: 800,
                 textAlign: "center",
                 letterSpacing: 2,
-                textShadow: "0 1px 2px rgba(0,0,0,0.9)",
+                borderRadius: 3,
+                whiteSpace: "nowrap",
               }}>
                 新着
               </div>
@@ -583,7 +585,7 @@ export default function Home() {
             ) : (
               <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: gold, fontSize: 17, padding: 12, textAlign: "center" }}>{video.title}</div>
             )}
-            <div style={{ position: "absolute", left: 0, right: 0, bottom: "8px", padding: "10px 5px", background: "transparent", color: "#C99532", fontSize: 12, fontWeight: 800, textAlign: "center", letterSpacing: 1, textShadow: "0 1px 2px rgba(0,0,0,0.85)", borderTop: "1px solid rgba(214,173,85,0.75)" }}>
+            <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", bottom: "8px", display: "inline-block", padding: "6px 12px", background: "rgba(0,0,0,0.78)", color: "#C99532", fontSize: 12, fontWeight: 800, textAlign: "center", letterSpacing: 1, textShadow: "0 1px 2px rgba(0,0,0,0.85)", borderRadius: 3, whiteSpace: "nowrap" }}>
               まもなく配信開始
             </div>
           </div>
