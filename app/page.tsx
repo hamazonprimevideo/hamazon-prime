@@ -1181,7 +1181,7 @@ export default function Home() {
             </div>
           )
         )}
-      </section>
+
 
       {weeklyRanking.length > 0 && (
         <section style={{ padding: "38px 5% 10px" }}>
@@ -1201,6 +1201,8 @@ export default function Home() {
           </div>
         </section>
       )}
+      </section>
+
       <footer style={{
         borderTop: "1px solid #292929",
         padding: "28px 5%",
