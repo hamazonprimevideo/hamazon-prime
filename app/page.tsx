@@ -711,7 +711,7 @@ export default function Home() {
           display: inline-block; position: relative; z-index: 1;
           color: #fff;
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow-fade 1s ease-out 3.95s both;
+          animation: launch-o-glow-fade 1s ease-out 4s both;
         }
         .launch-logo-target::before {
           content: ""; position: absolute; z-index: -1;
@@ -726,7 +726,7 @@ export default function Home() {
             rgba(242,189,85,.06) 66%,
             rgba(242,189,85,0) 82%);
           opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-fade 1s ease-out 3.95s both;
+          animation: launch-o-light-fade 1s ease-out 4s both;
         }
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-arrow {
