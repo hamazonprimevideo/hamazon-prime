@@ -3,7 +3,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import WatchTracker from "./WatchTracker";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 
 type Video = {
@@ -14,6 +14,7 @@ type Video = {
   content_type: string | null;
   poster_url: string | null;
   video_url: string | null;
+  trailer_url: string | null;
   hero_url: string | null;
   detail_image_url: string | null;
   detail_image_url_2: string | null;
@@ -102,6 +103,8 @@ function StarDisplay({ rating }: { rating: number }) {
 function WatchPageContent() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const trailerMode = searchParams.get("trailer") === "1";
   const id = params.id as string;
 
   const [video, setVideo] = useState<Video | null>(null);
@@ -177,6 +180,7 @@ function WatchPageContent() {
       }
 
       setVideo(data as Video);
+      if (trailerMode) setShowPlayer(true);
       setLoading(false);
 
       const { data: reviewData, error: reviewError } =
@@ -216,7 +220,7 @@ function WatchPageContent() {
     return () => {
       cancelled = true;
     };
-  }, [id, router]);
+  }, [id, router, trailerMode]);
 
   async function submitReview() {
     setReviewMessage("");
@@ -359,9 +363,9 @@ function WatchPageContent() {
     );
   }
 
-  const youtubeId = video.video_url
-    ? getYouTubeId(video.video_url)
-    : null;
+  const youtubeId = getYouTubeId(
+    trailerMode ? (video.trailer_url || "") : (video.video_url || "")
+  );
 
   const ownReview = reviews.find(
     (review) => review.user_id === userId
@@ -435,7 +439,10 @@ function WatchPageContent() {
                   <p style={{ color: "#D6AD55", fontSize: "clamp(10px, 1.5vw, 14px)", margin: "0 0 10px" }}>{[video.content_type, video.genre].filter(Boolean).join(" ｜ ") || "hamazon prime ORIGINAL"}{video.duration_seconds ? ` ｜ ${Math.floor(video.duration_seconds / 60)}分` : ""}</p>
                   <h1 style={{ fontSize: "clamp(22px, 4vw, 48px)", lineHeight: 1.2, margin: "0 0 18px", overflowWrap: "anywhere" }}>{video.title}</h1>
                   {video.published ? (
-                    <button type="button" onClick={() => setShowPlayer(true)} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%)", color: "#17110A", border: "1px solid rgba(255,235,180,0.8)", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 800, letterSpacing: "0.04em", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45)" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />視聴する</button>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+                      <button type="button" onClick={() => { router.replace(`/watch/${video.id}`); setShowPlayer(true); }} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 30px)", background: "linear-gradient(135deg, #F5D98F 0%, #D6AD55 52%, #B9822D 100%)", color: "#17110A", border: "1px solid rgba(255,235,180,0.8)", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 16px)", fontWeight: 800, letterSpacing: "0.04em", cursor: "pointer", boxShadow: "0 4px 16px rgba(0,0,0,0.38), inset 0 1px 0 rgba(255,255,255,0.45)" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />視聴する</button>
+                      {video.trailer_url && <button type="button" onClick={() => { router.replace(`/watch/${video.id}?trailer=1`); setShowPlayer(true); }} style={{ width: "fit-content", padding: "clamp(9px, 1.5vw, 14px) clamp(12px, 2.5vw, 22px)", background: "rgba(12,12,12,0.82)", color: "#fff", border: "1px solid #aaa", borderRadius: 7, fontSize: "clamp(11px, 1.4vw, 15px)", fontWeight: 700, cursor: "pointer" }}><span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "6px solid transparent", borderBottom: "6px solid transparent", borderLeft: "9px solid #fff", marginRight: 8, verticalAlign: "middle" }} />予告編を再生</button>}
+                    </div>
                   ) : (
                     <p style={{ display: "inline-block", margin: 0, padding: "10px 15px", borderRadius: 6, background: "rgba(0,0,0,0.68)", border: "1px solid rgba(214,173,85,0.55)", color: "#D6AD55", fontSize: 13, fontWeight: 700 }}>
                       {video.release_date ? `配信開始：${new Date(video.release_date).toLocaleDateString("ja-JP")}` : "まもなく配信開始"}
@@ -465,7 +472,7 @@ function WatchPageContent() {
             ) : null}
           </>
         ) : (
-          <><button type="button" onClick={() => setShowPlayer(false)} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333" }}>{youtubeId ? <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} /> : <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}</h1></>
+          <><button type="button" onClick={() => { setShowPlayer(false); if (trailerMode) router.replace(`/watch/${video.id}`); }} style={{ marginBottom: 14, padding: "9px 16px", background: "#191919", color: "#D6AD55", border: "1px solid #555", borderRadius: 5, cursor: "pointer" }}>← 作品詳細に戻る</button><div style={{ width: "100%", background: "#000", borderRadius: 8, overflow: "hidden", border: "1px solid #333", aspectRatio: "16 / 9" }}>{youtubeId ? (trailerMode ? <iframe title={video.title + " 予告編"} src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0`} allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen style={{ display: "block", width: "100%", height: "100%", minHeight: 260, border: 0 }} /> : <WatchTracker databaseVideoId={video.id} youtubeVideoId={youtubeId} userId={userId} />) : <div style={{ minHeight: 260, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, textAlign: "center", color: "#aaa" }}>{trailerMode ? "予告編URLが登録されていません。" : "この作品には有効なYouTube動画URLが登録されていません。管理画面からYouTube URLを登録してください。"}</div>}</div><h1 style={{ fontSize: 26, marginTop: 20 }}>{video.title}{trailerMode ? "｜予告編" : ""}</h1></>
         )}
 
         {/* レビュー */}
