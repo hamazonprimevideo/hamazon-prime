@@ -704,14 +704,14 @@ export default function Home() {
           transform-origin: 45% 50%;
           text-shadow: 0 0 18px rgba(255,255,255,.22), 0 0 34px rgba(242,189,85,.18);
           will-change: transform, opacity, filter; isolation: isolate;
-          animation: launch-logo-form 1.15s cubic-bezier(.2,.7,.2,1) 2.55s both;
+          animation: launch-logo-form 1.15s cubic-bezier(.2,.7,.2,1) 2.85s both;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
           display: inline-block; position: relative; z-index: 1;
           color: #fff;
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow-fade 1.25s ease-out 3.35s both;
+          animation: launch-o-glow-fade 1s ease-out 3.95s both;
         }
         .launch-logo-target::before {
           content: ""; position: absolute; z-index: -1;
@@ -726,7 +726,7 @@ export default function Home() {
             rgba(242,189,85,.06) 66%,
             rgba(242,189,85,0) 82%);
           opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-fade 1.25s ease-out 3.35s both;
+          animation: launch-o-light-fade 1s ease-out 3.95s both;
         }
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-arrow {
@@ -748,11 +748,11 @@ export default function Home() {
         .launch-logo-arrow-rotate {
           transform-box: fill-box; transform-origin: center;
           transform: rotate(0deg);
-          animation: launch-arrow-rotate .8s cubic-bezier(.65,0,.25,1) 4.85s forwards;
+          animation: launch-arrow-rotate .8s cubic-bezier(.65,0,.25,1) 5.05s forwards;
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-tip .48s cubic-bezier(.35,.05,.2,1) 5.68s forwards;
+          animation: launch-arrow-tip .48s cubic-bezier(.35,.05,.2,1) 5.9s forwards;
         }
         @keyframes launch-orb-rise {
           0% { opacity:0; transform:translate(-50%,185px) scale(.42); }
@@ -792,7 +792,7 @@ export default function Home() {
             animation: launch-splash-exit .55s cubic-bezier(.4,0,.2,1) 8.15s forwards !important;
           }
           .launch-logo {
-            -webkit-animation: launch-logo-form 1.15s cubic-bezier(.2,.7,.2,1) 2.55s both !important;
+            -webkit-animation: launch-logo-form 1.15s cubic-bezier(.2,.7,.2,1) 2.85s both !important;
             animation: launch-logo-form 1.15s cubic-bezier(.2,.7,.2,1) 2.55s both !important;
           }
           .featured-hero {
@@ -857,7 +857,7 @@ export default function Home() {
               <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
               <span className="launch-logo-prime"> prime</span></span>
             )}
-            <svg className="launch-logo-arrow" viewBox="0 0 420 80" aria-hidden="true">
+            <svg className="launch-logo-arrow" viewBox="0 0 404 80" aria-hidden="true">
               <g className="launch-logo-arrow-rotate">
                 <path className="launch-logo-arrow-line" d="M 12 68 C 112 6, 292 6, 392 68" />
               </g>
