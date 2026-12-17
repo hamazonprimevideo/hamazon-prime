@@ -726,7 +726,7 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 30px rgba(255,255,255,.9), 0 0 76px rgba(255,224,153,.82), 0 0 145px rgba(242,189,85,.62); }
+          to { text-shadow: 0 0 50px rgba(255,255,255,.9), 0 0 125px rgba(255,224,153,.82), 0 0 240px rgba(242,189,85,.62); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
