@@ -69,8 +69,8 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 4400);
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 6750);
+    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 4150);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 4850);
     return () => {
       window.clearTimeout(textTimer);
       window.clearTimeout(timer);
@@ -677,7 +677,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 6.15s forwards;
+          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 4.3s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -687,7 +687,7 @@ export default function Home() {
           transform-origin: 45% 50%;
           text-shadow: 0 0 18px rgba(255,255,255,.22), 0 0 34px rgba(242,189,85,.18);
           will-change: transform, opacity, filter;
-          animation: launch-logo-cinematic 3.2s ease-out 1s both;
+          animation: launch-logo-cinematic 2.8s ease-out 0.8s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
@@ -695,24 +695,16 @@ export default function Home() {
           transform: translate(-50%,-50%) scale(.15);
           opacity: 0; will-change: transform, opacity;
         }
-        .launch-logo::before {
-          width: 18vmax; height: 18vmax;
-          background: radial-gradient(circle, transparent 40%, rgba(255,255,255,.98) 46%, rgba(255,232,177,.96) 50%, rgba(214,173,85,.72) 55%, rgba(214,173,85,0) 68%);
-          filter: blur(2px);
-          animation: launch-light-ring 2s cubic-bezier(.18,.72,.18,1) 4.15s both;
-        }
-        .launch-logo::after {
-          width: 18vmax; height: 18vmax;
-          background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,248,226,.98) 36%, rgba(255,231,177,.9) 62%, rgba(214,173,85,.72) 82%, rgba(214,173,85,0) 100%);
-          filter: blur(12px);
-          animation: launch-light-fill 2s cubic-bezier(.18,.72,.18,1) 4.15s both;
+        .launch-logo::before, .launch-logo::after {
+          display: none !important;
+          animation: none !important;
         }
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
           display: inline-block; position: relative;
           color: #fff;
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow 1.15s ease 3s forwards;
+          animation: launch-o-glow 1.25s ease 2.8s forwards;
         }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
@@ -723,8 +715,8 @@ export default function Home() {
         .launch-logo-letters {
           display: inline-block;
           opacity: 1;
-          -webkit-animation: launch-logo-text-out .25s ease 4.15s forwards !important;
-          animation: launch-logo-text-out .25s ease 4.15s forwards !important;
+          -webkit-animation: launch-logo-text-out .2s ease 4.05s forwards !important;
+          animation: launch-logo-text-out .2s ease 4.05s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
           will-change: opacity, visibility;
@@ -733,7 +725,7 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 12px rgba(255,255,255,.98), 0 0 28px rgba(255,224,153,.95), 0 0 58px rgba(242,189,85,.85); }
+          to { text-shadow: 0 0 16px rgba(255,255,255,.88), 0 0 38px rgba(255,224,153,.78), 0 0 72px rgba(242,189,85,.58); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
@@ -756,24 +748,17 @@ export default function Home() {
 
         @media (max-width: 600px) {
           .launch-splash {
-            -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 6.15s forwards !important;
-            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 6.15s forwards !important;
+            -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 4.3s forwards !important;
+            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 4.3s forwards !important;
           }
           .launch-logo {
-            -webkit-animation: launch-logo-cinematic 3.2s ease-out 1s both !important;
-            animation: launch-logo-cinematic 3.2s ease-out 1s both !important;
+            -webkit-animation: launch-logo-cinematic 2.8s ease-out 0.8s both !important;
+            animation: launch-logo-cinematic 2.8s ease-out 0.8s both !important;
           }
-          .launch-logo::before {
-            -webkit-animation: launch-light-ring 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-            animation: launch-light-ring 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-          }
-          .launch-logo::after {
-            -webkit-animation: launch-light-fill 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-            animation: launch-light-fill 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-          }
+          .launch-logo::before, .launch-logo::after { display: none !important; animation: none !important; }
           .launch-logo-letters {
-            -webkit-animation: launch-logo-text-out .25s ease 4.15s forwards !important;
-            animation: launch-logo-text-out .25s ease 4.15s forwards !important;
+            -webkit-animation: launch-logo-text-out .2s ease 4.05s forwards !important;
+            animation: launch-logo-text-out .2s ease 4.05s forwards !important;
           }
           .featured-hero {
             min-height: 420px !important;
