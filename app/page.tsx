@@ -682,13 +682,27 @@ export default function Home() {
         }
         .launch-sun {
           position: absolute; z-index: 2; left: 50%; top: 50%;
-          width: clamp(120px, 22vw, 220px); aspect-ratio: 1;
+          width: clamp(28px, 5.8vw, 56px); aspect-ratio: 1;
           border-radius: 50%;
-          background: radial-gradient(circle, #fffef2 0%, #fff2c4 13%, #ffd978 34%, #f2bd55 57%, rgba(242,189,85,.32) 72%, rgba(242,189,85,0) 100%);
-          box-shadow: 0 0 45px 18px rgba(255,224,153,.55), 0 0 130px 55px rgba(242,189,85,.32), 0 0 260px 100px rgba(242,189,85,.13);
+          background: radial-gradient(circle at 36% 30%, #fffef0 0%, #ffe8a3 17%, #f2bd55 48%, #a96b1e 76%, #42270d 100%);
+          border: 1px solid rgba(255,244,205,.9);
+          box-shadow: 0 0 12px 3px rgba(255,232,163,.85), 0 0 38px 12px rgba(242,189,85,.52), 0 0 105px 34px rgba(242,189,85,.22);
           opacity: 0; transform: translate(-50%, 55vh) scale(.25);
           animation: launch-sunrise 3.8s cubic-bezier(.2,.65,.25,1) .25s both;
           will-change: transform, opacity, filter;
+        }
+        .launch-sun::before {
+          content: ""; position: absolute; inset: -38%;
+          border-radius: 50%;
+          background: repeating-conic-gradient(from 0deg, rgba(255,224,153,.72) 0deg 1.2deg, transparent 1.2deg 15deg);
+          -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 53% 58%, transparent 65%);
+          mask: radial-gradient(circle, transparent 0 48%, #000 53% 58%, transparent 65%);
+          filter: drop-shadow(0 0 5px rgba(242,189,85,.8));
+        }
+        .launch-sun::after {
+          content: ""; position: absolute; inset: -16%;
+          border: 1px solid rgba(255,229,169,.55); border-radius: 50%;
+          box-shadow: 0 0 16px rgba(242,189,85,.45);
         }
         @keyframes launch-sunrise {
           0% { opacity: 0; transform: translate(-50%, 55vh) scale(.25); filter: brightness(.7); }
@@ -720,23 +734,8 @@ export default function Home() {
         .launch-logo-target {
           display: inline-block; position: relative; z-index: 1;
           color: #fff;
-          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow 1.4s ease-out 4.05s both;
-        }
-        .launch-logo-target::before {
-          content: ""; position: absolute; z-index: -1;
-          left: 50%; top: 50%; width: 180vmax; height: 180vmax;
-          border-radius: 50%; pointer-events: none;
-          background: radial-gradient(circle,
-            rgba(255,255,245,.68) 0%,
-            rgba(255,246,220,.49) 2%,
-            rgba(255,224,153,.35) 12%,
-            rgba(242,189,85,.23) 30%,
-            rgba(242,189,85,.13) 48%,
-            rgba(242,189,85,.055) 66%,
-            rgba(242,189,85,0) 82%);
-          opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-area 1.4s cubic-bezier(.16,.7,.2,1) 4.05s forwards;
+          text-shadow: none;
+          animation: none;
         }
         @keyframes launch-o-light-area {
           0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
