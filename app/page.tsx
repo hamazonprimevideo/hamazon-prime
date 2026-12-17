@@ -724,7 +724,7 @@ export default function Home() {
           display: inline-block;
           opacity: 1;
           -webkit-animation: launch-logo-text-out .25s ease 4.15s forwards !important;
-          animation: launch-logo-text-out .25s ease 4.25s forwards !important;
+          animation: launch-logo-text-out .25s ease 4.15s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
           will-change: opacity, visibility;
