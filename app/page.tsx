@@ -709,7 +709,7 @@ export default function Home() {
         }
         .launch-logo-target::before {
           content: ""; position: absolute; z-index: -1;
-          left: 50%; top: 50%; width: 180vmax; height: 180vmax;
+          left: 50%; top: 50%; width: 220vmax; height: 220vmax;
           border-radius: 50%; pointer-events: none;
           background: radial-gradient(circle,
             rgba(255,255,245,.70) 0%,
@@ -725,7 +725,7 @@ export default function Home() {
         @keyframes launch-o-light-area {
           0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
           12% { opacity: 1; transform: translate(-50%,-50%) scale(.16); }
-          100% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); }
+          100% { opacity: 1; transform: translate(-50%,-50%) scale(1.38); }
         }
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-arrow {
