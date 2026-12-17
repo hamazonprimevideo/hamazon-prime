@@ -692,7 +692,7 @@ export default function Home() {
           color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
           animation: launch-o-rise 1.45s cubic-bezier(.2,.72,.22,1) 1.85s forwards,
-                     launch-o-glow 1.45s ease-out 1.85s forwards;
+                     launch-o-glow 5.95s ease-out 1.85s forwards;
           will-change: opacity, transform, text-shadow;
         }
         .launch-logo-target::before {
@@ -730,17 +730,17 @@ export default function Home() {
           to { opacity: 1; }
         }
         .launch-logo-arrow {
-          position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
+          position: absolute; left: 7%; bottom: -2px; width: 86%; height: 38px;
           overflow: visible; pointer-events: none;
           transform: rotate(180deg); transform-origin: 50% 50%;
           animation: launch-arc-turn .85s cubic-bezier(.2,.72,.2,1) 5.55s forwards;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 10;
+          fill: none; stroke: #F2BD55; stroke-width: 8.5;
           stroke-linecap: round; stroke-linejoin: round;
-          filter: drop-shadow(0 0 4px rgba(255,226,160,.95))
-                  drop-shadow(0 0 12px rgba(242,189,85,.9))
-                  drop-shadow(0 0 22px rgba(242,189,85,.55));
+          filter: drop-shadow(0 0 3px rgba(255,239,194,.98))
+                  drop-shadow(0 0 10px rgba(242,189,85,.95))
+                  drop-shadow(0 0 24px rgba(242,189,85,.62));
         }
         .launch-logo-arrow-line {
           stroke-dasharray: none; stroke-dashoffset: 0;
@@ -752,7 +752,7 @@ export default function Home() {
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .5s cubic-bezier(.55,.05,.25,1) 6.95s forwards;
+          animation: launch-arrow-draw .6s cubic-bezier(.2,.75,.2,1) 6.85s forwards;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-arc-turn {
@@ -760,7 +760,8 @@ export default function Home() {
         }
         @keyframes launch-o-glow {
           0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
-          45% { text-shadow: 0 0 100px rgba(255,255,255,.92), 0 0 260px rgba(255,224,153,.92), 0 0 520px rgba(242,189,85,.90); }
+          22% { text-shadow: 0 0 100px rgba(255,255,255,.98), 0 0 260px rgba(255,224,153,.96), 0 0 520px rgba(242,189,85,.94); }
+          90% { text-shadow: 0 0 100px rgba(255,255,255,.98), 0 0 260px rgba(255,224,153,.96), 0 0 520px rgba(242,189,85,.94); }
           100% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
@@ -833,9 +834,9 @@ export default function Home() {
             {showLaunchSplashText && (
               <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
             )}
-            <svg className="launch-logo-arrow" viewBox="0 0 420 42" aria-hidden="true">
-              <path className="launch-logo-arrow-line" d="M 12 5 C 112 43, 292 43, 392 5" />
-              <path className="launch-logo-arrow-head" d="M 365 4 L 392 5 L 381 29" />
+            <svg className="launch-logo-arrow" viewBox="0 0 420 52" aria-hidden="true">
+              <path className="launch-logo-arrow-line" d="M 10 7 C 112 55, 292 55, 402 7" />
+              <path className="launch-logo-arrow-head" d="M 369 -2 L 402 7 L 381 39" />
             </svg>
           </div>
         </div>
