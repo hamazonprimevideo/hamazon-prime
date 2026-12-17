@@ -70,7 +70,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 9000);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 6700);
     return () => {
       window.clearTimeout(timer);
     };
@@ -676,7 +676,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit .55s cubic-bezier(.4,0,.2,1) 8.45s forwards;
+          animation: launch-splash-exit .45s cubic-bezier(.4,0,.2,1) 6.1s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -689,8 +689,8 @@ export default function Home() {
           display: inline-block; position: relative; z-index: 1;
           color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-rise 1.45s cubic-bezier(.2,.72,.22,1) 1.85s forwards,
-                     launch-o-glow 5.95s ease-out 1.85s forwards;
+          animation: launch-o-rise 1.2s cubic-bezier(.2,.72,.22,1) 1.25s forwards,
+                     launch-o-glow 4.75s ease-out 1.25s forwards;
           will-change: opacity, transform, text-shadow;
         }
         .launch-logo-target::before {
@@ -706,7 +706,7 @@ export default function Home() {
             rgba(242,189,85,.06) 66%,
             rgba(242,189,85,0) 82%);
           opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-area 1.45s cubic-bezier(.16,.7,.2,1) 1.85s forwards;
+          animation: launch-o-light-area 1.2s cubic-bezier(.16,.7,.2,1) 1.25s forwards;
         }
         @keyframes launch-o-rise {
           0% { opacity: 0; transform: translateY(145px); }
@@ -722,7 +722,7 @@ export default function Home() {
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-side {
           opacity: 0;
-          animation: launch-logo-side-in .65s ease-out 3.3s forwards;
+          animation: launch-logo-side-in .5s ease-out 2.4s forwards;
         }
         @keyframes launch-logo-side-in {
           to { opacity: 1; }
@@ -731,10 +731,10 @@ export default function Home() {
           position: absolute; left: 7%; bottom: -2px; width: 86%; height: 38px;
           overflow: visible; pointer-events: none;
           transform: rotate(180deg); transform-origin: 50% 50%;
-          animation: launch-arc-turn .85s cubic-bezier(.2,.72,.2,1) 5.55s forwards;
+          animation: launch-arc-turn .7s cubic-bezier(.2,.72,.2,1) 4.25s forwards;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 8.5;
+          fill: none; stroke: #F2BD55; stroke-width: 10.5;
           stroke-linecap: round; stroke-linejoin: round;
           filter: drop-shadow(0 0 3px rgba(255,239,194,.98))
                   drop-shadow(0 0 10px rgba(242,189,85,.95))
@@ -743,14 +743,14 @@ export default function Home() {
         .launch-logo-arrow-line {
           stroke-dasharray: none; stroke-dashoffset: 0;
           opacity: 0;
-          animation: launch-arc-appear .8s ease-out .55s forwards;
+          animation: launch-arc-appear .45s ease-out .35s forwards;
         }
         @keyframes launch-arc-appear {
           to { opacity: 1; }
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .6s cubic-bezier(.2,.75,.2,1) 6.85s forwards;
+          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 5s forwards;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-arc-turn {
