@@ -730,8 +730,7 @@ export default function Home() {
         .launch-logo-arrow {
           position: absolute; left: 7%; bottom: -2px; width: 86%; height: 38px;
           overflow: visible; pointer-events: none;
-          transform: rotate(180deg); transform-origin: 50% 50%;
-          animation: launch-arc-turn .7s cubic-bezier(.2,.72,.2,1) 4.25s forwards;
+          transform: none;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
           fill: none; stroke: #F2BD55; stroke-width: 10.5;
@@ -750,12 +749,9 @@ export default function Home() {
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 5s forwards;
+          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 3.85s forwards;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
-        @keyframes launch-arc-turn {
-          to { transform: rotate(0deg); }
-        }
         @keyframes launch-o-glow {
           0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
           22% { text-shadow: 0 0 100px rgba(255,255,255,.98), 0 0 260px rgba(255,224,153,.96), 0 0 520px rgba(242,189,85,.94); }
@@ -839,7 +835,11 @@ export default function Home() {
               <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
             )}
             <svg className="launch-logo-arrow" viewBox="0 0 420 52" aria-hidden="true">
-              <path className="launch-logo-arrow-line" d="M 10 7 C 112 55, 292 55, 402 7" />
+              <path className="launch-logo-arrow-line" d="M 10 7 C 112 7, 292 7, 402 7">
+                <animate attributeName="d" begin="3s" dur=".75s" fill="freeze"
+                  calcMode="spline" keySplines=".35 0 .2 1"
+                  values="M 10 7 C 112 7, 292 7, 402 7;M 10 7 C 112 55, 292 55, 402 7" />
+              </path>
               <path className="launch-logo-arrow-head" d="M 369 -2 L 402 7 L 381 39" />
             </svg>
           </div>
