@@ -735,11 +735,13 @@ export default function Home() {
           animation: launch-arrow-out .2s ease 7.275s forwards !important;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 7.2;
+          fill: none; stroke: #F2BD55; stroke-width: 10;
           stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 520; stroke-dashoffset: 520;
-          filter: drop-shadow(0 0 9px rgba(242,189,85,.95));
-          animation: launch-arrow-draw 1.25s cubic-bezier(.55,.05,.25,1) 4.275s forwards;
+          filter: drop-shadow(0 0 4px rgba(255,226,160,.95))
+                  drop-shadow(0 0 12px rgba(242,189,85,.9))
+                  drop-shadow(0 0 22px rgba(242,189,85,.55));
+          animation: launch-arrow-draw 1.25s cubic-bezier(.68,0,.22,1) 4.275s forwards;
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
