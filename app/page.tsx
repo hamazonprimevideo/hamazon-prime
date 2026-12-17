@@ -734,17 +734,12 @@ export default function Home() {
           -webkit-animation: launch-arrow-out .2s ease 7.275s forwards !important;
           animation: launch-arrow-out .2s ease 7.275s forwards !important;
         }
-        .launch-logo-arrow-line, .launch-logo-arrow-head {
+        .launch-logo-arrow-path {
           fill: none; stroke: #F2BD55; stroke-width: 7.2;
           stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 520; stroke-dashoffset: 520;
           filter: drop-shadow(0 0 9px rgba(242,189,85,.95));
           animation: launch-arrow-draw 1.25s cubic-bezier(.55,.05,.25,1) 4.275s forwards;
-        }
-        .launch-logo-arrow-head {
-          stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation-duration: .55s;
-          animation-delay: 5.275s;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-arrow-out { to { opacity: 0; visibility: hidden; } }
@@ -865,8 +860,7 @@ export default function Home() {
               <span className="launch-logo-prime"> prime</span></span>
             )}
             <svg className="launch-logo-arrow" viewBox="0 0 420 42" aria-hidden="true">
-              <path className="launch-logo-arrow-line" d="M 12 5 C 112 43, 292 43, 392 5" />
-              <path className="launch-logo-arrow-head" d="M 365 4 L 392 5 L 381 29" />
+              <path className="launch-logo-arrow-path" d="M 12 5 C 112 43, 292 43, 392 5 L 365 4 L 381 29" />
             </svg>
           </div>
         </div>
