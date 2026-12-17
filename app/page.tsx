@@ -680,21 +680,6 @@ export default function Home() {
           isolation: isolate; background: #000;
           animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 7.475s forwards;
         }
-        .launch-light {
-          position: absolute; z-index: 3; left: 50%; top: 50%;
-          width: clamp(38px, 8vw, 76px); aspect-ratio: 1;
-          border-radius: 50%;
-          background: radial-gradient(circle, #fffef2 0%, #fff2c4 13%, #ffd978 34%, #f2bd55 57%, rgba(242,189,85,.32) 72%, rgba(242,189,85,0) 100%);
-          box-shadow: 0 0 45px 18px rgba(255,224,153,.48), 0 0 130px 55px rgba(242,189,85,.27), 0 0 260px 100px rgba(242,189,85,.11);
-          opacity: 0; transform: translate(-50%, -50%) scale(.08);
-          animation: launch-light-burst 1.25s cubic-bezier(.16,.7,.2,1) .15s both;
-          will-change: transform, opacity, filter;
-        }
-        @keyframes launch-light-burst {
-          0% { opacity: 0; transform: translate(-50%, -50%) scale(.08); filter: brightness(.8); }
-          28% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1.25); }
-          100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); filter: brightness(1); }
-        }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
           font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
@@ -716,10 +701,31 @@ export default function Home() {
           animation: none !important;
         }
         .launch-logo-main { color: #fff; }
-        .launch-logo-main { color: #fff; }
         .launch-logo-target {
           display: inline-block; position: relative; z-index: 1;
-          color: #fff; text-shadow: none; animation: none;
+          color: #fff;
+          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
+          animation: launch-o-glow 1.4s ease-out 5.875s both;
+        }
+        .launch-logo-target::before {
+          content: ""; position: absolute; z-index: -1;
+          left: 50%; top: 50%; width: 180vmax; height: 180vmax;
+          border-radius: 50%; pointer-events: none;
+          background: radial-gradient(circle,
+            rgba(255,255,245,.70) 0%,
+            rgba(255,246,220,.52) 2%,
+            rgba(255,224,153,.38) 12%,
+            rgba(242,189,85,.25) 30%,
+            rgba(242,189,85,.14) 48%,
+            rgba(242,189,85,.06) 66%,
+            rgba(242,189,85,0) 82%);
+          opacity: 0; transform: translate(-50%,-50%) scale(.015);
+          animation: launch-o-light-area 1.4s cubic-bezier(.16,.7,.2,1) 5.875s forwards;
+        }
+        @keyframes launch-o-light-area {
+          0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
+          12% { opacity: 1; transform: translate(-50%,-50%) scale(.16); }
+          100% { opacity: 1; transform: translate(-50%,-50%) scale(1.12); }
         }
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-arrow {
@@ -853,7 +859,6 @@ export default function Home() {
 
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
-          <div className="launch-light" aria-hidden="true" />
           <div className="launch-logo">
             {showLaunchSplashText && (
               <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
