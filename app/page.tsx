@@ -60,16 +60,7 @@ export default function Home() {
   const [showLaunchSplashText, setShowLaunchSplashText] = useState(true);
 
   useEffect(() => {
-    const splashKey = "hamazon-prime-launch-splash-shown-v2";
-    try {
-      if (sessionStorage.getItem(splashKey)) {
-        setShowLaunchSplash(false);
-        return;
-      }
-      sessionStorage.setItem(splashKey, "1");
-    } catch {
-      // sessionStorageが使えない場合も演出を表示
-    }
+    // アプリを開くたびに、ホーム画面より先にオープニングを表示する
     const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
     return () => {
       window.clearTimeout(timer);
@@ -829,7 +820,7 @@ export default function Home() {
       `}</style>
 
       {showLaunchSplash && (
-        <div className="launch-splash" aria-label="hamazon prime">
+        <div className="launch-splash" aria-label="hamazon prime" style={{ position: "fixed", inset: 0, zIndex: 99999, background: "#000", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
           <div className="launch-logo">
             {showLaunchSplashText && (
               <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
