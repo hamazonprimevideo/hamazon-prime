@@ -769,8 +769,8 @@ export default function Home() {
 
         @media (max-width: 600px) {
           .launch-logo-arrow {
-            left: 14% !important;
-            width: 72% !important;
+            left: 22% !important;
+            width: 56% !important;
             bottom: 0 !important;
           }
 
