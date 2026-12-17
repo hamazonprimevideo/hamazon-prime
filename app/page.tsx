@@ -711,9 +711,10 @@ export default function Home() {
         .launch-logo-arrow {
           position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
           overflow: visible; pointer-events: none;
+          animation: launch-arrow-out .2s ease 6.05s forwards;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 3.2;
+          fill: none; stroke: #F2BD55; stroke-width: 4.8;
           stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 520; stroke-dashoffset: 520;
           filter: drop-shadow(0 0 7px rgba(242,189,85,.85));
@@ -724,6 +725,7 @@ export default function Home() {
           animation-delay: 4.85s;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
+        @keyframes launch-arrow-out { to { opacity: 0; visibility: hidden; } }
         @keyframes launch-logo-cinematic {
           0% { opacity:0; transform:translate3d(0,0,0) scale(1); filter:brightness(1); }
           55% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
@@ -742,7 +744,7 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 75px rgba(255,255,255,.95), 0 0 190px rgba(255,224,153,.88), 0 0 360px rgba(242,189,85,.72); }
+          to { text-shadow: 0 0 110px rgba(255,255,255,.98), 0 0 280px rgba(255,224,153,.92), 0 0 560px rgba(242,189,85,.78); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
