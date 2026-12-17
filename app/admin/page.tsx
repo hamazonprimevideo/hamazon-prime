@@ -321,7 +321,8 @@ export default function AdminPage() {
           { key: "featured", label: "メインビジュアル", href: "/admin/featured" },
           { key: "analytics", label: "視聴データ管理", href: "/admin/analytics" },
           { key: "videos", label: "登録作品管理", href: "/admin/videos" },
-        ].map(item => <a key={item.key} href={item.href} style={{ padding: "11px 16px", borderRadius: 6, border: activePage === item.key ? "1px solid " + GOLD : "1px solid #444", background: activePage === item.key ? "#302718" : "#191b22", color: activePage === item.key ? GOLD : "#ddd", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>{item.label}</a>)}
+          { key: "catalog", label: "作品一覧へ", href: "/" },
+        ].map(item => <a key={item.key} href={item.href} style={{ padding: "11px 16px", borderRadius: 6, border: item.key === "catalog" ? "1px solid " + GOLD : activePage === item.key ? "1px solid " + GOLD : "1px solid #444", background: item.key === "catalog" ? GOLD : activePage === item.key ? "#302718" : "#191b22", color: item.key === "catalog" ? "#080808" : activePage === item.key ? GOLD : "#ddd", textDecoration: "none", fontSize: 13, fontWeight: 700 }}>{item.label}</a>)}
       </nav>
       {activePage === "home" && (
         <section style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16, marginTop: 24 }}>
