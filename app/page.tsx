@@ -70,10 +70,8 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 8200);
     const timer = window.setTimeout(() => setShowLaunchSplash(false), 9000);
     return () => {
-      window.clearTimeout(textTimer);
       window.clearTimeout(timer);
     };
   }, []);
@@ -774,6 +772,12 @@ export default function Home() {
         }
 
         @media (max-width: 600px) {
+          .launch-logo-arrow {
+            left: 14% !important;
+            width: 72% !important;
+            bottom: 0 !important;
+          }
+
           .featured-hero {
             min-height: 420px !important;
             height: 112vw !important;
