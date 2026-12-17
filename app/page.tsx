@@ -690,7 +690,7 @@ export default function Home() {
           color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
           animation: launch-o-rise 2.4s cubic-bezier(.2,.72,.22,1) 1.25s forwards,
-                     launch-o-glow 4.75s ease-out 1.25s forwards;
+                     launch-o-glow 2.4s ease-out 1.25s forwards;
           will-change: opacity, transform, text-shadow;
         }
         .launch-logo-target::before {
