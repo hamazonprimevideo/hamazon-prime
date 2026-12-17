@@ -682,27 +682,13 @@ export default function Home() {
         }
         .launch-sun {
           position: absolute; z-index: 2; left: 50%; top: 50%;
-          width: clamp(28px, 5.8vw, 56px); aspect-ratio: 1;
+          width: clamp(38px, 8vw, 76px); aspect-ratio: 1;
           border-radius: 50%;
-          background: radial-gradient(circle at 36% 30%, #fffef0 0%, #ffe8a3 17%, #f2bd55 48%, #a96b1e 76%, #42270d 100%);
-          border: 1px solid rgba(255,244,205,.9);
-          box-shadow: 0 0 12px 3px rgba(255,232,163,.85), 0 0 38px 12px rgba(242,189,85,.52), 0 0 105px 34px rgba(242,189,85,.22);
+          background: radial-gradient(circle, #fffef2 0%, #fff2c4 13%, #ffd978 34%, #f2bd55 57%, rgba(242,189,85,.32) 72%, rgba(242,189,85,0) 100%);
+          box-shadow: 0 0 45px 18px rgba(255,224,153,.55), 0 0 130px 55px rgba(242,189,85,.32), 0 0 260px 100px rgba(242,189,85,.13);
           opacity: 0; transform: translate(-50%, 55vh) scale(.25);
           animation: launch-sunrise 3.8s cubic-bezier(.2,.65,.25,1) .25s both;
           will-change: transform, opacity, filter;
-        }
-        .launch-sun::before {
-          content: ""; position: absolute; inset: -38%;
-          border-radius: 50%;
-          background: repeating-conic-gradient(from 0deg, rgba(255,224,153,.72) 0deg 1.2deg, transparent 1.2deg 15deg);
-          -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 53% 58%, transparent 65%);
-          mask: radial-gradient(circle, transparent 0 48%, #000 53% 58%, transparent 65%);
-          filter: drop-shadow(0 0 5px rgba(242,189,85,.8));
-        }
-        .launch-sun::after {
-          content: ""; position: absolute; inset: -16%;
-          border: 1px solid rgba(255,229,169,.55); border-radius: 50%;
-          box-shadow: 0 0 16px rgba(242,189,85,.45);
         }
         @keyframes launch-sunrise {
           0% { opacity: 0; transform: translate(-50%, 55vh) scale(.25); filter: brightness(.7); }
