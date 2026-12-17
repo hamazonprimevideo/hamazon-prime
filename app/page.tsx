@@ -69,8 +69,8 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 4750);
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 5550);
+    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 6750);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 7550);
     return () => {
       window.clearTimeout(textTimer);
       window.clearTimeout(timer);
@@ -677,7 +677,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 5s forwards;
+          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 7s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -704,7 +704,7 @@ export default function Home() {
           display: inline-block; position: relative;
           color: #fff;
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow 1.25s ease 3.5s forwards;
+          animation: launch-o-glow 3.25s ease 3.5s forwards;
         }
         .launch-logo-prime { color: #F2BD55; }
         @keyframes launch-logo-cinematic {
@@ -715,8 +715,8 @@ export default function Home() {
         .launch-logo-letters {
           display: inline-block;
           opacity: 1;
-          -webkit-animation: launch-logo-text-out .2s ease 4.05s forwards !important;
-          animation: launch-logo-text-out .2s ease 4.05s forwards !important;
+          -webkit-animation: launch-logo-text-out .2s ease 6.05s forwards !important;
+          animation: launch-logo-text-out .2s ease 6.05s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
           will-change: opacity, visibility;
@@ -725,7 +725,7 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 22px rgba(255,255,255,.9), 0 0 52px rgba(255,224,153,.82), 0 0 96px rgba(242,189,85,.62); }
+          to { text-shadow: 0 0 30px rgba(255,255,255,.9), 0 0 76px rgba(255,224,153,.82), 0 0 145px rgba(242,189,85,.62); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
@@ -748,8 +748,8 @@ export default function Home() {
 
         @media (max-width: 600px) {
           .launch-splash {
-            -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 5s forwards !important;
-            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 5s forwards !important;
+            -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 7s forwards !important;
+            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 7s forwards !important;
           }
           .launch-logo {
             -webkit-animation: launch-logo-cinematic 3.4s ease-out 0.8s both !important;
@@ -757,8 +757,8 @@ export default function Home() {
           }
           .launch-logo::before, .launch-logo::after { display: none !important; animation: none !important; }
           .launch-logo-letters {
-            -webkit-animation: launch-logo-text-out .2s ease 4.05s forwards !important;
-            animation: launch-logo-text-out .2s ease 4.05s forwards !important;
+            -webkit-animation: launch-logo-text-out .2s ease 6.05s forwards !important;
+            animation: launch-logo-text-out .2s ease 6.05s forwards !important;
           }
           .featured-hero {
             min-height: 420px !important;
