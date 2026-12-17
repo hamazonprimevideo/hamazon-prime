@@ -13,6 +13,7 @@ type Video = {
   director: string | null;
   poster_url: string | null;
   video_url: string | null;
+  trailer_url: string | null;
   hero_url: string | null;
   detail_image_url: string | null;
   detail_image_url_2: string | null;
@@ -85,6 +86,7 @@ export default function AdminPage() {
   const [durationMinutes, setDurationMinutes] = useState("");
   const [posterUrl, setPosterUrl] = useState("");
   const [videoUrl, setVideoUrl] = useState("");
+  const [trailerUrl, setTrailerUrl] = useState("");
   const [heroUrl, setHeroUrl] = useState("");
   const [detailImageUrl, setDetailImageUrl] = useState("");
   const [cast, setCast] = useState("");
@@ -144,7 +146,7 @@ export default function AdminPage() {
 
   function resetForm() {
     setTitle(""); setDescription(""); setGenre(""); setContentType("映画"); setDirector("");
-    setDurationMinutes(""); setPosterUrl(""); setVideoUrl(""); setHeroUrl("");
+    setDurationMinutes(""); setPosterUrl(""); setVideoUrl(""); setTrailerUrl(""); setHeroUrl("");
     setDetailImageUrl(""); setCast(""); setStaff("");
     setReleaseDate(""); setReleaseScheduleMode("date"); setReleaseYear(""); setPublished(false); setEditingId(null);
     setSelectedPosterFile(null); setSelectedHeroFile(null);
@@ -188,6 +190,7 @@ export default function AdminPage() {
       const videoData = {
         title, description, genre, content_type: contentType, director: director.trim() || null,
         poster_url: uploadedPosterUrl, video_url: videoUrl.trim() || null,
+        trailer_url: trailerUrl.trim() || null,
         hero_url: uploadedHeroUrl,
         detail_image_url: uploadedDetailUrl,
         cast: cast.trim() || null, staff: staff.trim() || null,
@@ -213,6 +216,7 @@ export default function AdminPage() {
     setGenre(video.genre ?? ""); setContentType(video.content_type ?? "映画"); setDirector(video.director ?? "");
     setDurationMinutes(video.duration_seconds ? String(Math.round(video.duration_seconds / 60)) : "");
     setPosterUrl(video.poster_url ?? ""); setVideoUrl(video.video_url ?? "");
+    setTrailerUrl(video.trailer_url ?? "");
     setHeroUrl(video.hero_url ?? "");
     setDetailImageUrl(video.detail_image_url ?? "");
     setCast(video.cast ?? ""); setStaff(video.staff ?? "");
@@ -362,6 +366,13 @@ export default function AdminPage() {
             <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>YouTubeに限定公開で投稿した動画のURLを貼り付けてください。例：https://www.youtube.com/watch?v=xxxxxxxxxxx メインビジュアル専用の作品として登録する場合は、空欄でも保存できます。</p>
             <input type="url" style={inputStyle} value={videoUrl} onChange={e => setVideoUrl(e.target.value)} placeholder="動画を再生する作品の場合のみ入力してください" />
             {youtubeId ? <div style={{ marginTop: 15 }}><p style={{ color: "#62d69b", fontSize: 13 }}>YouTube動画URLを確認しました。</p><img src={`https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`} alt="YouTubeサムネイル" style={{ width: "100%", maxWidth: 360, borderRadius: 6 }} /></div> : <p style={{ color: "#777", fontSize: 12 }}>YouTube URLは任意です。メインビジュアル専用の場合は空欄にしてください。</p>}
+          </div>
+
+          <div style={{ padding: 18, background: "#191713", border: "1px solid #78633c", borderRadius: 8 }}>
+            <h3 style={{ color: GOLD, marginTop: 0 }}>予告編動画</h3>
+            <p style={{ color: "#aaa", fontSize: 13, lineHeight: 1.8 }}>予告編として再生するYouTube URLを入力してください。公開前・非公開の作品にも登録できます。URLを登録した作品には、ホーム画面に「予告編を再生」ボタンが表示されます。</p>
+            <input type="url" style={inputStyle} value={trailerUrl} onChange={e => setTrailerUrl(e.target.value)} placeholder="例：https://youtu.be/xxxxxxxxxxx" />
+            {trailerUrl.trim() && <p style={{ color: "#62d69b", fontSize: 13 }}>予告編URLを登録します。</p>}
           </div>
 
           <div style={{ padding: 18, background: "#191713", border: "1px solid #78633c", borderRadius: 8 }}>
