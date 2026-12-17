@@ -70,8 +70,8 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 8000);
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8800);
+    const textTimer = window.setTimeout(() => setShowLaunchSplashText(false), 7525);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8025);
     return () => {
       window.clearTimeout(textTimer);
       window.clearTimeout(timer);
@@ -678,22 +678,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 8.2s forwards;
-        }
-        .launch-sun {
-          position: absolute; z-index: 3; left: 50%; top: 50%;
-          width: clamp(38px, 8vw, 76px); aspect-ratio: 1;
-          border-radius: 50%;
-          background: radial-gradient(circle, #fffef2 0%, #fff2c4 13%, #ffd978 34%, #f2bd55 57%, rgba(242,189,85,.32) 72%, rgba(242,189,85,0) 100%);
-          box-shadow: 0 0 45px 18px rgba(255,224,153,.55), 0 0 130px 55px rgba(242,189,85,.32), 0 0 260px 100px rgba(242,189,85,.13);
-          opacity: 0; transform: translate(-50%, -50%) scale(.08);
-          animation: launch-light-burst 1.25s cubic-bezier(.16,.7,.2,1) .25s both;
-          will-change: transform, opacity, filter;
-        }
-        @keyframes launch-light-burst {
-          0% { opacity: 0; transform: translate(-50%, -50%) scale(.08); filter: brightness(.8); }
-          28% { opacity: 1; transform: translate(-50%, -50%) scale(1); filter: brightness(1.3); }
-          100% { opacity: 0; transform: translate(-50%, -50%) scale(2.2); filter: brightness(1); }
+          animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 7.475s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -703,7 +688,7 @@ export default function Home() {
           transform-origin: 45% 50%;
           text-shadow: 0 0 18px rgba(255,255,255,.22), 0 0 34px rgba(242,189,85,.18);
           will-change: transform, opacity, filter; isolation: isolate;
-          animation: launch-logo-cinematic 1.8s ease-out 1.45s both;
+          animation: launch-logo-cinematic 3.4s ease-out 0.8s both;
         }
         .launch-logo::before, .launch-logo::after {
           content: ""; position: absolute; pointer-events: none; z-index: -1;
@@ -719,8 +704,23 @@ export default function Home() {
         .launch-logo-target {
           display: inline-block; position: relative; z-index: 1;
           color: #fff;
-          text-shadow: none;
-          animation: none;
+          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
+          animation: launch-o-glow 1.4s ease-out 5.875s both;
+        }
+        .launch-logo-target::before {
+          content: ""; position: absolute; z-index: -1;
+          left: 50%; top: 50%; width: 180vmax; height: 180vmax;
+          border-radius: 50%; pointer-events: none;
+          background: radial-gradient(circle,
+            rgba(255,255,245,.70) 0%,
+            rgba(255,246,220,.52) 2%,
+            rgba(255,224,153,.38) 12%,
+            rgba(242,189,85,.25) 30%,
+            rgba(242,189,85,.14) 48%,
+            rgba(242,189,85,.06) 66%,
+            rgba(242,189,85,0) 82%);
+          opacity: 0; transform: translate(-50%,-50%) scale(.015);
+          animation: launch-o-light-area 1.4s cubic-bezier(.16,.7,.2,1) 5.875s forwards;
         }
         @keyframes launch-o-light-area {
           0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
@@ -731,20 +731,20 @@ export default function Home() {
         .launch-logo-arrow {
           position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
           overflow: visible; pointer-events: none;
-          -webkit-animation: launch-arrow-out .2s ease 8s forwards !important;
-          animation: launch-arrow-out .2s ease 8s forwards !important;
+          -webkit-animation: launch-arrow-out .2s ease 7.275s forwards !important;
+          animation: launch-arrow-out .2s ease 7.275s forwards !important;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
           fill: none; stroke: #F2BD55; stroke-width: 7.2;
           stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 520; stroke-dashoffset: 520;
           filter: drop-shadow(0 0 9px rgba(242,189,85,.95));
-          animation: launch-arrow-draw 1.25s cubic-bezier(.55,.05,.25,1) 3.8s forwards;
+          animation: launch-arrow-draw 1.25s cubic-bezier(.55,.05,.25,1) 4.275s forwards;
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
           animation-duration: .55s;
-          animation-delay: 4.8s;
+          animation-delay: 5.275s;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-arrow-out { to { opacity: 0; visibility: hidden; } }
@@ -756,8 +756,8 @@ export default function Home() {
         .launch-logo-letters {
           display: inline-block;
           opacity: 1;
-          -webkit-animation: launch-logo-text-out .2s ease 8s forwards !important;
-          animation: launch-logo-text-out .2s ease 8s forwards !important;
+          -webkit-animation: launch-logo-text-out .2s ease 7.275s forwards !important;
+          animation: launch-logo-text-out .2s ease 7.275s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
           will-change: opacity, visibility;
@@ -767,8 +767,8 @@ export default function Home() {
         }
         @keyframes launch-o-glow {
           0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
-          45% { text-shadow: 0 0 100px rgba(255,255,255,.9), 0 0 260px rgba(255,224,153,.86), 0 0 520px rgba(242,189,85,.82); }
-          100% { text-shadow: 0 0 140px rgba(255,255,255,.9), 0 0 340px rgba(255,224,153,.88), 0 0 680px rgba(242,189,85,.86); }
+          45% { text-shadow: 0 0 100px rgba(255,255,255,.92), 0 0 260px rgba(255,224,153,.92), 0 0 520px rgba(242,189,85,.90); }
+          100% { text-shadow: 0 0 140px rgba(255,255,255,.92), 0 0 340px rgba(255,224,153,.92), 0 0 680px rgba(242,189,85,.90); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
@@ -859,7 +859,6 @@ export default function Home() {
 
       {showLaunchSplash && (
         <div className="launch-splash" aria-label="hamazon prime">
-          <div className="launch-sun" aria-hidden="true" />
           <div className="launch-logo">
             {showLaunchSplashText && (
               <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
