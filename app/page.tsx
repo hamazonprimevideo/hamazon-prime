@@ -705,24 +705,25 @@ export default function Home() {
           display: inline-block; position: relative;
           color: #fff;
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-glow 3.25s ease 3.5s forwards;
+          animation: launch-o-glow 1.05s ease-out 2.9s both;
         }
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-arrow {
           position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
           overflow: visible; pointer-events: none;
-          animation: launch-arrow-out .2s ease 6.05s forwards;
+          animation: launch-arrow-out .2s ease 6.35s forwards;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 4.8;
+          fill: none; stroke: #F2BD55; stroke-width: 7.2;
           stroke-linecap: round; stroke-linejoin: round;
           stroke-dasharray: 520; stroke-dashoffset: 520;
-          filter: drop-shadow(0 0 7px rgba(242,189,85,.85));
-          animation: launch-arrow-draw 1.65s cubic-bezier(.55,.05,.25,1) 3.5s forwards;
+          filter: drop-shadow(0 0 9px rgba(242,189,85,.95));
+          animation: launch-arrow-draw 1.55s cubic-bezier(.55,.05,.25,1) 4.15s forwards;
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation-delay: 4.85s;
+          animation-duration: .55s;
+          animation-delay: 5.35s;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-arrow-out { to { opacity: 0; visibility: hidden; } }
@@ -744,7 +745,9 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 110px rgba(255,255,255,.98), 0 0 280px rgba(255,224,153,.92), 0 0 560px rgba(242,189,85,.78); }
+          0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
+          45% { text-shadow: 0 0 28px rgba(255,255,255,1), 0 0 75px rgba(255,224,153,.98), 0 0 150px rgba(242,189,85,.88); }
+          100% { text-shadow: 0 0 48px rgba(255,255,255,1), 0 0 115px rgba(255,224,153,1), 0 0 220px rgba(242,189,85,.95); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
