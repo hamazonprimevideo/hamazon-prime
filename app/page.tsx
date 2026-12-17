@@ -723,7 +723,7 @@ export default function Home() {
         .launch-logo-letters {
           display: inline-block;
           opacity: 1;
-          -webkit-animation: launch-logo-text-out .25s ease 4.25s forwards !important;
+          -webkit-animation: launch-logo-text-out .25s ease 4.15s forwards !important;
           animation: launch-logo-text-out .25s ease 4.25s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
@@ -757,7 +757,7 @@ export default function Home() {
         @media (max-width: 600px) {
           .launch-splash {
             -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 6.15s forwards !important;
-            animation: launch-splash-exit 0.65s cubic-bezier(.4,0,.2,1) 6s forwards !important;
+            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 6.15s forwards !important;
           }
           .launch-logo {
             -webkit-animation: launch-logo-cinematic 3.2s ease-out 1s both !important;
@@ -765,15 +765,15 @@ export default function Home() {
           }
           .launch-logo::before {
             -webkit-animation: launch-light-ring 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-            animation: launch-light-bloom 2s cubic-bezier(.22,.7,.2,1) 4.2s both !important;
+            animation: launch-light-ring 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
           }
           .launch-logo::after {
             -webkit-animation: launch-light-fill 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
-            animation: launch-light-halo 2s cubic-bezier(.22,.7,.2,1) 4.2s both !important;
+            animation: launch-light-fill 2s cubic-bezier(.18,.72,.18,1) 4.15s both !important;
           }
           .launch-logo-letters {
             -webkit-animation: launch-logo-text-out .25s ease 4.15s forwards !important;
-            animation: launch-logo-text-out .4s ease 5.25s forwards !important;
+            animation: launch-logo-text-out .25s ease 4.15s forwards !important;
           }
           .featured-hero {
             min-height: 420px !important;
