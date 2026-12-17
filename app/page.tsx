@@ -743,8 +743,12 @@ export default function Home() {
                   drop-shadow(0 0 22px rgba(242,189,85,.55));
         }
         .launch-logo-arrow-line {
-          stroke-dasharray: 520; stroke-dashoffset: 520;
-          animation: launch-arrow-draw .95s cubic-bezier(.55,.05,.25,1) .55s forwards;
+          stroke-dasharray: none; stroke-dashoffset: 0;
+          opacity: 0;
+          animation: launch-arc-appear .8s ease-out .55s forwards;
+        }
+        @keyframes launch-arc-appear {
+          to { opacity: 1; }
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
