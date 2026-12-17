@@ -741,7 +741,7 @@ export default function Home() {
           filter: drop-shadow(0 0 4px rgba(255,226,160,.95))
                   drop-shadow(0 0 12px rgba(242,189,85,.9))
                   drop-shadow(0 0 22px rgba(242,189,85,.55));
-          animation: launch-arrow-draw 1.25s cubic-bezier(.68,0,.22,1) 4.275s forwards;
+          animation: launch-arrow-draw 1.25s cubic-bezier(.68,0,.22,1) 4.225s forwards;
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
@@ -752,7 +752,7 @@ export default function Home() {
         @keyframes launch-arrow-out { to { opacity: 0; visibility: hidden; } }
         @keyframes launch-logo-cinematic {
           0% { opacity:0; transform:translate3d(0,0,0) scale(1); filter:brightness(1); }
-          55% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
+          75% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
           100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.08); }
         }
         .launch-logo-letters {
