@@ -706,7 +706,7 @@ export default function Home() {
             rgba(242,189,85,.06) 66%,
             rgba(242,189,85,0) 82%);
           opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-area 1.2s cubic-bezier(.16,.7,.2,1) 2.45s forwards;
+          animation: launch-o-light-area 2.4s cubic-bezier(.16,.7,.2,1) 2.45s forwards;
         }
         @keyframes launch-o-rise {
           0% { opacity: 0; transform: translateY(145px); }
@@ -716,7 +716,7 @@ export default function Home() {
         @keyframes launch-o-light-area {
           0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
           18% { opacity: 1; transform: translate(-50%,-50%) scale(.2); }
-          82% { opacity: 1; transform: translate(-50%,-50%) scale(1.38); }
+          90% { opacity: 1; transform: translate(-50%,-50%) scale(1.38); }
           100% { opacity: 0; transform: translate(-50%,-50%) scale(1.48); }
         }
         .launch-logo-prime { color: #F2BD55; }
