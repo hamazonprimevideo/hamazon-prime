@@ -722,7 +722,7 @@ export default function Home() {
         .launch-logo-prime { color: #F2BD55; }
         .launch-logo-side {
           opacity: 0;
-          animation: launch-logo-side-in .5s ease-out 2.4s forwards;
+          animation: launch-logo-side-in .5s ease-out 3.65s forwards;
         }
         @keyframes launch-logo-side-in {
           to { opacity: 1; }
@@ -749,7 +749,7 @@ export default function Home() {
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 3.85s forwards;
+          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 4.95s forwards;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-o-glow {
@@ -836,7 +836,7 @@ export default function Home() {
             )}
             <svg className="launch-logo-arrow" viewBox="0 0 420 52" aria-hidden="true">
               <path className="launch-logo-arrow-line" d="M 10 7 C 112 7, 292 7, 402 7">
-                <animate attributeName="d" begin="3s" dur=".75s" fill="freeze"
+                <animate attributeName="d" begin="4.15s" dur=".75s" fill="freeze"
                   calcMode="spline" keySplines=".35 0 .2 1"
                   values="M 10 7 C 112 7, 292 7, 402 7;M 10 7 C 112 55, 292 55, 402 7" />
               </path>
