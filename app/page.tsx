@@ -708,6 +708,22 @@ export default function Home() {
           animation: launch-o-glow 3.25s ease 3.5s forwards;
         }
         .launch-logo-prime { color: #F2BD55; }
+        .launch-logo-arrow {
+          position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
+          overflow: visible; pointer-events: none;
+        }
+        .launch-logo-arrow-line, .launch-logo-arrow-head {
+          fill: none; stroke: #F2BD55; stroke-width: 3.2;
+          stroke-linecap: round; stroke-linejoin: round;
+          stroke-dasharray: 520; stroke-dashoffset: 520;
+          filter: drop-shadow(0 0 7px rgba(242,189,85,.85));
+          animation: launch-arrow-draw 1.65s cubic-bezier(.55,.05,.25,1) 3.5s forwards;
+        }
+        .launch-logo-arrow-head {
+          stroke-dasharray: 90; stroke-dashoffset: 90;
+          animation-delay: 4.85s;
+        }
+        @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-logo-cinematic {
           0% { opacity:0; transform:translate3d(0,0,0) scale(1); filter:brightness(1); }
           55% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:brightness(1.03); }
@@ -726,7 +742,7 @@ export default function Home() {
           to { opacity:0; visibility:hidden; }
         }
         @keyframes launch-o-glow {
-          to { text-shadow: 0 0 50px rgba(255,255,255,.9), 0 0 125px rgba(255,224,153,.82), 0 0 240px rgba(242,189,85,.62); }
+          to { text-shadow: 0 0 75px rgba(255,255,255,.95), 0 0 190px rgba(255,224,153,.88), 0 0 360px rgba(242,189,85,.72); }
         }
         @keyframes launch-light-ring {
           0% { opacity:0; transform:translate(-50%,-50%) scale(.12); }
@@ -822,6 +838,10 @@ export default function Home() {
               <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
               <span className="launch-logo-prime"> prime</span></span>
             )}
+            <svg className="launch-logo-arrow" viewBox="0 0 420 42" aria-hidden="true">
+              <path className="launch-logo-arrow-line" d="M 12 5 C 112 43, 292 43, 392 5" />
+              <path className="launch-logo-arrow-head" d="M 365 4 L 392 5 L 381 29" />
+            </svg>
           </div>
         </div>
       )}
