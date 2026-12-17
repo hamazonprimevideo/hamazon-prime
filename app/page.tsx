@@ -689,7 +689,7 @@ export default function Home() {
           display: inline-block; position: relative; z-index: 1;
           color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-rise 1.2s cubic-bezier(.2,.72,.22,1) 1.25s forwards,
+          animation: launch-o-rise .6s cubic-bezier(.2,.72,.22,1) 1.25s forwards,
                      launch-o-glow 4.75s ease-out 1.25s forwards;
           will-change: opacity, transform, text-shadow;
         }
