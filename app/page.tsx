@@ -689,12 +689,12 @@ export default function Home() {
           left: 50%; top: 50%; width: 220vmax; height: 220vmax;
           border-radius: 50%; pointer-events: none;
           background: radial-gradient(circle,
-            rgba(255,255,245,.70) 0%,
-            rgba(255,246,220,.52) 2%,
-            rgba(255,224,153,.38) 12%,
-            rgba(242,189,85,.25) 30%,
-            rgba(242,189,85,.14) 48%,
-            rgba(242,189,85,.06) 66%,
+            rgba(255,255,245,.48) 0%,
+            rgba(255,246,220,.36) 2%,
+            rgba(255,224,153,.25) 12%,
+            rgba(242,189,85,.17) 30%,
+            rgba(242,189,85,.10) 48%,
+            rgba(242,189,85,.04) 66%,
             rgba(242,189,85,0) 82%);
           opacity: 0; transform: translate(-50%,-50%) scale(.015);
           animation: launch-o-light-area 2.4s cubic-bezier(.16,.7,.2,1) 2.45s forwards;
@@ -726,9 +726,9 @@ export default function Home() {
         .launch-logo-arrow-line, .launch-logo-arrow-head {
           fill: none; stroke: #F2BD55; stroke-width: 10.5;
           stroke-linecap: round; stroke-linejoin: round;
-          filter: drop-shadow(0 0 3px rgba(255,239,194,.98))
-                  drop-shadow(0 0 10px rgba(242,189,85,.95))
-                  drop-shadow(0 0 24px rgba(242,189,85,.62));
+          filter: drop-shadow(0 0 2px rgba(255,239,194,.72))
+                  drop-shadow(0 0 7px rgba(242,189,85,.62))
+                  drop-shadow(0 0 16px rgba(242,189,85,.38));
         }
         .launch-logo-arrow-line {
           stroke-dasharray: none; stroke-dashoffset: 0;
@@ -745,8 +745,8 @@ export default function Home() {
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-o-glow {
           0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
-          22% { text-shadow: 0 0 100px rgba(255,255,255,.98), 0 0 260px rgba(255,224,153,.96), 0 0 520px rgba(242,189,85,.94); }
-          90% { text-shadow: 0 0 100px rgba(255,255,255,.98), 0 0 260px rgba(255,224,153,.96), 0 0 520px rgba(242,189,85,.94); }
+          22% { text-shadow: 0 0 70px rgba(255,255,255,.76), 0 0 180px rgba(255,224,153,.70), 0 0 340px rgba(242,189,85,.62); }
+          90% { text-shadow: 0 0 70px rgba(255,255,255,.76), 0 0 180px rgba(255,224,153,.70), 0 0 340px rgba(242,189,85,.62); }
           100% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
         }
         @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
