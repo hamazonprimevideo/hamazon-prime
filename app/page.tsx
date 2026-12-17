@@ -732,7 +732,7 @@ export default function Home() {
           position: absolute; left: 8%; bottom: 1px; width: 84%; height: 30px;
           overflow: visible; pointer-events: none;
           -webkit-animation: launch-arrow-out .2s ease 9.35s forwards !important;
-          animation: launch-arrow-out .2s ease 10.45s forwards !important;
+          animation: launch-arrow-out .2s ease 9.35s forwards !important;
         }
         .launch-logo-arrow-line, .launch-logo-arrow-head {
           fill: none; stroke: #F2BD55; stroke-width: 7.2;
@@ -757,7 +757,7 @@ export default function Home() {
           display: inline-block;
           opacity: 1;
           -webkit-animation: launch-logo-text-out .2s ease 9.35s forwards !important;
-          animation: launch-logo-text-out .2s ease 10.45s forwards !important;
+          animation: launch-logo-text-out .2s ease 9.35s forwards !important;
           -webkit-animation-fill-mode: both;
           animation-fill-mode: both;
           will-change: opacity, visibility;
@@ -792,7 +792,7 @@ export default function Home() {
         @media (max-width: 600px) {
           .launch-splash {
             -webkit-animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 9.55s forwards !important;
-            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 10.65s forwards !important;
+            animation: launch-splash-exit 0.55s cubic-bezier(.4,0,.2,1) 9.55s forwards !important;
           }
           .launch-logo {
             -webkit-animation: launch-logo-cinematic 3.4s ease-out 0.8s both !important;
@@ -800,8 +800,8 @@ export default function Home() {
           }
           .launch-logo::before, .launch-logo::after { display: none !important; animation: none !important; }
           .launch-logo-letters {
-            -webkit-animation: launch-logo-text-out .2s ease 10.45s forwards !important;
-            animation: launch-logo-text-out .2s ease 10.45s forwards !important;
+            -webkit-animation: launch-logo-text-out .2s ease 9.35s forwards !important;
+            animation: launch-logo-text-out .2s ease 9.35s forwards !important;
           }
           .featured-hero {
             min-height: 420px !important;
