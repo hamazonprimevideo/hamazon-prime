@@ -70,7 +70,7 @@ export default function Home() {
     } catch {
       // sessionStorageが使えない場合も演出を表示
     }
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 7850);
+    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
     return () => {
       window.clearTimeout(timer);
     };
@@ -676,7 +676,7 @@ export default function Home() {
           position: fixed; inset: 0; z-index: 99999; display: flex;
           align-items: center; justify-content: center; overflow: hidden;
           isolation: isolate; background: #000;
-          animation: launch-splash-exit .45s cubic-bezier(.4,0,.2,1) 7.25s forwards;
+          animation: launch-splash-exit .45s cubic-bezier(.4,0,.2,1) 8s forwards;
         }
         .launch-logo {
           position: relative; z-index: 4; padding: 20px 24px;
@@ -690,7 +690,7 @@ export default function Home() {
           color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
           animation: launch-o-rise 2.4s cubic-bezier(.2,.72,.22,1) 2.45s forwards,
-                     launch-o-glow 2.4s ease-out 2.45s forwards;
+                     launch-o-glow 2.9s ease-out 2.45s forwards;
           will-change: opacity, transform, text-shadow;
         }
         .launch-logo-target::before {
@@ -742,14 +742,14 @@ export default function Home() {
         .launch-logo-arrow-line {
           stroke-dasharray: none; stroke-dashoffset: 0;
           opacity: 0;
-          animation: launch-arc-appear .45s ease-out 2s forwards;
+          animation: launch-arc-appear .6s ease-out 2s forwards;
         }
         @keyframes launch-arc-appear {
           to { opacity: 1; }
         }
         .launch-logo-arrow-head {
           stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .5s cubic-bezier(.2,.75,.2,1) 6.1s forwards;
+          animation: launch-arrow-draw .9s cubic-bezier(.2,.75,.2,1) 6.85s forwards;
         }
         @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
         @keyframes launch-o-glow {
@@ -836,7 +836,7 @@ export default function Home() {
             )}
             <svg className="launch-logo-arrow" viewBox="0 0 420 52" aria-hidden="true">
               <path className="launch-logo-arrow-line" d="M 10 7 C 112 7, 292 7, 402 7">
-                <animate attributeName="d" begin="5.35s" dur=".75s" fill="freeze"
+                <animate attributeName="d" begin="5.35s" dur="1.2s" fill="freeze"
                   calcMode="spline" keySplines=".35 0 .2 1"
                   values="M 10 7 C 112 7, 292 7, 402 7;M 10 7 C 112 55, 292 55, 402 7" />
               </path>
