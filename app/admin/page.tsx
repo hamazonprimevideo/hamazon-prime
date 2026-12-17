@@ -167,6 +167,9 @@ export default function AdminPage() {
     if (videoUrl.trim() && !youtubeId) {
       setMessage("YouTubeの動画URLが正しくありません。URLを確認してください。"); return;
     }
+    if (trailerUrl.trim() && !getYouTubeId(trailerUrl)) {
+      setMessage("予告編のYouTube URLが正しくありません。URLを確認してください。"); return;
+    }
     if (releaseYear.trim() && (!/^\d{4}$/.test(releaseYear.trim()) || Number(releaseYear) < 1800 || Number(releaseYear) > 2200)) {
       setMessage("公開年は4桁の西暦で入力してください。例：2024"); return;
     }
