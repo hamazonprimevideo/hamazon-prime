@@ -826,8 +826,7 @@ export default function Home() {
         <div className="launch-splash" aria-label="hamazon prime">
           <div className="launch-logo">
             {showLaunchSplashText && (
-              <span className="launch-logo-letters"><span className="launch-logo-main">hamaz</span><span className="launch-logo-target">o</span><span className="launch-logo-main">n</span>
-              <span className="launch-logo-prime"> prime</span></span>
+              <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
             )}
             <svg className="launch-logo-arrow" viewBox="0 0 420 42" aria-hidden="true">
               <path className="launch-logo-arrow-line" d="M 12 5 C 112 43, 292 43, 392 5" />
