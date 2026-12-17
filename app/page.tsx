@@ -12,6 +12,7 @@ type Video = {
   director: string | null;
   poster_url: string | null;
   video_url: string | null;
+  trailer_url: string | null;
   hero_url: string | null;
   published: boolean;
   is_featured: boolean;
@@ -947,42 +948,52 @@ export default function Home() {
               {featured.description || "この作品をお楽しみください。"}
             </p>
 
-            {featured.published ? (
-              <>
-              <button
-                onClick={() => openVideo(featured.id)}
-                className="featured-watch-button"
-                style={{
-                  background: gold,
-                  color: "#080808",
-                  border: "none",
-                  padding: "14px 32px",
-                  fontSize: 15,
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 10 }}>
+              {featured.published ? (
+                <button
+                  onClick={(event) => { event.stopPropagation(); openVideo(featured.id); }}
+                  className="featured-watch-button"
+                  style={{
+                    background: gold,
+                    color: "#080808",
+                    border: "none",
+                    padding: "14px 32px",
+                    fontSize: 15,
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    borderRadius: 3,
+                  }}
+                >
+                  <span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />
+                  <span className="watch-label-desktop">視聴する</span>
+                  <span className="watch-label-mobile" style={{ display: "none" }}>視聴する</span>
+                </button>
+              ) : (
+                <div style={{
+                  display: "inline-block",
+                  background: "rgba(0,0,0,0.65)",
+                  border: `1px solid ${gold}`,
+                  color: gold,
+                  padding: "13px 24px",
+                  fontSize: 16,
                   fontWeight: 700,
-                  cursor: "pointer",
+                  letterSpacing: 1,
                   borderRadius: 3,
-                }}
-              >
-                <span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "7px solid transparent", borderBottom: "7px solid transparent", borderLeft: "11px solid #17110A", marginRight: 9, verticalAlign: "middle" }} />
-                <span className="watch-label-desktop">視聴する</span>
-                <span className="watch-label-mobile" style={{ display: "none" }}>視聴する</span>
-              </button>
-              </>
-            ) : (
-              <div style={{
-                display: "inline-block",
-                background: "rgba(0,0,0,0.65)",
-                border: `1px solid ${gold}`,
-                color: gold,
-                padding: "13px 24px",
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: 1,
-                borderRadius: 3,
-              }}>
-                {formatReleaseDate(featured.release_date)}
-              </div>
-            )}
+                }}>
+                  {formatReleaseDate(featured.release_date)}
+                </div>
+              )}
+              {featured.trailer_url && (
+                <button
+                  type="button"
+                  onClick={(event) => { event.stopPropagation(); window.location.href = `/watch/${featured.id}?trailer=1`; }}
+                  style={{ padding: "13px 20px", background: "rgba(12,12,12,0.82)", color: "#fff", border: "1px solid rgba(255,255,255,0.72)", borderRadius: 3, fontSize: 14, fontWeight: 700, cursor: "pointer" }}
+                >
+                  <span aria-hidden="true" style={{ display: "inline-block", width: 0, height: 0, borderTop: "6px solid transparent", borderBottom: "6px solid transparent", borderLeft: "9px solid #fff", marginRight: 8, verticalAlign: "middle" }} />
+                  予告編を再生
+                </button>
+              )}
+            </div>
           </div>
 
           {featuredVideos.length > 1 && (
