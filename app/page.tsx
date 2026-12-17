@@ -689,11 +689,11 @@ export default function Home() {
         .launch-logo-main { color: #fff; }
         .launch-logo-target {
           display: inline-block; position: relative; z-index: 1;
-          color: #fff; transform: translateY(145px);
+          color: #fff; opacity: 0; transform: translateY(145px);
           text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
           animation: launch-o-rise 1.45s cubic-bezier(.2,.72,.22,1) 1.85s forwards,
                      launch-o-glow 1.45s ease-out 1.85s forwards;
-          will-change: transform, text-shadow;
+          will-change: opacity, transform, text-shadow;
         }
         .launch-logo-target::before {
           content: ""; position: absolute; z-index: -1;
@@ -711,8 +711,9 @@ export default function Home() {
           animation: launch-o-light-area 1.45s cubic-bezier(.16,.7,.2,1) 1.85s forwards;
         }
         @keyframes launch-o-rise {
-          0% { transform: translateY(145px); }
-          100% { transform: translateY(0); }
+          0% { opacity: 0; transform: translateY(145px); }
+          18% { opacity: 0; }
+          100% { opacity: 1; transform: translateY(0); }
         }
         @keyframes launch-o-light-area {
           0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
