@@ -38,14 +38,18 @@ type ReviewStat = {
   count: number;
 };
 
-async function playOpeningSound(): Promise<boolean> {
+async function playOpeningSound(fromUserGesture = false): Promise<boolean> {
   const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
   const AudioContextClass = window.AudioContext || browserWindow.webkitAudioContext;
   if (!AudioContextClass) return false;
 
   const audio = new AudioContextClass();
   try {
-    await audio.resume();
+    if (audio.state !== "running" && !fromUserGesture) {
+      await audio.close();
+      return false;
+    }
+    if (audio.state !== "running") await audio.resume();
     if (audio.state !== "running") {
       await audio.close();
       return false;
@@ -926,7 +930,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => {
-                void playOpeningSound().then((started) => setShowAudioPrompt(!started));
+                void playOpeningSound(true).then((started) => setShowAudioPrompt(!started));
               }}
               style={{
                 position: "absolute", bottom: "9%", left: "50%", transform: "translateX(-50%)",
