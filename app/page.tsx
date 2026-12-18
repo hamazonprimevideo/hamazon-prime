@@ -825,13 +825,13 @@ export default function Home() {
             {showLaunchSplashText && (
               <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
             )}
-            <svg className="launch-logo-arrow" viewBox="0 0 420 52" aria-hidden="true">
+            <svg className="launch-logo-arrow" viewBox="0 0 420 60" aria-hidden="true">
               <path className="launch-logo-arrow-line" d="M 10 7 C 112 7, 292 7, 402 7">
                 <animate attributeName="d" begin="5.35s" dur="1.2s" fill="freeze"
                   calcMode="spline" keySplines=".35 0 .2 1"
-                  values="M 10 7 C 112 7, 292 7, 402 7;M 10 7 C 112 55, 292 55, 402 7" />
+                  values="M 10 7 C 112 7, 292 7, 402 7;M 10 9 C 130 58, 300 58, 390 10" />
               </path>
-              <path className="launch-logo-arrow-head" d="M 369 -2 L 402 7 L 381 39" />
+              <path className="launch-logo-arrow-head" d="M 355 1 L 390 10 L 370 40" />
             </svg>
           </div>
         </div>
