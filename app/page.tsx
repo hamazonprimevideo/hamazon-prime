@@ -38,6 +38,90 @@ type ReviewStat = {
   count: number;
 };
 
+async function playOpeningSound(): Promise<boolean> {
+  const browserWindow = window as Window & { webkitAudioContext?: typeof AudioContext };
+  const AudioContextClass = window.AudioContext || browserWindow.webkitAudioContext;
+  if (!AudioContextClass) return false;
+
+  const audio = new AudioContextClass();
+  try {
+    await audio.resume();
+    if (audio.state !== "running") {
+      await audio.close();
+      return false;
+    }
+  } catch {
+    await audio.close().catch(() => {});
+    return false;
+  }
+
+  const master = audio.createGain();
+  master.gain.setValueAtTime(0.82, audio.currentTime);
+  master.connect(audio.destination);
+  const now = audio.currentTime;
+
+  const impact = (at: number, frequency: number, duration: number, volume: number) => {
+    const osc = audio.createOscillator();
+    const gain = audio.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(frequency, at);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(24, frequency * 0.48), at + duration);
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + 0.025);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+    osc.connect(gain);
+    gain.connect(master);
+    osc.start(at);
+    osc.stop(at + duration + 0.04);
+  };
+
+  const sweep = (at: number, duration: number, startHz: number, endHz: number, volume: number) => {
+    const length = Math.ceil(audio.sampleRate * duration);
+    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) {
+      const fadeIn = Math.min(1, i / (audio.sampleRate * 0.12));
+      const fadeOut = Math.pow(1 - i / length, 1.7);
+      data[i] = (Math.random() * 2 - 1) * fadeIn * fadeOut;
+    }
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    source.buffer = buffer;
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(startHz, at);
+    filter.frequency.exponentialRampToValueAtTime(endHz, at + duration);
+    filter.Q.value = 0.7;
+    gain.gain.setValueAtTime(volume, at);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + duration);
+    source.connect(filter);
+    filter.connect(gain);
+    gain.connect(master);
+    source.start(at);
+  };
+
+  // 黒画面から光が昇るまで、低く静かな緊張感を作る
+  impact(now + 0.12, 42, 2.2, 0.16);
+  // 2.45秒：光の玉が昇り始める、低音のうねりと上昇する風音
+  impact(now + 2.45, 58, 1.65, 0.72);
+  sweep(now + 2.48, 2.35, 90, 2200, 0.19);
+  // 4.85秒：ロゴ出現。重厚なシネマティック・インパクト
+  impact(now + 4.85, 76, 1.8, 0.9);
+  impact(now + 4.9, 152, 0.85, 0.2);
+  // 5.35秒：矢印のアーチが描かれる、金属的なきらめき
+  sweep(now + 5.38, 1.35, 700, 5200, 0.12);
+  // 6.85秒：矢印の先端が描かれる瞬間
+  impact(now + 6.86, 110, 0.72, 0.34);
+  sweep(now + 6.88, 0.48, 1800, 6500, 0.1);
+  // 7.75秒：余韻を残す低音
+  impact(now + 7.72, 52, 1.15, 0.42);
+
+  window.setTimeout(() => {
+    void audio.close().catch(() => {});
+  }, 11000);
+  return true;
+}
+
 export default function Home() {
   const [videos, setVideos] = useState<Video[]>([]);
   const [upcomingVideos, setUpcomingVideos] = useState<Video[]>([]);
@@ -58,10 +142,14 @@ export default function Home() {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [showLaunchSplash, setShowLaunchSplash] = useState(true);
   const [showLaunchSplashText, setShowLaunchSplashText] = useState(true);
+  const [showAudioPrompt, setShowAudioPrompt] = useState(false);
 
   useEffect(() => {
-    // アプリを開くたびに、ホーム画面より先にオープニングを表示する
+    // アプリを開くたびにオープニングと同期したサウンドを再生する
     const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
+    void playOpeningSound().then((started) => {
+      setShowAudioPrompt(!started);
+    });
     return () => {
       window.clearTimeout(timer);
     };
@@ -834,6 +922,22 @@ export default function Home() {
               <path className="launch-logo-arrow-head" d="M 355 1 L 390 10 L 370 40" />
             </svg>
           </div>
+          {showAudioPrompt && (
+            <button
+              type="button"
+              onClick={() => {
+                void playOpeningSound().then((started) => setShowAudioPrompt(!started));
+              }}
+              style={{
+                position: "absolute", bottom: "9%", left: "50%", transform: "translateX(-50%)",
+                padding: "11px 20px", border: "1px solid rgba(242,189,85,.65)",
+                borderRadius: 999, background: "rgba(8,8,8,.82)", color: "#F2BD55",
+                fontSize: 13, letterSpacing: ".04em", cursor: "pointer", whiteSpace: "nowrap",
+              }}
+            >
+              ▶ 音を有効にする
+            </button>
+          )}
         </div>
       )}
 
