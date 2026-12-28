@@ -31,7 +31,7 @@ type Review = {
   user_id: string;
   nickname: string | null;
   rating: number;
-  comment: string;
+  review_text: string | null;
   gender: string;
   created_at: string;
   updated_at: string;
@@ -205,7 +205,7 @@ function WatchPageContent() {
         if (ownReview) {
           setNickname(ownReview.nickname || "");
           setRating(ownReview.rating);
-          setComment(ownReview.comment);
+          setComment(ownReview.review_text || "");
           setGender(ownReview.gender);
         }
       }
@@ -263,7 +263,6 @@ function WatchPageContent() {
           user_id: userId,
           nickname: cleanNickname,
           rating,
-          comment: cleanComment,
           review_text: cleanComment,
           gender,
           updated_at: new Date().toISOString(),
@@ -857,7 +856,7 @@ function WatchPageContent() {
                     <StarDisplay rating={review.rating} />
                   </div>
 
-                  {review.comment?.trim() && (
+                  {review.review_text?.trim() && (
                     <p
                       style={{
                         color: "#ddd",
@@ -867,7 +866,7 @@ function WatchPageContent() {
                         marginBottom: 0,
                       }}
                     >
-                      {review.comment}
+                      {review.review_text}
                     </p>
                   )}
                 </article>
