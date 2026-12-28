@@ -56,17 +56,6 @@ export default function Home() {
   const [weeklyRanking, setWeeklyRanking] = useState<{ video: Video; views: number }[]>([]);
   const [removingProgressId, setRemovingProgressId] = useState<string | null>(null);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const [showLaunchSplash, setShowLaunchSplash] = useState(true);
-  const [showLaunchSplashText, setShowLaunchSplashText] = useState(true);
-
-  useEffect(() => {
-    // アプリを開くたびに、ホーム画面より先にオープニングを表示する
-    const timer = window.setTimeout(() => setShowLaunchSplash(false), 8600);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
-
   const gold = "#D6AD55";
   const featured = featuredVideos[activeFeaturedIndex] ?? null;
   const featuredCreatedAt = featured && featured.created_at ? new Date(featured.created_at).getTime() : 0;
@@ -663,95 +652,6 @@ export default function Home() {
     }}>
       <style jsx global>{`
 
-        .launch-splash {
-          position: fixed; inset: 0; z-index: 99999; display: flex;
-          align-items: center; justify-content: center; overflow: hidden;
-          isolation: isolate; background: #000;
-          animation: launch-splash-exit .45s cubic-bezier(.4,0,.2,1) 8s forwards;
-        }
-        .launch-logo {
-          position: relative; z-index: 4; padding: 20px 24px;
-          font-family: Arial,sans-serif; font-size: clamp(38px,8vw,76px);
-          font-weight: 900; letter-spacing: -2.5px; white-space: nowrap;
-          opacity: 1; transform: none; isolation: isolate;
-        }
-        .launch-logo-main { color: #fff; }
-        .launch-logo-target {
-          display: inline-block; position: relative; z-index: 1;
-          color: #fff; opacity: 0; transform: translateY(145px);
-          text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0);
-          animation: launch-o-rise 2.4s cubic-bezier(.2,.72,.22,1) 2.45s forwards,
-                     launch-o-glow 2.9s ease-out 2.45s forwards;
-          will-change: opacity, transform, text-shadow;
-        }
-        .launch-logo-target::before {
-          content: ""; position: absolute; z-index: -1;
-          left: 50%; top: 50%; width: 220vmax; height: 220vmax;
-          border-radius: 50%; pointer-events: none;
-          background: radial-gradient(circle,
-            rgba(255,255,245,.48) 0%,
-            rgba(255,246,220,.36) 2%,
-            rgba(255,224,153,.25) 12%,
-            rgba(242,189,85,.17) 30%,
-            rgba(242,189,85,.10) 48%,
-            rgba(242,189,85,.04) 66%,
-            rgba(242,189,85,0) 82%);
-          opacity: 0; transform: translate(-50%,-50%) scale(.015);
-          animation: launch-o-light-area 2.4s cubic-bezier(.16,.7,.2,1) 2.45s forwards;
-        }
-        @keyframes launch-o-rise {
-          0% { opacity: 0; transform: translateY(145px); }
-          18% { opacity: 0; }
-          100% { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes launch-o-light-area {
-          0% { opacity: 0; transform: translate(-50%,-50%) scale(.015); }
-          18% { opacity: 1; transform: translate(-50%,-50%) scale(.2); }
-          90% { opacity: 1; transform: translate(-50%,-50%) scale(1.38); }
-          100% { opacity: 0; transform: translate(-50%,-50%) scale(1.48); }
-        }
-        .launch-logo-prime { color: #F2BD55; }
-        .launch-logo-side {
-          opacity: 0;
-          animation: launch-logo-side-in .5s ease-out 4.85s forwards;
-        }
-        @keyframes launch-logo-side-in {
-          to { opacity: 1; }
-        }
-        .launch-logo-arrow {
-          position: absolute; left: 7%; bottom: -2px; width: 86%; height: 38px;
-          overflow: visible; pointer-events: none;
-          transform: none;
-        }
-        .launch-logo-arrow-line, .launch-logo-arrow-head {
-          fill: none; stroke: #F2BD55; stroke-width: 10.5;
-          stroke-linecap: round; stroke-linejoin: round;
-          filter: drop-shadow(0 0 2px rgba(255,239,194,.72))
-                  drop-shadow(0 0 7px rgba(242,189,85,.62))
-                  drop-shadow(0 0 16px rgba(242,189,85,.38));
-        }
-        .launch-logo-arrow-line {
-          stroke-dasharray: none; stroke-dashoffset: 0;
-          opacity: 0;
-          animation: launch-arc-appear .6s ease-out 2s forwards;
-        }
-        @keyframes launch-arc-appear {
-          to { opacity: 1; }
-        }
-        .launch-logo-arrow-head {
-          stroke-dasharray: 90; stroke-dashoffset: 90;
-          animation: launch-arrow-draw .9s cubic-bezier(.2,.75,.2,1) 6.85s forwards;
-        }
-        @keyframes launch-arrow-draw { to { stroke-dashoffset: 0; } }
-        @keyframes launch-o-glow {
-          0% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
-          22% { text-shadow: 0 0 70px rgba(255,255,255,.76), 0 0 180px rgba(255,224,153,.70), 0 0 340px rgba(242,189,85,.62); }
-          90% { text-shadow: 0 0 70px rgba(255,255,255,.76), 0 0 180px rgba(255,224,153,.70), 0 0 340px rgba(242,189,85,.62); }
-          100% { text-shadow: 0 0 0 rgba(255,255,255,0), 0 0 0 rgba(255,224,153,0), 0 0 0 rgba(242,189,85,0); }
-        }
-        @keyframes launch-splash-exit { to { opacity:0; visibility:hidden; pointer-events:none; } }
-        /* スプラッシュ演出は端末の動き軽減設定に左右されず、全端末で同じ尺に統一 */
-
         @keyframes featuredDissolve {
           0% { opacity: 0; filter: blur(4px); }
           18% { opacity: 0.18; filter: blur(3px); }
@@ -759,12 +659,6 @@ export default function Home() {
         }
 
         @media (max-width: 600px) {
-          .launch-logo-arrow {
-            left: 22% !important;
-            width: 56% !important;
-            bottom: 0 !important;
-          }
-
           .featured-hero {
             min-height: 420px !important;
             height: 112vw !important;
@@ -818,24 +712,6 @@ export default function Home() {
           }
         }
       `}</style>
-
-      {showLaunchSplash && (
-        <div className="launch-splash" aria-label="hamazon prime" style={{ position: "fixed", inset: 0, zIndex: 99999, background: "#000", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-          <div className="launch-logo">
-            {showLaunchSplashText && (
-              <span className="launch-logo-letters"><span className="launch-logo-side"><span className="launch-logo-main">hamaz</span></span><span className="launch-logo-target">o</span><span className="launch-logo-side"><span className="launch-logo-main">n</span><span className="launch-logo-prime"> prime</span></span></span>
-            )}
-            <svg className="launch-logo-arrow" viewBox="0 0 420 60" aria-hidden="true">
-              <path className="launch-logo-arrow-line" d="M 10 7 C 112 7, 292 7, 402 7">
-                <animate attributeName="d" begin="5.35s" dur="1.2s" fill="freeze"
-                  calcMode="spline" keySplines=".35 0 .2 1"
-                  values="M 10 7 C 112 7, 292 7, 402 7;M 10 9 C 130 58, 300 58, 390 10" />
-              </path>
-              <path className="launch-logo-arrow-head" d="M 355 1 L 390 10 L 370 40" />
-            </svg>
-          </div>
-        </div>
-      )}
 
       <header style={{
         height: 76,
